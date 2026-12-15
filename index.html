@@ -389,7 +389,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 @media (max-width:960px){
   :root{--hdr:68px}
   .main-nav,.hdr-cta{display:none}
-  .nav-toggle{display:flex}
+  .nav-toggle{display:flex;margin-left:0;flex:0 0 auto}
   .lang{margin-left:auto}
   .hero{padding:40px 0 48px}
   .hero-grid{grid-template-columns:1fr;gap:38px}
@@ -404,10 +404,15 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .foot-grid{grid-template-columns:1fr;gap:30px;padding-top:40px}
 }
 @media (max-width:720px){
-  .wrap{padding:0 20px}
-  .brand img{height:38px}
-  .brand .bt b{font-size:20px}
-  .hero h1{font-size:clamp(32px,8.4vw,44px)}
+  .wrap{padding:0 16px}
+  .hdr{gap:10px}
+  .brand{gap:8px}
+  .brand img{height:36px}
+  .brand .bt b{font-size:18px}
+  .lang{padding:2px;gap:1px}
+  .lang button{padding:6px 8px;font-size:12px}
+  .nav-toggle{width:40px;height:40px}
+  .hero h1{font-size:clamp(30px,8.2vw,42px)}
   .hero-cta .btn{width:100%}
   .mobile-cta{
     display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
