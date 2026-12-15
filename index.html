@@ -570,7 +570,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
 <header class="site-header" id="top">
   <div class="wrap hdr">
-    <a class="brand" href="#top" aria-label="Goeunshop 고은이네">
+    <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-header.png" alt="고은이네 Goeunshop" width="386" height="300">
     </a>
 
@@ -1283,10 +1283,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         </div>
         <label><span><span data-lang="en" lang="en">Type of inquiry</span><span data-lang="th" lang="th">ประเภทคำถาม</span><span data-lang="ko" lang="ko">문의 유형</span></span>
           <select name="type">
-            <option value="Wholesale order"><span data-lang="en" lang="en">Wholesale order</span><span data-lang="th" lang="th">ออเดอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 오더</span></option>
-            <option value="Product / price"><span data-lang="en" lang="en">Product / price</span><span data-lang="th" lang="th">สินค้า / ราคา</span><span data-lang="ko" lang="ko">제품·가격</span></option>
-            <option value="Collaboration / filming"><span data-lang="en" lang="en">Collaboration / filming</span><span data-lang="th" lang="th">ความร่วมมือ / ถ่ายทำ</span><span data-lang="ko" lang="ko">협업·촬영</span></option>
-            <option value="Other"><span data-lang="en" lang="en">Other</span><span data-lang="th" lang="th">อื่น ๆ</span><span data-lang="ko" lang="ko">기타</span></option>
+            <option value="Wholesale order" data-en="Wholesale order" data-th="ออเดอร์ขายส่ง" data-ko="도매 오더">Wholesale order</option>
+            <option value="Product / price" data-en="Product / price" data-th="สินค้า / ราคา" data-ko="제품·가격">Product / price</option>
+            <option value="Collaboration / filming" data-en="Collaboration / filming" data-th="ความร่วมมือ / ถ่ายทำ" data-ko="협업·촬영">Collaboration / filming</option>
+            <option value="Other" data-en="Other" data-th="อื่น ๆ" data-ko="기타">Other</option>
           </select>
         </label>
         <label><span><span data-lang="en" lang="en">Message *</span><span data-lang="th" lang="th">ข้อความ *</span><span data-lang="ko" lang="ko">문의 내용 *</span></span><textarea name="message" rows="5" required></textarea></label>
@@ -1501,9 +1501,24 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     var ogd = document.querySelector('meta[property="og:description"]');
     if (ogd) ogd.setAttribute('content', meta.desc);
 
+    var opts = document.querySelectorAll('#contactForm select[name="type"] option[data-en]');
+    for (var oi = 0; oi < opts.length; oi++){
+      opts[oi].textContent = opts[oi].getAttribute('data-' + code) || opts[oi].getAttribute('data-en');
+    }
+
     if (manual){
       try { localStorage.setItem('gs_lang', code); } catch(e){}
     }
+  };
+
+  window.brandClick = function(e){
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y > 40){
+      if (e) e.preventDefault();
+      window.scrollTo({top:0, behavior:'smooth'});
+      return false;
+    }
+    return true; /* already at the top: follow href="./" and reload */
   };
 
   /* header shadow */
