@@ -374,6 +374,75 @@ body.nav-open .drawer{transform:translateY(0)}
 .modal-sns .circles span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--magenta);font-size:12px;font-weight:800;font-family:'Baloo 2',sans-serif}
 body.locked{overflow:hidden}
 
+
+/* info strip */
+.info-strip{padding:34px 0 0}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.strip-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.strip-card:hover{transform:translateY(-3px);border-color:var(--magenta);box-shadow:0 14px 26px rgba(46,42,42,.08)}
+.strip-card .si{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--butter);color:var(--magenta)}
+.strip-card .si svg{width:21px;height:21px}
+.strip-card b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
+.strip-card small{display:block;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:3px}
+
+/* tabs + price tables */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1.6px solid var(--line-strong);background:transparent;border-radius:999px;padding:9px 20px;font-weight:800;font-size:13.5px;letter-spacing:.08em;color:var(--ink);font-family:'Baloo 2',Pretendard,sans-serif;transition:background .18s,color .18s,border-color .18s}
+.tab:hover{border-color:var(--ink)}
+.tab.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.price-panel[hidden]{display:none}
+.price-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.price-table{width:100%;border-collapse:collapse;background:#fff}
+.price-table th,.price-table td{padding:14px 20px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
+.price-table thead th{background:var(--butter);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;color:var(--ink)}
+.price-table td.num,.price-table th.num{text-align:right;font-weight:800;white-space:nowrap;color:var(--magenta)}
+.price-table tbody tr:last-child td{border-bottom:0}
+.price-table tbody tr:hover{background:#FFFCF7}
+.chip-sample{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#FFF1F6;color:var(--magenta);border:1.4px dashed var(--magenta);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.04em}
+
+/* arrivals */
+.arrivals{background:var(--butter);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.arr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.arr-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:9px}
+.arr-week{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.16em;color:var(--magenta)}
+.arr-date{font-weight:800;font-size:16px;line-height:1.4}
+.arr-eg{font-style:normal;font-size:11px;color:var(--ink-soft);font-weight:600;border:1px solid var(--line-strong);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+.arr-card p{font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1}
+.arr-tag{align-self:flex-start;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--ink);background:var(--butter);border-radius:999px;padding:5px 11px}
+
+/* street food */
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.food{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 20px}
+.food-name{font-weight:700;font-size:15.5px}
+.food .price{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:17px;color:var(--magenta);white-space:nowrap}
+
+/* wholesale */
+.wholesale{background:#2A2526;color:#FAF3EE}
+.ws-card{background:#332D2E;border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:38px;max-width:940px;margin:0 auto}
+.ws-badge{display:inline-block;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11px;letter-spacing:.18em;color:var(--yellow);border:1.4px solid var(--yellow);border-radius:999px;padding:6px 13px}
+.ws-card h2{color:#fff;font-size:clamp(24px,2.8vw,32px);margin:14px 0 12px}
+.ws-card p{font-size:15px;line-height:1.75;color:rgba(255,249,244,.78)}
+.ws-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.ws-form input{flex:1 1 240px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:#221E1F;color:#fff;padding:14px 16px;font-size:15px;letter-spacing:.08em}
+.ws-form input:focus{outline:2px solid var(--yellow);outline-offset:1px}
+.ws-form button{border:0;border-radius:12px;background:var(--yellow);color:var(--ink);font-weight:800;padding:14px 26px;font-size:15px}
+.ws-form button:hover{background:#fff}
+.ws-err{color:#FF9DB5 !important;font-weight:700;margin-top:12px}
+.ws-note{font-size:13px;color:rgba(255,249,244,.62) !important;margin-top:14px}
+.ws-note a{color:var(--yellow);font-weight:700}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ws-exit{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700}
+.ws-scroll{overflow-x:auto;margin-top:14px}
+.ws-table{width:100%;border-collapse:collapse;min-width:620px}
+.ws-table th,.ws-table td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;text-align:left;color:#fff}
+.ws-table th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,249,244,.7);font-family:'Baloo 2',Pretendard,sans-serif}
+.ws-table .num{text-align:right}
+.ws-table input[type=number]{width:68px;background:#221E1F;border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:8px;padding:6px 8px;font-size:13px}
+.ws-table input[type=checkbox]{width:17px;height:17px;accent-color:#F7DF67}
+.ws-total{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-weight:800;font-size:17px;color:#fff}
+.ws-total strong{color:var(--yellow);font-family:'Baloo 2',Pretendard,sans-serif;font-size:22px}
+.ws-copy{margin-top:16px}
+
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -404,6 +473,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .soon-badge{top:-14px;left:8px}
   .hero-bg{display:none}
   .cat-grid,.why-grid,.visit-grid{grid-template-columns:1fr}
+  .strip-grid{grid-template-columns:repeat(2,1fr)}
+  .arr-grid{grid-template-columns:repeat(2,1fr)}
+  .food-grid{grid-template-columns:repeat(2,1fr)}
+  .ws-card{padding:26px}
   .promo-grid{grid-template-columns:1fr;border-top:0}
   .promo-item{border-right:0;border-top:1px solid rgba(255,255,255,.28);padding:26px 0}
   .sns-grid{grid-template-columns:1fr}
@@ -430,6 +503,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .mobile-cta.show{transform:none}
   .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
   body{padding-bottom:78px}
+  .arr-grid,.food-grid{grid-template-columns:1fr}
+  .ws-card{padding:22px;border-radius:20px}
+  .price-table th,.price-table td{padding:12px 14px;font-size:14px}
   .code-box{padding:16px}
   .modal-card{padding:30px 22px 24px}
   .foot-bottom{flex-direction:column;align-items:flex-start}
@@ -449,10 +525,11 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </a>
 
     <nav class="main-nav" aria-label="Main">
-      <a href="#categories"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
-      <a href="#why"><span data-lang="en" lang="en">Why Goeunshop</span><span data-lang="th" lang="th">ทำไมต้องโกอึนช้อป</span><span data-lang="ko" lang="ko">매장 특징</span></a>
-      <a href="#offers"><span data-lang="en" lang="en">Offers</span><span data-lang="th" lang="th">โปรโมชัน</span><span data-lang="ko" lang="ko">혜택</span></a>
-      <a href="#visit"><span data-lang="en" lang="en">Visit</span><span data-lang="th" lang="th">การเดินทาง</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+      <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
+      <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
+      <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ด</span><span data-lang="ko" lang="ko">스트리트 푸드</span></a>
+      <a href="#wholesale"><span data-lang="en" lang="en">Wholesale</span><span data-lang="th" lang="th">ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너</span></a>
+      <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
     </nav>
 
     <div class="lang" role="group" aria-label="Language">
@@ -469,10 +546,11 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   </div>
 
   <div class="drawer" id="drawer">
-    <a href="#categories" onclick="closeNav()"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
-    <a href="#why" onclick="closeNav()"><span data-lang="en" lang="en">Why Goeunshop</span><span data-lang="th" lang="th">ทำไมต้องโกอึนช้อป</span><span data-lang="ko" lang="ko">매장 특징</span></a>
-    <a href="#offers" onclick="closeNav()"><span data-lang="en" lang="en">Offers</span><span data-lang="th" lang="th">โปรโมชัน</span><span data-lang="ko" lang="ko">혜택</span></a>
-    <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Visit</span><span data-lang="th" lang="th">การเดินทาง</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+    <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Location &amp; directions</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">창고 위치·오시는 길</span></a>
+    <a href="#products" onclick="closeNav()"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·소매가격</span></a>
+    <a href="#arrivals" onclick="closeNav()"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></a>
+    <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">K-Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ด</span><span data-lang="ko" lang="ko">K-스트리트 푸드 메뉴</span></a>
+    <a href="#wholesale" onclick="closeNav()"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">พาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용</span></a>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
       <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
     </button>
@@ -531,8 +609,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
             <span class="arw" aria-hidden="true">&rarr;</span>
           </button>
-          <a class="btn btn-ghost" href="#categories">
-            <span data-lang="en" lang="en">See what's inside</span><span data-lang="th" lang="th">ดูว่ามีอะไรบ้าง</span><span data-lang="ko" lang="ko">매장 둘러보기</span>
+          <a class="btn btn-ghost" href="#products">
+            <span data-lang="en" lang="en">See products &amp; prices</span><span data-lang="th" lang="th">ดูสินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격 보기</span>
           </a>
         </div>
 
@@ -579,6 +657,85 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       </div>
     </div>
   </div>
+
+  <!-- INFO STRIP -->
+  <section class="info-strip" aria-label="Key information">
+    <div class="wrap strip-grid">
+      <a class="strip-card" href="#visit">
+        <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
+        <span><b><span data-lang="en" lang="en">Warehouse location</span><span data-lang="th" lang="th">ที่ตั้งโกดัง</span><span data-lang="ko" lang="ko">창고 위치</span></b><small><span data-lang="en" lang="en">Bangkok · opens March 2027</span><span data-lang="th" lang="th">กรุงเทพฯ · เปิด มี.ค. 2027</span><span data-lang="ko" lang="ko">방콕 · 2027년 3월 오픈</span></small></span>
+      </a>
+      <a class="strip-card" href="#products">
+        <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.4 20.8a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4V4.6a1.6 1.6 0 0 1 1.6-1.6h8.4a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg></span>
+        <span><b><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트·소매가</span></b><small><span data-lang="en" lang="en">Women, kids, men, cosmetics</span><span data-lang="th" lang="th">ผู้หญิง เด็ก ผู้ชาย เครื่องสำอาง</span><span data-lang="ko" lang="ko">여성·아동·남성·화장품</span></small></span>
+      </a>
+      <a class="strip-card" href="#arrivals">
+        <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3.5v3M16 3.5v3"/></svg></span>
+        <span><b><span data-lang="en" lang="en">New arrival dates</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></b><small><span data-lang="en" lang="en">What lands when</span><span data-lang="th" lang="th">อะไรเข้าเมื่อไหร่</span><span data-lang="ko" lang="ko">언제 무엇이 들어오는지</span></small></span>
+      </a>
+      <a class="strip-card" href="#wholesale">
+        <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v7"/></svg></span>
+        <span><b><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">พาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용</span></b><small><span data-lang="en" lang="en">Prices by partner code</span><span data-lang="th" lang="th">ราคาสำหรับพาร์ทเนอร์</span><span data-lang="ko" lang="ko">파트너 코드로 도매가</span></small></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec" id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Visit us</span>
+          <span data-lang="th" lang="th">มาเยี่ยมเรา</span>
+          <span data-lang="ko" lang="ko">오시는 길</span>
+        </span>
+        <h2 style="font-size:clamp(28px,3.3vw,42px);font-weight:800;margin:14px 0 14px">
+          <span data-lang="en" lang="en">Find us in Bangkok</span>
+          <span data-lang="th" lang="th">หาเราให้เจอในกรุงเทพฯ</span>
+          <span data-lang="ko" lang="ko">방콕에서 만나요</span>
+        </h2>
+        <p class="lede">
+          <span data-lang="en" lang="en">Our first warehouse store opens with a grand opening in March 2027. The exact address, date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
+          <span data-lang="th" lang="th">โกดังสาขาแรกของเราจะเปิดอย่างยิ่งใหญ่ในเดือนมีนาคม 2027 ที่อยู่ชัดเจน วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">첫 창고형 매장은 2027년 3월 그랜드 오프닝으로 문을 엽니다. 정확한 주소와 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
+        </p>
+
+        <ul class="info">
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">Address</span><span data-lang="th" lang="th">ที่อยู่</span><span data-lang="ko" lang="ko">주소</span></b>
+              <span class="val"><span data-lang="en" lang="en">Bangkok, Thailand — the exact address will be announced before the March 2027 grand opening.</span><span data-lang="th" lang="th">กรุงเทพฯ ประเทศไทย — จะประกาศที่อยู่ชัดเจนก่อนงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">태국 방콕 — 정확한 주소는 2027년 3월 그랜드 오프닝 전에 공개합니다.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาเปิด-ปิด</span><span data-lang="ko" lang="ko">영업시간</span></b>
+              <span class="val"><span data-lang="en" lang="en">Announced together with the March 2027 grand opening.</span><span data-lang="th" lang="th">จะแจ้งพร้อมงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">2027년 3월 그랜드 오프닝과 함께 안내드립니다.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.8 9v7.5h12.4V9"/><path d="M9.5 16.5V13h5v3.5"/><path d="M3.5 19.5h17"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">The store</span><span data-lang="th" lang="th">ตัวร้าน</span><span data-lang="ko" lang="ko">매장</span></b>
+              <span class="val"><span data-lang="en" lang="en">A warehouse-style outlet you can walk through with the whole family, cart included.</span><span data-lang="th" lang="th">เอาท์เล็ตโกดังที่เดินช้อปได้ทั้งครอบครัว พร้อมรถเข็น</span><span data-lang="ko" lang="ko">카트를 끌고 온 가족이 함께 걷고 고를 수 있는 창고형 매장입니다.</span></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="map-card reveal" role="img" aria-label="Map placeholder: the store location will be added when the address is confirmed">
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg>
+        <span class="pill"><span data-lang="en" lang="en">MAP COMING SOON</span><span data-lang="th" lang="th">แผนที่เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">지도 준비 중</span></span>
+        <p>
+          <span data-lang="en" lang="en">The map and the exact address will be updated on this page once the store location is confirmed.</span>
+          <span data-lang="th" lang="th">แผนที่และที่อยู่ชัดเจนจะอัปเดตในหน้านี้เมื่อสถานที่ของร้านยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">매장 위치가 확정되면 이 페이지에 지도와 정확한 주소를 업데이트합니다.</span>
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- CATEGORIES -->
   <section class="sec" id="categories">
@@ -681,6 +838,185 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
           </p>
           <p class="tags" style="--c:#D9822B"><span data-lang="en" lang="en">Tteokbokki · Kimbap · Snacks</span><span data-lang="th" lang="th">ต็อกบกกี · คิมบับ · ของกินเล่น</span><span data-lang="ko" lang="ko">떡볶이 · 김밥 · 간식</span></p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트 · 소매가격</span></span>
+        <h2><span data-lang="en" lang="en">What we sell, and what it costs</span><span data-lang="th" lang="th">เราขายอะไร ราคาเท่าไหร่</span><span data-lang="ko" lang="ko">무엇을 얼마에 파는지 먼저 보여 드립니다</span></h2>
+        <p><span data-lang="en" lang="en">Every item on the shelves, with its retail price in THB. This opening list is a sample — the real products and prices are confirmed for the March 2027 grand opening.</span><span data-lang="th" lang="th">สินค้าทุกชิ้นบนชั้นพร้อมราคาขายปลีกเป็นเงินบาท รายการนี้เป็นตัวอย่างสำหรับการเปิดร้าน สินค้าและราคาจริงจะยืนยันก่อนเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">매장에 들어오는 품목과 소매가(THB)입니다. 지금 목록은 오픈 준비용 예시이고, 2027년 3월 그랜드 오프닝 때 실제 상품과 가격으로 확정됩니다.</span></p>
+        <span class="chip-sample"><span data-lang="en" lang="en">Sample prices</span><span data-lang="th" lang="th">ราคาตัวอย่าง</span><span data-lang="ko" lang="ko">예시 가격</span></span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Product categories"><button class="tab active" type="button" role="tab" data-tab="women" aria-selected="true" onclick="switchTab('women')">WOMEN</button><button class="tab" type="button" role="tab" data-tab="kidsmen" aria-selected="false" onclick="switchTab('kidsmen')">KIDS · MEN</button><button class="tab" type="button" role="tab" data-tab="beauty" aria-selected="false" onclick="switchTab('beauty')">THAI FDA</button></div>
+      <div class="price-panel" data-panel="women"><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td><td class="num">฿290</td></tr><tr><td><span data-lang="en" lang="en">Denim pants</span><span data-lang="th" lang="th">กางเกงยีนส์</span><span data-lang="ko" lang="ko">데님 팬츠</span></td><td class="num">฿450</td></tr><tr><td><span data-lang="en" lang="en">Knit cardigan</span><span data-lang="th" lang="th">คาร์ดิแกนถัก</span><span data-lang="ko" lang="ko">니트 가디건</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Shoulder bag</span><span data-lang="th" lang="th">กระเป๋าสะพาย</span><span data-lang="ko" lang="ko">숄더백</span></td><td class="num">฿490</td></tr><tr><td><span data-lang="en" lang="en">Wallet</span><span data-lang="th" lang="th">กระเป๋าสตางค์</span><span data-lang="ko" lang="ko">반지갑</span></td><td class="num">฿250</td></tr></tbody></table></div></div><div class="price-panel" data-panel="kidsmen" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Kids set</span><span data-lang="th" lang="th">ชุดเด็ก</span><span data-lang="ko" lang="ko">아동 상하세트</span></td><td class="num">฿250</td></tr><tr><td><span data-lang="en" lang="en">Kids sneakers</span><span data-lang="th" lang="th">รองเท้าผ้าใบเด็ก</span><span data-lang="ko" lang="ko">아동 운동화</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td><td class="num">฿350</td></tr><tr><td><span data-lang="en" lang="en">Men's tee</span><span data-lang="th" lang="th">เสื้อยืดผู้ชาย</span><span data-lang="ko" lang="ko">남성 티셔츠</span></td><td class="num">฿190</td></tr><tr><td><span data-lang="en" lang="en">Men's trousers</span><span data-lang="th" lang="th">กางเกงผู้ชาย</span><span data-lang="ko" lang="ko">남성 팬츠</span></td><td class="num">฿420</td></tr></tbody></table></div></div><div class="price-panel" data-panel="beauty" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td><td class="num">฿320</td></tr><tr><td><span data-lang="en" lang="en">Sunscreen SPF50</span><span data-lang="th" lang="th">กันแดด SPF50</span><span data-lang="ko" lang="ko">선크림 SPF50</span></td><td class="num">฿280</td></tr><tr><td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td><td class="num">฿190</td></tr><tr><td><span data-lang="en" lang="en">Cleansing foam</span><span data-lang="th" lang="th">โฟมล้างหน้า</span><span data-lang="ko" lang="ko">클렌징 폼</span></td><td class="num">฿180</td></tr><tr><td><span data-lang="en" lang="en">Sheet mask (5 pcs)</span><span data-lang="th" lang="th">มาส์กหน้า (5 แผ่น)</span><span data-lang="ko" lang="ko">마스크팩 5매</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Hair oil</span><span data-lang="th" lang="th">ฮาร์ออยล์</span><span data-lang="ko" lang="ko">헤어 오일</span></td><td class="num">฿260</td></tr></tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- ARRIVALS -->
+  <section class="sec arrivals" id="arrivals">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></span>
+        <h2><span data-lang="en" lang="en">When new stock lands</span><span data-lang="th" lang="th">สินค้าใหม่เข้าเมื่อไหร่</span><span data-lang="ko" lang="ko">신상품이 들어오는 날</span></h2>
+        <p><span data-lang="en" lang="en">After the opening, every new arrival and its date is posted here first. Below is the sample schedule for the opening month.</span><span data-lang="th" lang="th">หลังเปิดร้าน สินค้าใหม่และวันที่เข้าจะลงที่นี่ก่อนใคร ด้านล่างคือตัวอย่างกำหนดการของเดือนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 후 매주 들어오는 신상품과 입고 날짜를 이곳에 가장 먼저 올립니다. 아래는 오픈 첫 달의 예시 일정입니다.</span></p>
+        <span class="chip-sample"><span data-lang="en" lang="en">Sample schedule</span><span data-lang="th" lang="th">กำหนดการตัวอย่าง</span><span data-lang="ko" lang="ko">예시 일정</span></span>
+      </div>
+      <div class="arr-grid">
+        <div class="arr-card reveal">
+          <span class="arr-week">WEEK 1</span>
+          <span class="arr-date">2027.03.01 – 03.07 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
+          <p><span data-lang="en" lang="en">Opening week: women’s spring line, 40 items</span><span data-lang="th" lang="th">สัปดาห์เปิดร้าน: เสื้อผ้าผู้หญิงคอลเล็กชันฤดูใบไม้ผลิ 40 รายการ</span><span data-lang="ko" lang="ko">오픈 주간: 여성 봄 신상 40종</span></p>
+          <span class="arr-tag">OPENING</span>
+        </div>        <div class="arr-card reveal">
+          <span class="arr-week">WEEK 2</span>
+          <span class="arr-date">2027.03.08 – 03.14 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
+          <p><span data-lang="en" lang="en">Kids’ and men’s clothing, 30 items</span><span data-lang="th" lang="th">เสื้อผ้าเด็กและผู้ชาย 30 รายการ</span><span data-lang="ko" lang="ko">아동·남성 의류 30종</span></p>
+          <span class="arr-tag">KIDS · MEN</span>
+        </div>        <div class="arr-card reveal">
+          <span class="arr-week">WEEK 3</span>
+          <span class="arr-date">2027.03.15 – 03.21 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
+          <p><span data-lang="en" lang="en">THAI FDA cosmetics, 12 new items</span><span data-lang="th" lang="th">เครื่องสำอาง อย. ไทย 12 รายการใหม่</span><span data-lang="ko" lang="ko">태국 FDA 화장품 12종</span></p>
+          <span class="arr-tag">THAI FDA</span>
+        </div>        <div class="arr-card reveal">
+          <span class="arr-week">WEEK 4</span>
+          <span class="arr-date">2027.03.22 – 03.28 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
+          <p><span data-lang="en" lang="en">Women’s restock + new street food menu</span><span data-lang="th" lang="th">เสื้อผ้าผู้หญิงเข้าใหม่ + เมนูสตรีทฟู้ดใหม่</span><span data-lang="ko" lang="ko">여성 재입고 + 스트리트 푸드 신메뉴</span></p>
+          <span class="arr-tag">STREET FOOD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STREET FOOD -->
+  <section class="sec" id="streetfood">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">K-스트리트 푸드</span></span>
+        <h2><span data-lang="en" lang="en">Korean street food at the front door</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลีที่หน้าร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 먹는 한국 길거리 음식</span></h2>
+        <p><span data-lang="en" lang="en">Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for. Menu and prices below are a sample for the opening.</span><span data-lang="th" lang="th">ทำสดใหม่ที่หน้าร้าน ให้การช้อปจบด้วยของกินที่เด็ก ๆ ขอเอง เมนูและราคาด้านล่างเป็นตัวอย่างสำหรับการเปิดร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 바로 만들어 드립니다. 아래 메뉴와 가격은 오픈을 위한 예시입니다.</span></p>
+        <span class="chip-sample"><span data-lang="en" lang="en">Sample menu</span><span data-lang="th" lang="th">เมนูตัวอย่าง</span><span data-lang="ko" lang="ko">예시 메뉴</span></span>
+      </div>
+      <div class="food-grid">
+        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Tteokbokki</span><span data-lang="th" lang="th">ต็อกบกกี</span><span data-lang="ko" lang="ko">떡볶이</span></span>
+          <span class="price">฿60</span>
+        </div>        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Kimbap</span><span data-lang="th" lang="th">คิมบับ</span><span data-lang="ko" lang="ko">김밥</span></span>
+          <span class="price">฿45</span>
+        </div>        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Corn dog</span><span data-lang="th" lang="th">คอร์นด็อก</span><span data-lang="ko" lang="ko">핫도그</span></span>
+          <span class="price">฿40</span>
+        </div>        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Fried chicken (3 pcs)</span><span data-lang="th" lang="th">ไก่ทอดเกาหลี 3 ชิ้น</span><span data-lang="ko" lang="ko">양념치킨 3조각</span></span>
+          <span class="price">฿90</span>
+        </div>        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Ramen</span><span data-lang="th" lang="th">รามยอน</span><span data-lang="ko" lang="ko">라면</span></span>
+          <span class="price">฿55</span>
+        </div>        <div class="food reveal">
+          <span class="food-name"><span data-lang="en" lang="en">Drink</span><span data-lang="th" lang="th">เครื่องดื่ม</span><span data-lang="ko" lang="ko">음료</span></span>
+          <span class="price">฿25</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE -->
+  <section class="sec wholesale" id="wholesale">
+    <div class="wrap">
+      <div class="ws-card">
+        <div id="wsLock">
+          <span class="ws-badge">PARTNERS ONLY</span>
+          <h2><span data-lang="en" lang="en">Wholesale partner zone</span><span data-lang="th" lang="th">โซนพาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용 존</span></h2>
+          <p><span data-lang="en" lang="en">Wholesale prices and the wholesale list are not shown to regular customers. Enter your partner code to see wholesale prices, minimum order quantities and the order list.</span><span data-lang="th" lang="th">ราคาขายส่งและรายการขายส่งไม่แสดงต่อลูกค้าทั่วไป กรอกรหัสพาร์ทเนอร์เพื่อดูราคาขายส่ง จำนวนขั้นต่ำ และรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">도매가와 도매 리스트는 일반 고객에게 공개되지 않습니다. 파트너 코드를 입력하시면 도매가·최소 주문 수량·오더 리스트가 열립니다.</span></p>
+          <form class="ws-form" onsubmit="unlockWholesale(event)">
+            <input id="wsCode" type="text" autocomplete="off" spellcheck="false" placeholder="PARTNER CODE" aria-label="Partner code">
+            <button type="submit"><span data-lang="en" lang="en">Open</span><span data-lang="th" lang="th">เปิด</span><span data-lang="ko" lang="ko">열기</span></button>
+          </form>
+          <p class="ws-err" id="wsErr" hidden><span data-lang="en" lang="en">That code is not right. Please check with us.</span><span data-lang="th" lang="th">รหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span><span data-lang="ko" lang="ko">코드가 맞지 않습니다. 다시 확인해 주세요.</span></p>
+          <p class="ws-note"><span data-lang="en" lang="en">No partner code yet? Wholesale and order enquiries: </span><span data-lang="th" lang="th">ยังไม่มีรหัสพาร์ทเนอร์? สอบถามขายส่งและสั่งซื้อ: </span><span data-lang="ko" lang="ko">아직 파트너 코드가 없으신가요? 도매·오더 문의: </span><a href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com</a></p>
+        </div>
+
+        <div id="wsBody" hidden>
+          <div class="ws-head">
+            <h2><span data-lang="en" lang="en">Wholesale list</span><span data-lang="th" lang="th">รายการขายส่ง</span><span data-lang="ko" lang="ko">도매 리스트</span></h2>
+            <button class="ws-exit" type="button" onclick="lockWholesale()"><span data-lang="en" lang="en">Close</span><span data-lang="th" lang="th">ปิด</span><span data-lang="ko" lang="ko">닫기</span></button>
+          </div>
+          <p class="ws-note"><span data-lang="en" lang="en">Sample wholesale prices in THB. MOQ is the minimum order quantity per line.</span><span data-lang="th" lang="th">ราคาขายส่งตัวอย่างเป็นเงินบาท MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ</span><span data-lang="ko" lang="ko">예시 도매가(THB)입니다. MOQ는 품목별 최소 주문 수량입니다.</span></p>
+          <div class="ws-scroll">
+            <table class="ws-table">
+              <thead><tr>
+                <th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th>
+                <th class="num">MOQ</th>
+                <th class="num"><span data-lang="en" lang="en">Wholesale (THB)</span><span data-lang="th" lang="th">ขายส่ง (บาท)</span><span data-lang="ko" lang="ko">도매가 (THB)</span></th>
+                <th class="num"><span data-lang="en" lang="en">Case pack</span><span data-lang="th" lang="th">บรรจุต่อกล่อง</span><span data-lang="ko" lang="ko">박스 구성</span></th>
+                <th class="num"><span data-lang="en" lang="en">Qty</span><span data-lang="th" lang="th">จำนวน</span><span data-lang="ko" lang="ko">수량</span></th>
+              </tr></thead>
+              <tbody>
+          <tr data-ws-row data-name="Dress" data-price="210" data-moq="30">
+            <td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td>
+            <td class="num">30</td>
+            <td class="num">฿210</td>
+            <td class="num">60 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Blouse" data-price="165" data-moq="30">
+            <td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td>
+            <td class="num">30</td>
+            <td class="num">฿165</td>
+            <td class="num">60 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Denim pants" data-price="260" data-moq="30">
+            <td><span data-lang="en" lang="en">Denim pants</span><span data-lang="th" lang="th">กางเกงยีนส์</span><span data-lang="ko" lang="ko">데님 팬츠</span></td>
+            <td class="num">30</td>
+            <td class="num">฿260</td>
+            <td class="num">40 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Shoulder bag" data-price="290" data-moq="20">
+            <td><span data-lang="en" lang="en">Shoulder bag</span><span data-lang="th" lang="th">กระเป๋าสะพาย</span><span data-lang="ko" lang="ko">숄더백</span></td>
+            <td class="num">20</td>
+            <td class="num">฿290</td>
+            <td class="num">40 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="20" step="1" value="20" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Kids tee" data-price="85" data-moq="50">
+            <td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td>
+            <td class="num">50</td>
+            <td class="num">฿85</td>
+            <td class="num">100 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="50" step="1" value="50" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Men's shirt" data-price="200" data-moq="40">
+            <td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td>
+            <td class="num">40</td>
+            <td class="num">฿200</td>
+            <td class="num">60 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="40" step="1" value="40" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Moisture cream" data-price="195" data-moq="60">
+            <td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td>
+            <td class="num">60</td>
+            <td class="num">฿195</td>
+            <td class="num">120 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="60" step="1" value="60" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>          <tr data-ws-row data-name="Lip tint" data-price="110" data-moq="120">
+            <td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td>
+            <td class="num">120</td>
+            <td class="num">฿110</td>
+            <td class="num">240 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="120" step="1" value="120" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ws-total">
+            <span><span data-lang="en" lang="en">Order total</span><span data-lang="th" lang="th">ยอดรวม</span><span data-lang="ko" lang="ko">오더 합계</span></span>
+            <strong id="wsTotal">฿0</strong>
+          </div>
+          <button class="btn btn-cream ws-copy" type="button" onclick="copyOrder()">
+            <span data-lang="en" lang="en">Copy order list</span><span data-lang="th" lang="th">คัดลอกรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">오더 리스트 복사</span>
+          </button>
+          <p class="ws-note" id="wsCopyNote" hidden><span data-lang="en" lang="en">Copied. Paste it in a message to us.</span><span data-lang="th" lang="th">คัดลอกแล้ว วางในข้อความถึงเราได้เลย</span><span data-lang="ko" lang="ko">복사했어요. 문의 메시지에 붙여 넣어 주세요.</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -816,63 +1152,6 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </div>
   </section>
 
-  <!-- VISIT -->
-  <section class="sec" id="visit">
-    <div class="wrap visit-grid">
-      <div class="reveal">
-        <span class="eyebrow">
-          <span data-lang="en" lang="en">Visit us</span>
-          <span data-lang="th" lang="th">มาเยี่ยมเรา</span>
-          <span data-lang="ko" lang="ko">오시는 길</span>
-        </span>
-        <h2 style="font-size:clamp(28px,3.3vw,42px);font-weight:800;margin:14px 0 14px">
-          <span data-lang="en" lang="en">Find us in Bangkok</span>
-          <span data-lang="th" lang="th">หาเราให้เจอในกรุงเทพฯ</span>
-          <span data-lang="ko" lang="ko">방콕에서 만나요</span>
-        </h2>
-        <p class="lede">
-          <span data-lang="en" lang="en">Our first warehouse store opens with a grand opening in March 2027. The exact address, date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
-          <span data-lang="th" lang="th">โกดังสาขาแรกของเราจะเปิดอย่างยิ่งใหญ่ในเดือนมีนาคม 2027 ที่อยู่ชัดเจน วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
-          <span data-lang="ko" lang="ko">첫 창고형 매장은 2027년 3월 그랜드 오프닝으로 문을 엽니다. 정확한 주소와 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
-        </p>
-
-        <ul class="info">
-          <li>
-            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
-            <div>
-              <b><span data-lang="en" lang="en">Address</span><span data-lang="th" lang="th">ที่อยู่</span><span data-lang="ko" lang="ko">주소</span></b>
-              <span class="val"><span data-lang="en" lang="en">Bangkok, Thailand — the exact address will be announced before the March 2027 grand opening.</span><span data-lang="th" lang="th">กรุงเทพฯ ประเทศไทย — จะประกาศที่อยู่ชัดเจนก่อนงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">태국 방콕 — 정확한 주소는 2027년 3월 그랜드 오프닝 전에 공개합니다.</span></span>
-            </div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg></span>
-            <div>
-              <b><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาเปิด-ปิด</span><span data-lang="ko" lang="ko">영업시간</span></b>
-              <span class="val"><span data-lang="en" lang="en">Announced together with the March 2027 grand opening.</span><span data-lang="th" lang="th">จะแจ้งพร้อมงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">2027년 3월 그랜드 오프닝과 함께 안내드립니다.</span></span>
-            </div>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.8 9v7.5h12.4V9"/><path d="M9.5 16.5V13h5v3.5"/><path d="M3.5 19.5h17"/></svg></span>
-            <div>
-              <b><span data-lang="en" lang="en">The store</span><span data-lang="th" lang="th">ตัวร้าน</span><span data-lang="ko" lang="ko">매장</span></b>
-              <span class="val"><span data-lang="en" lang="en">A warehouse-style outlet you can walk through with the whole family, cart included.</span><span data-lang="th" lang="th">เอาท์เล็ตโกดังที่เดินช้อปได้ทั้งครอบครัว พร้อมรถเข็น</span><span data-lang="ko" lang="ko">카트를 끌고 온 가족이 함께 걷고 고를 수 있는 창고형 매장입니다.</span></span>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="map-card reveal" role="img" aria-label="Map placeholder: the store location will be added when the address is confirmed">
-        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg>
-        <span class="pill"><span data-lang="en" lang="en">MAP COMING SOON</span><span data-lang="th" lang="th">แผนที่เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">지도 준비 중</span></span>
-        <p>
-          <span data-lang="en" lang="en">The map and the exact address will be updated on this page once the store location is confirmed.</span>
-          <span data-lang="th" lang="th">แผนที่และที่อยู่ชัดเจนจะอัปเดตในหน้านี้เมื่อสถานที่ของร้านยืนยันแล้ว</span>
-          <span data-lang="ko" lang="ko">매장 위치가 확정되면 이 페이지에 지도와 정확한 주소를 업데이트합니다.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- SNS -->
   <section class="sec" id="sns" style="padding-top:0">
     <div class="wrap">
@@ -932,9 +1211,11 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <div>
       <h4><span data-lang="en" lang="en">Explore</span><span data-lang="th" lang="th">ดูเพิ่มเติม</span><span data-lang="ko" lang="ko">둘러보기</span></h4>
       <nav>
-        <a href="#categories"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
-        <a href="#offers"><span data-lang="en" lang="en">Opening offers</span><span data-lang="th" lang="th">โปรโมชันเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 혜택</span></a>
-        <a href="#visit"><span data-lang="en" lang="en">Visit us</span><span data-lang="th" lang="th">มาเยี่ยมเรา</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+        <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
+        <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
+        <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ด</span><span data-lang="ko" lang="ko">스트리트 푸드</span></a>
+        <a href="#wholesale"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너</span></a>
+        <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
         <a href="#sns"><span data-lang="en" lang="en">SNS</span><span data-lang="th" lang="th">SNS</span><span data-lang="ko" lang="ko">SNS</span></a>
       </nav>
     </div>
@@ -1177,6 +1458,102 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   } else {
     for (var j = 0; j < items.length; j++) items[j].classList.add('in');
   }
+
+
+  /* product tabs */
+  window.switchTab = function(id){
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute('data-tab') === id;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.price-panel');
+    for (var j = 0; j < panels.length; j++){
+      panels[j].hidden = panels[j].getAttribute('data-panel') !== id;
+    }
+  };
+
+  /* wholesale partner zone */
+  var WS_CODE = 'GOEUN-B2B';
+  var wsRows = null;
+
+  function wsCollect(){
+    if (!wsRows) wsRows = document.querySelectorAll('[data-ws-row]');
+    return wsRows;
+  }
+
+  window.unlockWholesale = function(e){
+    if (e) e.preventDefault();
+    var input = document.getElementById('wsCode');
+    var err = document.getElementById('wsErr');
+    var code = (input && input.value ? input.value : '').trim().toUpperCase().replace(/\s+/g, '');
+    if (code === WS_CODE){
+      var lock = document.getElementById('wsLock');
+      var body = document.getElementById('wsBody');
+      if (lock) lock.hidden = true;
+      if (body) body.hidden = false;
+      if (err) err.hidden = true;
+      try { sessionStorage.setItem('gs_ws', '1'); } catch (e2) {}
+      wsRefresh();
+    } else if (err){
+      err.hidden = false;
+      if (input) input.focus();
+    }
+  };
+
+  window.lockWholesale = function(){
+    var lock = document.getElementById('wsLock');
+    var body = document.getElementById('wsBody');
+    if (lock) lock.hidden = false;
+    if (body) body.hidden = true;
+    try { sessionStorage.removeItem('gs_ws'); } catch (e) {}
+  };
+
+  window.wsRefresh = function(){
+    var total = 0;
+    var lines = [];
+    var rows = wsCollect();
+    for (var i = 0; i < rows.length; i++){
+      var row = rows[i];
+      var cb = row.querySelector('input[type=checkbox]');
+      var qtyEl = row.querySelector('input[type=number]');
+      if (!cb || !cb.checked) continue;
+      var moq = parseInt(row.getAttribute('data-moq'), 10) || 1;
+      var qty = parseInt(qtyEl && qtyEl.value, 10);
+      if (!qty || qty < moq) qty = moq;
+      var price = parseFloat(row.getAttribute('data-price')) || 0;
+      total += price * qty;
+      lines.push('- ' + row.getAttribute('data-name') + ' x ' + qty + ' = THB ' + (price * qty).toLocaleString());
+    }
+    var out = document.getElementById('wsTotal');
+    if (out) out.textContent = '฿' + total.toLocaleString();
+    window.__wsLines = lines;
+    window.__wsTotal = total;
+  };
+
+  window.copyOrder = function(){
+    var lines = window.__wsLines || [];
+    var note = document.getElementById('wsCopyNote');
+    if (!lines.length){
+      if (note){ note.hidden = false; }
+      return;
+    }
+    var text = 'Goeunshop wholesale order request\n' + lines.join('\n') + '\nTotal: THB ' + (window.__wsTotal || 0).toLocaleString();
+    var done = function(){ if (note) note.hidden = false; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      done();
+    }
+  };
+
+  try {
+    if (sessionStorage.getItem('gs_ws') === '1'){
+      var l0 = document.getElementById('wsLock'), b0 = document.getElementById('wsBody');
+      if (l0 && b0){ l0.hidden = true; b0.hidden = false; wsRefresh(); }
+    }
+  } catch (e) {}
 
   /* language */
   window.setLang(detectLang(), false);
