@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-active="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goeunshop — Bangkok Warehouse Outlet for the Whole Family</title>
+<meta name="description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices. Get a 10% opening coupon at goeunshop.com.">
+<link rel="canonical" href="https://www.goeunshop.com/">
+<meta name="theme-color" content="#E11D74">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goeunshop">
+<meta property="og:title" content="Goeunshop — Bangkok Warehouse Outlet for the Whole Family">
+<meta property="og:description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices.">
+<meta property="og:url" content="https://www.goeunshop.com/">
+<meta property="og:image" content="https://www.goeunshop.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Goeunshop — Bangkok Warehouse Outlet">
+<meta name="twitter:description" content="One warehouse for the whole family: women's, kids' and men's wear, bags, cosmetics and Korean street food in Bangkok.">
+<meta name="twitter:image" content="https://www.goeunshop.com/og-image.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --magenta:#E11D74;
+  --coral:#F27D7D;
+  --yellow:#F7DF67;
+  --sky:#7FC6EE;
+  --purple:#A382BD;
+  --ink:#2E2A2A;
+  --ink-soft:#5C5352;
+  --cream:#FFF9F4;
+  --butter:#FFF6DA;
+  --white:#fff;
+  --line:rgba(46,42,42,.12);
+  --line-strong:rgba(46,42,42,.22);
+  --hdr:76px;
+  --radius:22px;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Noto Sans KR','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Baloo 2','Noto Sans KR','Noto Sans Thai',system-ui,sans-serif;margin:0;line-height:1.18;letter-spacing:-.015em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+section{scroll-margin-top:calc(var(--hdr) + 14px)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 26px}
+
+/* language switching: only the active language renders */
+html[data-lang-active="en"] [data-lang]:not([data-lang="en"]),
+html[data-lang-active="th"] [data-lang]:not([data-lang="th"]),
+html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !important}
+
+.rainbow-bar{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,249,244,.94);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease,border-color .25s ease;
+}
+.site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
+.hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand img{height:44px;width:auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1}
+.brand .bt b{font-family:'Baloo 2','Noto Sans KR',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em}
+.brand .bt small{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:8.5px;letter-spacing:.2em;color:var(--magenta);margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
+.main-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:3px;background:var(--magenta);transition:right .25s ease}
+.main-nav a:hover::after,.main-nav a:focus-visible::after{right:0}
+.lang{display:flex;align-items:center;border:1.6px solid var(--ink);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
+.lang button{
+  border:0;background:transparent;border-radius:999px;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;letter-spacing:.03em;
+  padding:6px 11px;line-height:1;color:var(--ink);transition:background .18s,color .18s;
+}
+.lang button.active{background:var(--ink);color:var(--cream)}
+.hdr-cta{
+  border:0;border-radius:999px;background:var(--magenta);color:#fff;
+  font-weight:800;font-size:14px;padding:11px 18px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(225,29,116,.28);transition:transform .18s,box-shadow .18s;
+}
+.hdr-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(225,29,116,.34)}
+.nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:1.6px solid var(--line-strong);background:transparent;border-radius:12px;align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.drawer{position:fixed;inset:calc(var(--hdr) + 6px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(-120%);transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
+body.nav-open .drawer{transform:translateY(0)}
+.drawer a{display:block;padding:13px 0;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
+.drawer a:last-of-type{border-bottom:0}
+.drawer .btn{margin-top:14px;width:100%;justify-content:center}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:999px;font-weight:800;font-size:16px;
+  padding:15px 26px;line-height:1.2;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--magenta);color:#fff;box-shadow:0 10px 24px rgba(225,29,116,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(225,29,116,.36)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.btn-cream{background:var(--cream);color:var(--magenta);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.btn-cream:hover{transform:translateY(-2px);background:#fff}
+.btn .arw{font-family:'Baloo 2',sans-serif;font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:60px 0 66px;overflow:hidden}
+.hero-bg{position:absolute;right:-140px;top:-170px;width:820px;opacity:.5;pointer-events:none}
+.hero-bg.left{right:auto;left:-260px;top:auto;bottom:-220px;width:620px;opacity:.35}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.16em;
+  color:var(--magenta);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--magenta)}
+.hero h1{font-size:clamp(36px,4.9vw,60px);font-weight:800;margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--magenta)}
+.lede{font-size:clamp(15px,1.2vw,17.5px);line-height:1.8;color:var(--ink-soft);max-width:33em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.hero-chips li{
+  display:flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink);
+}
+.hero-chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--magenta)}
+.hero-chips li:nth-child(2)::before{background:var(--sky)}
+.hero-chips li:nth-child(3)::before{background:var(--yellow)}
+.hero-art{position:relative}
+.hero-art img{
+  width:100%;border-radius:26px;border:4px solid var(--ink);
+  box-shadow:16px 16px 0 rgba(247,223,103,.6);
+}
+.soon-badge{
+  position:absolute;top:-20px;left:-18px;transform:rotate(-7deg);
+  background:var(--magenta);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;
+  font-size:14px;letter-spacing:.08em;padding:10px 18px;border-radius:999px;
+  border:3px solid var(--cream);box-shadow:0 10px 20px rgba(46,42,42,.18);white-space:nowrap;
+}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--magenta);color:#fff;overflow:hidden;display:flex}
+.ticker-track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.ticker-set{display:flex;align-items:center;gap:30px;padding:11px 15px 11px 30px}
+.ticker-set span{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
+.ticker-set .star{color:var(--yellow);font-size:12px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ---------- sections ---------- */
+.sec{padding:86px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,3.3vw,42px);font-weight:800;margin:14px 0 14px}
+.sec-head p{color:var(--ink-soft);font-size:16px;line-height:1.8}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.cat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 28px 26px;position:relative;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.cat::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c)}
+.cat:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(46,42,42,.1);border-color:transparent}
+.cat-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.cat-icon{
+  width:58px;height:58px;border-radius:17px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);
+}
+.cat-icon svg{width:30px;height:30px}
+.cat-badge{
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;
+  color:var(--c);border:1.6px solid currentColor;border-radius:999px;padding:6px 12px;white-space:nowrap;
+}
+.cat h3{font-size:21px;font-weight:800;margin-bottom:10px}
+.cat p{color:var(--ink-soft);font-size:15px;line-height:1.75}
+.cat .tags{margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--c);text-transform:uppercase}
+
+/* why */
+.why{background:var(--butter);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.why-card{background:#fff;border-radius:var(--radius);padding:26px;display:flex;gap:18px;align-items:flex-start}
+.why-icon{flex:0 0 auto;width:52px;height:52px;border-radius:15px;background:var(--cream);display:grid;place-items:center;color:var(--magenta)}
+.why-icon svg{width:26px;height:26px}
+.why-card:nth-child(2) .why-icon{color:#4a9ed0;background:#EAF6FD}
+.why-card:nth-child(3) .why-icon{color:#8a63ab;background:#F3EEF8}
+.why-card:nth-child(4) .why-icon{color:#c76a2f;background:#FFF1E4}
+.why-card h3{font-size:19px;font-weight:800;margin-bottom:7px}
+.why-card p{color:var(--ink-soft);font-size:15px;line-height:1.72}
+
+/* promo */
+.promo{background:var(--magenta);color:#fff;position:relative;overflow:hidden}
+.promo::after{
+  content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.promo .sec-head{max-width:none;margin-bottom:34px}
+.promo .eyebrow{color:var(--yellow)}
+.promo .eyebrow::before{background:var(--yellow)}
+.promo h2{color:#fff}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.28)}
+.promo-item{padding:30px 30px 34px;display:flex;flex-direction:column;gap:12px;border-right:1px dashed rgba(255,255,255,.3)}
+.promo-item:last-child{border-right:0}
+.promo-item h3{font-size:20px;font-weight:800}
+.promo-item p{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.9);flex:1}
+.promo-item .btn{align-self:flex-start;margin-top:6px;font-size:15px;padding:12px 22px}
+.promo-item .outlink{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;color:#fff;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;align-self:flex-start}
+.promo-item .outlink:hover{border-color:var(--yellow)}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.info{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.info li{display:flex;gap:14px;align-items:flex-start}
+.info .dot{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--magenta)}
+.info .dot svg{width:19px;height:19px}
+.info b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);font-family:'Baloo 2',sans-serif;font-weight:700}
+.info span.val{display:block;font-size:15.5px;color:var(--ink);font-weight:500}
+.map-card{
+  position:relative;border-radius:24px;border:2px dashed var(--line-strong);
+  background:
+    linear-gradient(0deg,transparent 23px,rgba(46,42,42,.05) 24px),
+    linear-gradient(90deg,transparent 23px,rgba(46,42,42,.05) 24px),
+    var(--white);
+  background-size:24px 24px,24px 24px,auto;
+  min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:34px;text-align:center;
+}
+.map-card .pin{width:54px;height:54px;color:var(--magenta)}
+.map-card p{font-size:14.5px;color:var(--ink-soft);max-width:24em;line-height:1.7}
+.map-card .pill{background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.12em;padding:7px 14px;border-radius:999px;font-family:'Baloo 2',sans-serif}
+
+/* sns */
+.sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sns-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;
+  transition:transform .22s,box-shadow .22s;
+}
+.sns-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(46,42,42,.09)}
+.sns-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--ink)}
+.sns-card:nth-child(1) .sns-ico{background:#4a6cc4}
+.sns-card:nth-child(2) .sns-ico{background:var(--magenta)}
+.sns-card:nth-child(3) .sns-ico{background:var(--purple)}
+.sns-ico svg{width:26px;height:26px}
+.sns-card h3{font-size:19px;font-weight:800}
+.sns-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+.soon{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);border:1.5px solid currentColor;border-radius:999px;padding:5px 11px}
+
+/* footer */
+.site-footer{background:#2A2526;color:rgba(255,249,244,.78);padding:0 0 26px;margin-top:0}
+.foot-strip{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:52px;padding-bottom:34px}
+.site-footer img{height:64px;width:auto;margin-bottom:16px}
+.site-footer p{font-size:14px;line-height:1.75}
+.site-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 14px}
+.site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,249,244,.82)}
+.site-footer nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.site-footer .outlink{color:var(--yellow);font-weight:700}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,249,244,.55)}
+.foot-bottom span{letter-spacing:.02em}
+
+/* mobile CTA */
+.mobile-cta{display:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(28,22,22,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.modal-card{
+  position:relative;width:100%;max-width:520px;max-height:calc(100vh - 44px);overflow:auto;
+  background:var(--cream);border:3px solid var(--ink);border-radius:26px;padding:36px 32px 30px;
+  box-shadow:0 40px 90px rgba(0,0,0,.32);animation:pop .28s cubic-bezier(.3,1.3,.5,1);
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:8px;border-radius:22px 22px 0 0;
+  background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%);
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);font-size:20px;line-height:1;
+  display:grid;place-items:center;
+}
+.modal-close:hover{background:var(--ink);color:var(--cream)}
+.modal-card .eyebrow{margin-top:14px}
+.modal-card h2{font-size:clamp(24px,4.6vw,30px);margin:12px 0 10px;font-weight:800}
+.modal-card .sub{font-size:15px;color:var(--ink-soft);line-height:1.75}
+.code-box{
+  margin:24px 0 16px;border:2px dashed var(--magenta);border-radius:18px;background:#fff;
+  padding:18px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.code-box .code{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,6.4vw,34px);letter-spacing:.12em;color:var(--ink);line-height:1}
+.copy-btn{border:0;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:800;font-size:14px;padding:12px 18px;white-space:nowrap}
+.copy-btn.copied{background:#3b8a5a}
+.copy-btn .c-done{display:none}
+.copy-btn.copied .c-done{display:inline}
+.copy-btn.copied .c-copy{display:none}
+.fineprint{font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.modal-sns{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-strong);display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--ink-soft)}
+.modal-sns .circles{display:flex;gap:6px}
+.modal-sns .circles span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--magenta);font-size:12px;font-weight:800;font-family:'Baloo 2',sans-serif}
+body.locked{overflow:hidden}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .ticker-track{animation:none}
+  .modal-card{animation:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .main-nav{gap:18px}
+  .hero-grid{gap:36px}
+  .brand .bt small{display:none}
+}
+@media (max-width:960px){
+  :root{--hdr:68px}
+  .main-nav,.hdr-cta{display:none}
+  .nav-toggle{display:flex}
+  .lang{margin-left:auto}
+  .hero{padding:40px 0 48px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-art{order:-1}
+  .soon-badge{top:-14px;left:8px}
+  .hero-bg{display:none}
+  .cat-grid,.why-grid,.visit-grid{grid-template-columns:1fr}
+  .promo-grid{grid-template-columns:1fr;border-top:0}
+  .promo-item{border-right:0;border-top:1px solid rgba(255,255,255,.28);padding:26px 0}
+  .sns-grid{grid-template-columns:1fr}
+  .sec{padding:64px 0}
+  .foot-grid{grid-template-columns:1fr;gap:30px;padding-top:40px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .brand img{height:38px}
+  .brand .bt b{font-size:20px}
+  .hero h1{font-size:clamp(32px,8.4vw,44px)}
+  .hero-cta .btn{width:100%}
+  .mobile-cta{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,249,244,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  }
+  .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
+  body{padding-bottom:78px}
+  .code-box{padding:16px}
+  .modal-card{padding:30px 22px 24px}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="rainbow-bar" aria-hidden="true"></div>
+
+<header class="site-header" id="top">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="Goeunshop">
+      <img src="header-mark.png" alt="Goeunshop rainbow logo">
+      <span class="bt"><b>Goeunshop</b><small>BANGKOK WAREHOUSE OUTLET</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#categories"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
+      <a href="#why"><span data-lang="en" lang="en">Why Goeunshop</span><span data-lang="th" lang="th">ทำไมต้องโกอึนช้อป</span><span data-lang="ko" lang="ko">매장 특징</span></a>
+      <a href="#offers"><span data-lang="en" lang="en">Offers</span><span data-lang="th" lang="th">โปรโมชัน</span><span data-lang="ko" lang="ko">혜택</span></a>
+      <a href="#visit"><span data-lang="en" lang="en">Visit</span><span data-lang="th" lang="th">การเดินทาง</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="th" onclick="setLang('th',true)" aria-pressed="false">TH</button>
+      <button type="button" data-lang-btn="en" onclick="setLang('en',true)" aria-pressed="true" class="active">EN</button>
+      <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false">KR</button>
+    </div>
+
+    <button class="hdr-cta" type="button" onclick="openCoupon()">
+      <span data-lang="en" lang="en">10% coupon</span><span data-lang="th" lang="th">คูปอง 10%</span><span data-lang="ko" lang="ko">10% 쿠폰</span>
+    </button>
+
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <a href="#categories" onclick="closeNav()"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
+    <a href="#why" onclick="closeNav()"><span data-lang="en" lang="en">Why Goeunshop</span><span data-lang="th" lang="th">ทำไมต้องโกอึนช้อป</span><span data-lang="ko" lang="ko">매장 특징</span></a>
+    <a href="#offers" onclick="closeNav()"><span data-lang="en" lang="en">Offers</span><span data-lang="th" lang="th">โปรโมชัน</span><span data-lang="ko" lang="ko">혜택</span></a>
+    <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Visit</span><span data-lang="th" lang="th">การเดินทาง</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+    <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
+      <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <svg class="hero-bg" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+      <g fill="none" stroke-width="26">
+        <path d="M40 420a210 210 0 0 1 420 0" stroke="#F27D7D"/>
+        <path d="M74 420a176 176 0 0 1 352 0" stroke="#F7DF67"/>
+        <path d="M108 420a142 142 0 0 1 284 0" stroke="#7FC6EE"/>
+        <path d="M142 420a108 108 0 0 1 216 0" stroke="#A382BD"/>
+        <path d="M176 420a74 74 0 0 1 148 0" stroke="#E11D74"/>
+      </g>
+    </svg>
+    <svg class="hero-bg left" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+      <g fill="none" stroke-width="26">
+        <path d="M40 420a210 210 0 0 1 420 0" stroke="#F7DF67"/>
+        <path d="M74 420a176 176 0 0 1 352 0" stroke="#7FC6EE"/>
+        <path d="M108 420a142 142 0 0 1 284 0" stroke="#A382BD"/>
+      </g>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Bangkok · warehouse outlet · opening soon</span>
+          <span data-lang="th" lang="th">กรุงเทพฯ · เอาท์เล็ตโกดัง · เปิดเร็ว ๆ นี้</span>
+          <span data-lang="ko" lang="ko">방콕 · 창고형 아웃렛 · 오픈 준비 중</span>
+        </span>
+
+        <h1>
+          <span data-lang="en" lang="en">One warehouse.<br><em>Everything</em> for the whole family.</span>
+          <span data-lang="th" lang="th">โกดังเดียว<br><em>ครบ</em>ทั้งครอบครัว</span>
+          <span data-lang="ko" lang="ko">창고 하나에<br>온 가족이 <em>다</em> 있습니다</span>
+        </h1>
+
+        <p class="lede">
+          <span data-lang="en" lang="en">Women's clothing, kids' and men's wear, bags, cosmetics and Korean street food — all under one roof in Bangkok. Genuine Korean products at warehouse prices, so a family day out fits in one shopping cart.</span>
+          <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง เสื้อผ้าเด็กและผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ สินค้าเกาหลีของแท้ในราคาโกดัง ช้อปวันเดียวได้ครบทั้งบ้าน</span>
+          <span data-lang="ko" lang="ko">여성 의류부터 아동·남성 의류, 가방, 화장품, 매장 앞 K-스트리트 푸드까지 방콕에서 한자리에서. 한국 정품을 창고형 가격으로 만나보세요. 온 가족이 나들이하듯 장을 보고 오는 매장입니다.</span>
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" onclick="openCoupon()">
+            <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+            <span class="arw" aria-hidden="true">&rarr;</span>
+          </button>
+          <a class="btn btn-ghost" href="#categories">
+            <span data-lang="en" lang="en">See what's inside</span><span data-lang="th" lang="th">ดูว่ามีอะไรบ้าง</span><span data-lang="ko" lang="ko">매장 둘러보기</span>
+          </a>
+        </div>
+
+        <ul class="hero-chips">
+          <li><span data-lang="en" lang="en">Korean genuine products</span><span data-lang="th" lang="th">สินค้าเกาหลีของแท้</span><span data-lang="ko" lang="ko">한국 정품</span></li>
+          <li><span data-lang="en" lang="en">Thai FDA-approved cosmetics</span><span data-lang="th" lang="th">เครื่องสำอางผ่าน อย. ไทย</span><span data-lang="ko" lang="ko">태국 FDA 허가 화장품</span></li>
+          <li><span data-lang="en" lang="en">K-street food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">K-스트리트 푸드</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <span class="soon-badge">
+          <span data-lang="en" lang="en">OPENING SOON</span><span data-lang="th" lang="th">เปิดเร็ว ๆ นี้</span><span data-lang="ko" lang="ko">오픈 준비 중</span>
+        </span>
+        <img src="assets/hero-illustration.jpg" width="1602" height="901" alt="Illustration of a family shopping in the Goeunshop warehouse outlet in Bangkok">
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" data-lang="en">
+      <div class="ticker-set">
+        <span>OPENING SOON</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+      </div>
+      <div class="ticker-set">
+        <span>OPENING SOON</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+      </div>
+    </div>
+    <div class="ticker-track" data-lang="th" lang="th">
+      <div class="ticker-set">
+        <span>เปิดเร็ว ๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+      </div>
+      <div class="ticker-set">
+        <span>เปิดเร็ว ๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+      </div>
+    </div>
+    <div class="ticker-track" data-lang="ko" lang="ko">
+      <div class="ticker-set">
+        <span>오픈 준비 중</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+      </div>
+      <div class="ticker-set">
+        <span>오픈 준비 중</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="sec" id="categories">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">What's inside</span>
+          <span data-lang="th" lang="th">มีอะไรในร้าน</span>
+          <span data-lang="ko" lang="ko">매장 구성</span>
+        </span>
+        <h2>
+          <span data-lang="en" lang="en">Four sections, one shopping trip</span>
+          <span data-lang="th" lang="th">สี่โซน ครบในที่เดียว</span>
+          <span data-lang="ko" lang="ko">네 개의 매장, 한 번의 쇼핑</span>
+        </h2>
+        <p>
+          <span data-lang="en" lang="en">Everything a family needs in a single visit — from school-run clothes to a snack on the way home.</span>
+          <span data-lang="th" lang="th">ทุกอย่างที่ครอบครัวต้องใช้ในครั้งเดียว ตั้งแต่เสื้อผ้าไปโรงเรียนจนถึงของกินระหว่างทางกลับบ้าน</span>
+          <span data-lang="ko" lang="ko">등굣길 옷부터 집에 가는 길에 먹을 간식까지, 한 번 들러 온 가족 몫을 다 담아 가세요.</span>
+        </p>
+      </div>
+
+      <div class="cat-grid">
+        <article class="cat reveal" style="--c:#E11D74">
+          <div class="cat-top">
+            <span class="cat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 3.8h5.6l.9 2.7 2.8 1-1.9 3.7-1.3-.7.9 9.7H8.8l.9-9.7-1.3.7L6.5 7.5l2.8-1z"/></svg>
+            </span>
+            <span class="cat-badge">WOMEN</span>
+          </div>
+          <h3>
+            <span data-lang="en" lang="en">Women's wear, bags &amp; accessories</span>
+            <span data-lang="th" lang="th">เสื้อผ้า กระเป๋า และแอคเซสซอรีผู้หญิง</span>
+            <span data-lang="ko" lang="ko">여성 의류 · 가방 · 잡화</span>
+          </h3>
+          <p>
+            <span data-lang="en" lang="en">Dresses, tops, denim, bags and accessories for everyday and for work — new styles filling the racks every week.</span>
+            <span data-lang="th" lang="th">เดรส เสื้อ เอาจีนส์ กระเป๋า และแอคเซสซอรีสำหรับใส่ทุกวันและใส่ทำงาน สไตล์ใหม่เข้าชั้นทุกสัปดาห์</span>
+            <span data-lang="ko" lang="ko">데일리부터 출근룩까지, 드레스·티셔츠·데님과 가방·잡화를 매주 새로 채워 둡니다.</span>
+          </p>
+          <p class="tags"><span data-lang="en" lang="en">Dresses · Bags · Accessories</span><span data-lang="th" lang="th">เดรส · กระเป๋า · แอคเซสซอรี</span><span data-lang="ko" lang="ko">드레스 · 가방 · 잡화</span></p>
+        </article>
+
+        <article class="cat reveal" style="--c:#3F9FD6">
+          <div class="cat-top">
+            <span class="cat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6.6" r="2.5"/><path d="M8 9.6c-2 0-3.2 1.5-3.2 3.5v6.3h2.5v-4.2h1.4v4.2h2.5v-6.3c0-2-1.2-3.5-3.2-3.5z"/><circle cx="17" cy="10.4" r="1.9"/><path d="M17 12.5c-1.5 0-2.4 1.2-2.4 2.7v4.2h1.8v-3h1.2v3h1.8v-4.2c0-1.5-.9-2.7-2.4-2.7z"/></svg>
+            </span>
+            <span class="cat-badge" style="--c:#3F9FD6">KIDS · MEN</span>
+          </div>
+          <h3>
+            <span data-lang="en" lang="en">Kids' and men's clothing</span>
+            <span data-lang="th" lang="th">เสื้อผ้าเด็กและผู้ชาย</span>
+            <span data-lang="ko" lang="ko">아동 · 남성 의류</span>
+          </h3>
+          <p>
+            <span data-lang="en" lang="en">School clothes, kids' shoes, men's shirts, tees and trousers — sizes for every member of the family.</span>
+            <span data-lang="th" lang="th">ชุดไปโรงเรียน รองเท้าเด็ก เสื้อเชิ้ต เสื้อยืด และกางเกงผู้ชาย ไซซ์ครบทั้งครอบครัว</span>
+            <span data-lang="ko" lang="ko">학교 갈 옷과 아동 신발, 남성 셔츠·티셔츠·팬츠까지 온 가족 사이즈로 준비합니다.</span>
+          </p>
+          <p class="tags" style="--c:#3F9FD6"><span data-lang="en" lang="en">Kids · Shoes · Men's basics</span><span data-lang="th" lang="th">เด็ก · รองเท้า · เสื้อพื้นฐานผู้ชาย</span><span data-lang="ko" lang="ko">아동 · 신발 · 남성 기본</span></p>
+        </article>
+
+        <article class="cat reveal" style="--c:#A382BD">
+          <div class="cat-top">
+            <span class="cat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="7" height="12" rx="2"/><rect x="10" y="4.5" width="4" height="3.2" rx="1.1"/><path d="M18.5 11.5c1.4 1.7 2.2 3 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-1.1.8-2.4 2.2-4.1z"/></svg>
+            </span>
+            <span class="cat-badge" style="--c:#A382BD">THAI FDA</span>
+          </div>
+          <h3>
+            <span data-lang="en" lang="en">Cosmetics &amp; skincare</span>
+            <span data-lang="th" lang="th">เครื่องสำอางและสกินแคร์</span>
+            <span data-lang="ko" lang="ko">화장품 · 스킨케어</span>
+          </h3>
+          <p>
+            <span data-lang="en" lang="en">Korean-made skincare and makeup, chosen for Thai skin and registered with the Thai FDA.</span>
+            <span data-lang="th" lang="th">สกินแคร์และเมคอัพจากเกาหลี คัดสรรให้เหมาะกับผิวคนไทย และขึ้นทะเบียนกับ อย. ไทยแล้ว</span>
+            <span data-lang="ko" lang="ko">태국 피부에 맞춰 고른 한국산 스킨케어·메이크업. 태국 FDA 허가를 받은 제품만 들여옵니다.</span>
+          </p>
+          <p class="tags" style="--c:#A382BD"><span data-lang="en" lang="en">Skincare · Makeup · Genuine Korean</span><span data-lang="th" lang="th">สกินแคร์ · เมคอัพ · เกาหลีของแท้</span><span data-lang="ko" lang="ko">스킨케어 · 메이크업 · 한국 정품</span></p>
+        </article>
+
+        <article class="cat reveal" style="--c:#D9822B">
+          <div class="cat-top">
+            <span class="cat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5 19.5 4.5"/><circle cx="8" cy="16" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="16" cy="8" r="2.6"/></svg>
+            </span>
+            <span class="cat-badge" style="--c:#D9822B">STREET FOOD</span>
+          </div>
+          <h3>
+            <span data-lang="en" lang="en">K-street food at the door</span>
+            <span data-lang="th" lang="th">สตรีทฟู้ดเกาหลีหน้าร้าน</span>
+            <span data-lang="ko" lang="ko">매장 앞 K-스트리트 푸드</span>
+          </h3>
+          <p>
+            <span data-lang="en" lang="en">Tteokbokki, kimbap and corn dogs by the entrance — the reason the kids will ask to come along.</span>
+            <span data-lang="th" lang="th">ต็อกบกกี คิมบับ และคอร์นด็อกที่หน้าร้าน เหตุผลที่เด็ก ๆ จะขอตามมาด้วย</span>
+            <span data-lang="ko" lang="ko">떡볶이, 김밥, 핫도그까지 매장 앞에서. 아이들이 먼저 가자고 하는 이유입니다.</span>
+          </p>
+          <p class="tags" style="--c:#D9822B"><span data-lang="en" lang="en">Tteokbokki · Kimbap · Snacks</span><span data-lang="th" lang="th">ต็อกบกกี · คิมบับ · ของกินเล่น</span><span data-lang="ko" lang="ko">떡볶이 · 김밥 · 간식</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec why" id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Why Goeunshop</span>
+          <span data-lang="th" lang="th">ทำไมต้องโกอึนช้อป</span>
+          <span data-lang="ko" lang="ko">고은이네에서 장 보는 이유</span>
+        </span>
+        <h2>
+          <span data-lang="en" lang="en">Built for a family's Saturday</span>
+          <span data-lang="th" lang="th">ออกแบบมาเพื่อวันหยุดของครอบครัว</span>
+          <span data-lang="ko" lang="ko">온 가족 토요일을 위해 만든 매장</span>
+        </h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.4 20.8a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4V4.6a1.6 1.6 0 0 1 1.6-1.6h8.4a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg>
+          </span>
+          <div>
+            <h3><span data-lang="en" lang="en">Warehouse prices</span><span data-lang="th" lang="th">ราคาโกดัง</span><span data-lang="ko" lang="ko">창고형 가격</span></h3>
+            <p>
+              <span data-lang="en" lang="en">We buy in bulk and keep the store simple. What we save on fittings goes onto the price tag, not into the interior.</span>
+              <span data-lang="th" lang="th">เราซื้อเป็นล็อตใหญ่และตกแต่งร้านแบบเรียบง่าย ส่วนที่ประหยัดได้ไปอยู่ที่ป้ายราคา ไม่ใช่ค่าตกแต่งร้าน</span>
+              <span data-lang="ko" lang="ko">대량으로 들여오고 매장은 단순하게 꾸몄습니다. 아낀 만큼은 인테리어가 아니라 가격표에 담았습니다.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.5 20v-5.6h5V20"/></svg>
+          </span>
+          <div>
+            <h3><span data-lang="en" lang="en">One stop for the family</span><span data-lang="th" lang="th">ช้อปครบจบที่เดียว</span><span data-lang="ko" lang="ko">온 가족 원스톱</span></h3>
+            <p>
+              <span data-lang="en" lang="en">Women's, men's and kids' clothing, cosmetics and food in one building. Park once, walk out with everyone's list done.</span>
+              <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง ผู้ชาย เด็ก เครื่องสำอาง และอาหารอยู่ในอาคารเดียว จอดรถครั้งเดียวก็ครบ</span>
+              <span data-lang="ko" lang="ko">여성·남성·아동 의류와 화장품, 먹거리까지 한 건물에서. 주차 한 번으로 온 가족 몫을 끝냅니다.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.5 6v5.6c0 4.3-3 7.3-7.5 9.2-4.5-1.9-7.5-4.9-7.5-9.2V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.3"/></svg>
+          </span>
+          <div>
+            <h3><span data-lang="en" lang="en">Genuine Korean, Thai FDA</span><span data-lang="th" lang="th">เกาหลีของแท้ อย. ไทย</span><span data-lang="ko" lang="ko">한국 정품 · 태국 FDA</span></h3>
+            <p>
+              <span data-lang="en" lang="en">Korean-made products, and cosmetics registered with the Thai FDA. What you read on the label is what you get.</span>
+              <span data-lang="th" lang="th">สินค้าผลิตจากเกาหลี และเครื่องสำอางที่ขึ้นทะเบียนกับ อย. ไทยแล้ว ตรงตามที่เขียนบนฉลาก</span>
+              <span data-lang="ko" lang="ko">한국에서 만든 제품, 화장품은 태국 FDA 허가를 받은 것만 취급합니다. 라벨에 적힌 그대로입니다.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5h16a8 8 0 0 1-16 0z"/><path d="M12 12.5V9"/><path d="M9.5 9c0-1.4 1.1-2.5 2.5-2.5S14.5 7.6 14.5 9"/><path d="M3 16.5h18"/></svg>
+          </span>
+          <div>
+            <h3><span data-lang="en" lang="en">A day out, not a chore</span><span data-lang="th" lang="th">ออกไปเที่ยว ไม่ใช่ไปธุระ</span><span data-lang="ko" lang="ko">볼일이 아니라 나들이</span></h3>
+            <p>
+              <span data-lang="en" lang="en">Street food at the entrance turns a shopping trip into something the whole family enjoys.</span>
+              <span data-lang="th" lang="th">สตรีทฟู้ดที่หน้าร้านเปลี่ยนการช้อปให้เป็นการออกไปเที่ยวที่ทั้งครอบครัวชอบ</span>
+              <span data-lang="ko" lang="ko">입구의 스트리트 푸드가 장보기를 온 가족이 즐기는 나들이로 바꿔 줍니다.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="sec promo" id="offers">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Opening offers</span>
+          <span data-lang="th" lang="th">โปรโมชันเปิดร้าน</span>
+          <span data-lang="ko" lang="ko">오픈 기념 혜택</span>
+        </span>
+        <h2>
+          <span data-lang="en" lang="en">Three ways to save on your first visit</span>
+          <span data-lang="th" lang="th">สามทางประหยัดสำหรับการมาเยือนครั้งแรก</span>
+          <span data-lang="ko" lang="ko">첫 방문에 챙길 세 가지 혜택</span>
+        </h2>
+      </div>
+
+      <div class="promo-grid">
+        <div class="promo-item reveal">
+          <h3><span data-lang="en" lang="en">10% welcome coupon</span><span data-lang="th" lang="th">คูปองต้อนรับ 10%</span><span data-lang="ko" lang="ko">10% 웰컴 쿠폰</span></h3>
+          <p>
+            <span data-lang="en" lang="en">Get your opening coupon here at goeunshop.com and show the code at the checkout.</span>
+            <span data-lang="th" lang="th">รับคูปองเปิดร้านได้ที่นี่ที่ goeunshop.com แล้วแสดงรหัสที่แคชเชียร์</span>
+            <span data-lang="ko" lang="ko">goeunshop.com에서 오픈 기념 쿠폰을 받아 계산할 때 코드를 보여 주세요.</span>
+          </p>
+          <button class="btn btn-cream" type="button" onclick="openCoupon()">
+            <span data-lang="en" lang="en">Get the coupon</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
+            <span class="arw" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
+        <div class="promo-item reveal">
+          <h3><span data-lang="en" lang="en">With Regent &amp; iamregent</span><span data-lang="th" lang="th">กับรีเจ้นท์และ iamregent</span><span data-lang="ko" lang="ko">리젠트 · iamregent와 함께</span></h3>
+          <p>
+            <span data-lang="en" lang="en">Goeunshop is part of the Regent International family in Thailand. More K-beauty and K-lifestyle finds online at iamregent.</span>
+            <span data-lang="th" lang="th">โกอึนช้อปเป็นส่วนหนึ่งของครอบครัวรีเจ้นท์ อินเตอร์เนชั่นแนลในไทย สินค้า K-beauty และ K-lifestyle เพิ่มเติมทางออนไลน์ที่ iamregent</span>
+            <span data-lang="ko" lang="ko">고은이네는 태국 리젠트 인터내셔널의 가족 브랜드입니다. K-뷰티·K-라이프스타일은 온라인 iamregent에서도 만나보세요.</span>
+          </p>
+          <a class="outlink" href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com &nearr;</a>
+        </div>
+
+        <div class="promo-item reveal">
+          <h3><span data-lang="en" lang="en">Opening news first</span><span data-lang="th" lang="th">รู้ข่าวเปิดร้านก่อนใคร</span><span data-lang="ko" lang="ko">오픈 소식 가장 먼저</span></h3>
+          <p>
+            <span data-lang="en" lang="en">Opening date, address and first-week deals will be posted on our Facebook, Instagram and TikTok.</span>
+            <span data-lang="th" lang="th">วันเปิดร้าน ที่อยู่ และโปรสัปดาห์แรก จะประกาศทาง Facebook Instagram และ TikTok ของเรา</span>
+            <span data-lang="ko" lang="ko">오픈 날짜와 주소, 첫 주 혜택은 Facebook · Instagram · TikTok에서 가장 먼저 알려드립니다.</span>
+          </p>
+          <a class="outlink" href="#sns">
+            <span data-lang="en" lang="en">See our channels</span><span data-lang="th" lang="th">ดูช่องทางของเรา</span><span data-lang="ko" lang="ko">채널 보기</span> &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec" id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Visit us</span>
+          <span data-lang="th" lang="th">มาเยี่ยมเรา</span>
+          <span data-lang="ko" lang="ko">오시는 길</span>
+        </span>
+        <h2 style="font-size:clamp(28px,3.3vw,42px);font-weight:800;margin:14px 0 14px">
+          <span data-lang="en" lang="en">Find us in Bangkok</span>
+          <span data-lang="th" lang="th">หาเราให้เจอในกรุงเทพฯ</span>
+          <span data-lang="ko" lang="ko">방콕에서 만나요</span>
+        </h2>
+        <p class="lede">
+          <span data-lang="en" lang="en">We're preparing our first warehouse store. The address, opening date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
+          <span data-lang="th" lang="th">เรากำลังเตรียมโกดังสาขาแรก ที่อยู่ วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">첫 창고형 매장을 준비하고 있습니다. 주소와 오픈 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
+        </p>
+
+        <ul class="info">
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">Address</span><span data-lang="th" lang="th">ที่อยู่</span><span data-lang="ko" lang="ko">주소</span></b>
+              <span class="val"><span data-lang="en" lang="en">Bangkok, Thailand — the exact address will be announced with the opening.</span><span data-lang="th" lang="th">กรุงเทพฯ ประเทศไทย — จะประกาศที่อยู่ชัดเจนพร้อมวันเปิดร้าน</span><span data-lang="ko" lang="ko">태국 방콕 — 정확한 주소는 오픈과 함께 공개합니다.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาเปิด-ปิด</span><span data-lang="ko" lang="ko">영업시간</span></b>
+              <span class="val"><span data-lang="en" lang="en">Announced together with the opening date.</span><span data-lang="th" lang="th">จะแจ้งพร้อมวันเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 날짜와 함께 안내드립니다.</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.8 9v7.5h12.4V9"/><path d="M9.5 16.5V13h5v3.5"/><path d="M3.5 19.5h17"/></svg></span>
+            <div>
+              <b><span data-lang="en" lang="en">The store</span><span data-lang="th" lang="th">ตัวร้าน</span><span data-lang="ko" lang="ko">매장</span></b>
+              <span class="val"><span data-lang="en" lang="en">A warehouse-style outlet you can walk through with the whole family, cart included.</span><span data-lang="th" lang="th">เอาท์เล็ตโกดังที่เดินช้อปได้ทั้งครอบครัว พร้อมรถเข็น</span><span data-lang="ko" lang="ko">카트를 끌고 온 가족이 함께 걷고 고를 수 있는 창고형 매장입니다.</span></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="map-card reveal" role="img" aria-label="Map placeholder: the store location will be added when the address is confirmed">
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg>
+        <span class="pill"><span data-lang="en" lang="en">MAP COMING SOON</span><span data-lang="th" lang="th">แผนที่เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">지도 준비 중</span></span>
+        <p>
+          <span data-lang="en" lang="en">The map and the exact address will be updated on this page once the store location is confirmed.</span>
+          <span data-lang="th" lang="th">แผนที่และที่อยู่ชัดเจนจะอัปเดตในหน้านี้เมื่อสถานที่ของร้านยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">매장 위치가 확정되면 이 페이지에 지도와 정확한 주소를 업데이트합니다.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SNS -->
+  <section class="sec" id="sns" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">
+          <span data-lang="en" lang="en">Follow the opening</span>
+          <span data-lang="th" lang="th">ติดตามข่าวเปิดร้าน</span>
+          <span data-lang="ko" lang="ko">오픈 소식 받아 보세요</span>
+        </span>
+        <h2>
+          <span data-lang="en" lang="en">Be there on day one</span>
+          <span data-lang="th" lang="th">มาอยู่ด้วยกันในวันแรก</span>
+          <span data-lang="ko" lang="ko">오픈 첫날, 가장 먼저</span>
+        </h2>
+        <p>
+          <span data-lang="en" lang="en">The official Goeunshop channels open together with the store. Coupons, the opening date and daily deals will be posted there first.</span>
+          <span data-lang="th" lang="th">ช่องทางอย่างเป็นทางการของโกอึนช้อปจะเปิดพร้อมร้าน คูปอง วันเปิดร้าน และโปรประจำวันจะลงที่นั่นก่อนใคร</span>
+          <span data-lang="ko" lang="ko">고은이네 공식 채널은 매장과 함께 열립니다. 쿠폰과 오픈 날짜, 매일의 혜택을 가장 먼저 전해 드립니다.</span>
+        </p>
+      </div>
+
+      <div class="sns-grid">
+        <div class="sns-card reveal">
+          <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21.5v-8.1h2.8l.4-3.2h-3.2V8.2c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.1H7.1v3.2h2.8v8.1z"/></svg></span>
+          <h3>Facebook</h3>
+          <p><span data-lang="en" lang="en">Opening date, store news and weekly promotions.</span><span data-lang="th" lang="th">วันเปิดร้าน ข่าวร้าน และโปรโมชันรายสัปดาห์</span><span data-lang="ko" lang="ko">오픈 날짜와 매장 소식, 주간 프로모션을 전합니다.</span></p>
+          <span class="soon"><span data-lang="en" lang="en">Coming soon</span><span data-lang="th" lang="th">เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">곧 공개</span></span>
+        </div>
+        <div class="sns-card reveal">
+          <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Instagram</h3>
+          <p><span data-lang="en" lang="en">New arrivals on the racks, and the food at the front door.</span><span data-lang="th" lang="th">สินค้าใหม่บนชั้น และของกินหน้าร้าน</span><span data-lang="ko" lang="ko">매주 새로 들어오는 옷과 매장 앞 먹거리 소식.</span></p>
+          <span class="soon"><span data-lang="en" lang="en">Coming soon</span><span data-lang="th" lang="th">เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">곧 공개</span></span>
+        </div>
+        <div class="sns-card reveal">
+          <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h2.3a4.2 4.2 0 0 0 3.7 3.4v2.8a6.7 6.7 0 0 1-3.7-1.3v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9z"/></svg></span>
+          <h3>TikTok</h3>
+          <p><span data-lang="en" lang="en">A first look inside the warehouse before we open.</span><span data-lang="th" lang="th">พาดูในโกดังก่อนใครก่อนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 전, 창고 안을 먼저 보여 드립니다.</span></p>
+          <span class="soon"><span data-lang="en" lang="en">Coming soon</span><span data-lang="th" lang="th">เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">곧 공개</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-strip" aria-hidden="true"></div>
+  <div class="wrap foot-grid">
+    <div>
+      <img src="footer-logo.png" alt="Goeunshop" width="334" height="260">
+      <p>
+        <span data-lang="en" lang="en">A warehouse outlet for the whole family, in Bangkok.</span>
+        <span data-lang="th" lang="th">เอาท์เล็ตโกดังสำหรับทั้งครอบครัว ในกรุงเทพฯ</span>
+        <span data-lang="ko" lang="ko">방콕의 온 가족 창고형 아웃렛.</span>
+      </p>
+    </div>
+    <div>
+      <h4><span data-lang="en" lang="en">Explore</span><span data-lang="th" lang="th">ดูเพิ่มเติม</span><span data-lang="ko" lang="ko">둘러보기</span></h4>
+      <nav>
+        <a href="#categories"><span data-lang="en" lang="en">Categories</span><span data-lang="th" lang="th">หมวดสินค้า</span><span data-lang="ko" lang="ko">쇼핑 카테고리</span></a>
+        <a href="#offers"><span data-lang="en" lang="en">Opening offers</span><span data-lang="th" lang="th">โปรโมชันเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 혜택</span></a>
+        <a href="#visit"><span data-lang="en" lang="en">Visit us</span><span data-lang="th" lang="th">มาเยี่ยมเรา</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+        <a href="#sns"><span data-lang="en" lang="en">SNS</span><span data-lang="th" lang="th">SNS</span><span data-lang="ko" lang="ko">SNS</span></a>
+      </nav>
+    </div>
+    <div>
+      <h4><span data-lang="en" lang="en">Operated by</span><span data-lang="th" lang="th">ดำเนินการโดย</span><span data-lang="ko" lang="ko">운영</span></h4>
+      <p>
+        <span data-lang="en" lang="en">Regent International Thailand — trade, distribution and K-lifestyle in Korea and Thailand.</span>
+        <span data-lang="th" lang="th">รีเจ้นท์ อินเตอร์เนชั่นแนล ไทยแลนด์ — การค้า การจัดจำหน่าย และไลฟ์สไตล์เกาหลีในเกาหลีและไทย</span>
+        <span data-lang="ko" lang="ko">리젠트 인터내셔널 태국 — 한국과 태국을 잇는 무역·유통·K-라이프스타일.</span>
+      </p>
+      <p style="margin-top:10px"><a class="outlink" href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com &nearr;</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Goeunshop</span>
+    <span>www.goeunshop.com</span>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <button type="button" onclick="openCoupon()">
+    <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+  </button>
+</div>
+
+<!-- COUPON MODAL -->
+<div class="modal" id="couponModal" role="dialog" aria-modal="true" aria-labelledby="couponTitle" hidden>
+  <div class="modal-card" role="document">
+    <button class="modal-close" type="button" id="modalClose" onclick="closeCoupon()" aria-label="Close">×</button>
+    <span class="eyebrow">
+      <span data-lang="en" lang="en">Goeunshop opening coupon</span>
+      <span data-lang="th" lang="th">คูปองเปิดร้านโกอึนช้อป</span>
+      <span data-lang="ko" lang="ko">고은이네 오픈 기념 쿠폰</span>
+    </span>
+    <h2 id="couponTitle">
+      <span data-lang="en" lang="en">Your 10% welcome coupon</span>
+      <span data-lang="th" lang="th">คูปองต้อนรับ 10% ของคุณ</span>
+      <span data-lang="ko" lang="ko">10% 웰컴 쿠폰</span>
+    </h2>
+    <p class="sub">
+      <span data-lang="en" lang="en">Show this code at the checkout when the store opens. It works at the Goeunshop warehouse store in Bangkok.</span>
+      <span data-lang="th" lang="th">แสดงรหัสนี้ที่แคชเชียร์เมื่อร้านเปิด ใช้ได้ที่ร้านโกอึนช้อปในกรุงเทพฯ</span>
+      <span data-lang="ko" lang="ko">매장이 문을 열면 계산할 때 이 코드를 보여 주세요. 방콕 고은이네 매장에서 사용할 수 있습니다.</span>
+    </p>
+
+    <div class="code-box">
+      <span class="code" id="couponCode">GOEUN10</span>
+      <button class="copy-btn" type="button" id="copyBtn" onclick="copyCode()">
+        <span class="c-copy" data-lang="en" lang="en">Copy code</span><span class="c-done" data-lang="en" lang="en">Copied!</span>
+        <span class="c-copy" data-lang="th" lang="th">คัดลอกรหัส</span><span class="c-done" data-lang="th" lang="th">คัดลอกแล้ว</span>
+        <span class="c-copy" data-lang="ko" lang="ko">코드 복사</span><span class="c-done" data-lang="ko" lang="ko">복사했어요</span>
+      </button>
+    </div>
+
+    <p class="fineprint">
+      <span data-lang="en" lang="en">One code per person. Available after the store opening; the coupon can't be exchanged for cash.</span>
+      <span data-lang="th" lang="th">หนึ่งรหัสต่อหนึ่งท่าน ใช้ได้หลังร้านเปิด และไม่สามารถแลกเป็นเงินสดได้</span>
+      <span data-lang="ko" lang="ko">1인 1매, 매장 오픈 후 사용 가능하며 현금으로 교환되지 않습니다.</span>
+    </p>
+
+    <div class="modal-sns">
+      <span class="circles" aria-hidden="true"><span>f</span><span>ig</span><span>♪</span></span>
+      <span class="val">
+        <span data-lang="en" lang="en">Follow Goeunshop on Facebook, Instagram and TikTok for the opening date.</span>
+        <span data-lang="th" lang="th">ติดตามโกอึนช้อปทาง Facebook Instagram และ TikTok เพื่อรับวันเปิดร้าน</span>
+        <span data-lang="ko" lang="ko">Facebook · Instagram · TikTok에서 오픈 날짜를 가장 먼저 알려드립니다.</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LANGS = ['th','en','ko'];
+  var META = {
+    en: {
+      title: 'Goeunshop — Bangkok Warehouse Outlet for the Whole Family',
+      desc: "Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices. Get a 10% opening coupon at goeunshop.com."
+    },
+    th: {
+      title: 'โกอึนช้อป (Goeunshop) — เอาท์เล็ตโกดังกรุงเทพฯ ครบทั้งครอบครัว',
+      desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ สินค้าเกาหลีของแท้ในราคาโกดัง รับคูปองส่วนลด 10% ที่ goeunshop.com'
+    },
+    ko: {
+      title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛',
+      desc: '여성·아동·남성 의류와 가방, 화장품, 매장 앞 K-스트리트 푸드까지 방콕에서 한자리에서. 한국 정품을 창고형 가격으로. goeunshop.com에서 10% 할인 쿠폰을 받아 가세요.'
+    }
+  };
+
+  function detectLang(){
+    var fromQuery = '';
+    try { fromQuery = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch(e){}
+    if (LANGS.indexOf(fromQuery) > -1) return fromQuery;
+
+    try {
+      var saved = localStorage.getItem('gs_lang');
+      if (saved && LANGS.indexOf(saved) > -1) return saved;
+    } catch(e){}
+
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++){
+      var p = String(langs[i] || '').toLowerCase().slice(0,2);
+      if (p === 'th') return 'th';
+      if (p === 'ko') return 'ko';
+      if (p === 'en') return 'en';
+    }
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/Bangkok|Vientiane|Phnom_Penh|Yangon|Kuala_Lumpur/i.test(tz)) return 'th';
+      if (/Seoul|Pyongyang/i.test(tz)) return 'ko';
+    } catch(e){}
+    return 'en';
+  }
+
+  window.setLang = function(code, manual){
+    if (LANGS.indexOf(code) === -1) code = 'en';
+    document.documentElement.setAttribute('data-lang-active', code);
+    document.documentElement.setAttribute('lang', code);
+
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-lang-btn') === code;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    var meta = META[code] || META.en;
+    document.title = meta.title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', meta.desc);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute('content', meta.title);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute('content', meta.desc);
+
+    if (manual){
+      try { localStorage.setItem('gs_lang', code); } catch(e){}
+    }
+  };
+
+  /* header shadow */
+  var header = document.querySelector('.site-header');
+  function onScroll(){
+    if (!header) return;
+    header.classList.toggle('scrolled', (window.scrollY || document.documentElement.scrollTop || 0) > 8);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* mobile nav */
+  window.toggleNav = function(){
+    var open = !document.body.classList.contains('nav-open');
+    document.body.classList.toggle('nav-open', open);
+    var t = document.querySelector('.nav-toggle');
+    if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  window.closeNav = function(){
+    document.body.classList.remove('nav-open');
+    var t = document.querySelector('.nav-toggle');
+    if (t) t.setAttribute('aria-expanded', 'false');
+  };
+
+  /* coupon modal */
+  var modal = document.getElementById('couponModal');
+  var lastFocus = null;
+
+  window.openCoupon = function(){
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('locked');
+    var c = document.getElementById('modalClose');
+    if (c) c.focus();
+  };
+  window.closeCoupon = function(){
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('locked');
+    var btn = document.getElementById('copyBtn');
+    if (btn) btn.classList.remove('copied');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  if (modal){
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) window.closeCoupon();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (modal && !modal.hidden) window.closeCoupon();
+      window.closeNav();
+    }
+  });
+
+  window.copyCode = function(){
+    var code = 'GOEUN10';
+    var btn = document.getElementById('copyBtn');
+    var done = function(){
+      if (!btn) return;
+      btn.classList.add('copied');
+      window.setTimeout(function(){ btn.classList.remove('copied'); }, 2400);
+    };
+    var fallback = function(){
+      try {
+        var node = document.getElementById('couponCode');
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = document.execCommand('copy');
+        sel.removeAllRanges();
+        if (ok) done();
+      } catch(e){}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  };
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin: '0px 0px -6% 0px', threshold: 0.08});
+    for (var i = 0; i < items.length; i++) io.observe(items[i]);
+  } else {
+    for (var j = 0; j < items.length; j++) items[j].classList.add('in');
+  }
+
+  /* language */
+  window.setLang(detectLang(), false);
+})();
+</script>
+</body>
+</html>
