@@ -1706,27 +1706,31 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
   /* inquiries -> info@regentinter.com */
   var CONTACT_EMAIL = 'info@regentinter.com';
-  var CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
   var CF_MSG = {
-    sending: {ko:'보내는 중…', en:'Sending…', th:'กำลังส่ง…'},
-    ok: {ko:'문의가 접수되었습니다. 확인 후 회신드리겠습니다.', en:'Your inquiry has been received. We will check it and reply.', th:'ได้รับคำถามของคุณแล้ว เราจะตรวจสอบและติดต่อกลับ'},
-    mail: {ko:'메일 앱이 열립니다. 열리지 않으면 info@regentinter.com으로 보내 주세요.', en:'Your mail app will open. If it does not, please write to info@regentinter.com.', th:'ระบบจะเปิดแอปอีเมล หากไม่เปิด กรุณาส่งมาที่ info@regentinter.com'},
-    err: {ko:'전송하지 못했습니다. info@regentinter.com으로 직접 보내 주세요.', en:'We could not send it. Please write to info@regentinter.com directly.', th:'ส่งไม่สำเร็จ กรุณาส่งมาที่ info@regentinter.com โดยตรง'}
+    ok: {ko:'메일 앱이 열렸습니다. 전송 버튼을 눌러 주세요. 메일 앱이 없다면 info@regentinter.com으로 보내 주세요.', en:'Your mail app has opened — press send there. If it did not open, please write to info@regentinter.com.', th:'เปิดแอปอีเมลแล้ว กรุณากดส่ง หากไม่เปิด กรุณาส่งมาที่ info@regentinter.com'},
+    err: {ko:'메일 앱을 열지 못했습니다. info@regentinter.com으로 보내 주세요.', en:'We could not open your mail app. Please write to info@regentinter.com.', th:'เปิดแอปอีเมลไม่สำเร็จ กรุณาส่งมาที่ info@regentinter.com'}
   };
   function cfLang(){ return document.documentElement.getAttribute('data-lang-active') || 'en'; }
   function cfSetStatus(state, key){
     var el = document.getElementById('cfStatus');
     if (!el) return;
     el.hidden = false;
-    el.className = 'cf-status ' + (state === 'ok' ? 'ok' : (state === 'err' ? 'err' : ''));
+    el.className = 'cf-status ' + (state === 'ok' ? 'ok' : 'err');
     el.textContent = (CF_MSG[key] || CF_MSG.err)[cfLang()] || CF_MSG.err.en;
   }
-  function cfMailto(data){
+  function cfCompose(data){
     var lines = [];
-    for (var k in data){ if (Object.prototype.hasOwnProperty.call(data, k) && String(data[k]).trim() && k.charAt(0) !== '_') lines.push(k + ': ' + data[k]); }
-    var subject = '[Goeunshop] ' + (data.type || 'Inquiry') + ' - ' + (data.name || '');
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    for (var k in data){
+      if (Object.prototype.hasOwnProperty.call(data, k) && String(data[k]).trim() && k.charAt(0) !== '_' && k !== 'source') {
+        lines.push(k + ': ' + data[k]);
+      }
+    }
+    lines.push('source: goeunshop.com');
+    return {
+      subject: '[Goeunshop] ' + (data.type || 'Inquiry') + ' - ' + (data.name || ''),
+      body: lines.join('\n')
+    };
   }
   window.sendInquiry = function(e){
     if (e) e.preventDefault();
@@ -1735,22 +1739,14 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     if (!form.checkValidity()){ form.reportValidity(); return; }
     var fd = new FormData(form), data = {};
     fd.forEach(function(v,k){ data[k] = v; });
-    data._subject = '[Goeunshop] ' + (data.type || 'Inquiry') + ' - ' + (data.name || '');
-    form.classList.add('sending');
-    cfSetStatus('', 'sending');
-    var fallback = function(){ form.classList.remove('sending'); cfSetStatus('err','mail'); cfMailto(data); };
+    var msg = cfCompose(data);
+    var url = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(msg.subject) + '&body=' + encodeURIComponent(msg.body);
     try {
-      fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(data)
-      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
-        .then(function(res){
-          form.classList.remove('sending');
-          if (res.ok && (res.j.success === 'true' || res.j.success === true)){ form.reset(); cfSetStatus('ok','ok'); }
-          else { cfSetStatus('err','mail'); cfMailto(data); }
-        }).catch(fallback);
-    } catch (err) { fallback(); }
+      window.location.href = url;
+      cfSetStatus('ok','ok');
+    } catch (err) {
+      cfSetStatus('err','err');
+    }
   };
 
   window.presetInquiry = function(type){
