@@ -324,7 +324,9 @@ body.nav-open .drawer{transform:translateY(0)}
 .site-footer{background:#2A2526;color:rgba(255,249,244,.78);padding:0 0 26px;margin-top:0}
 .foot-strip{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:52px;padding-bottom:34px}
-.site-footer img{height:64px;width:auto;margin-bottom:16px}
+.foot-brand{display:inline-block;background:#fff;border-radius:22px;padding:16px 22px;margin-bottom:20px;max-width:100%;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.foot-brand img{display:block;height:auto;width:auto;max-height:104px;max-width:100%;padding:0;margin:0}
+@media (max-width:720px){.foot-brand{padding:12px 16px;border-radius:18px}.foot-brand img{max-height:84px}}
 .site-footer p{font-size:14px;line-height:1.75}
 .site-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 14px}
 .site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,249,244,.82)}
@@ -1793,7 +1795,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   <div class="foot-strip" aria-hidden="true"></div>
   <div class="wrap foot-grid">
     <div>
-      <img src="footer-logo.png" alt="Goeunshop" width="334" height="260">
+      <a class="foot-brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop — home">
+        <img src="footer-logo-horizontal.png" alt="Goeunshop 고은이네" width="1239" height="353" loading="lazy" decoding="async">
+      </a>
       <p>
         <span data-lang="en" lang="en">A warehouse outlet store for the whole family, in Bangkok.</span>
         <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตสำหรับทั้งครอบครัว ในกรุงเทพฯ</span>
