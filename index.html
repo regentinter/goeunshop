@@ -124,11 +124,8 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 }
 .site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
-.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
-.brand img{height:44px;width:auto}
-.brand .bt{display:flex;flex-direction:column;line-height:1}
-.brand .bt b{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em}
-.brand .bt small{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:8.5px;letter-spacing:.2em;color:var(--magenta);margin-top:4px}
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand img{height:54px;width:auto;display:block}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
 .main-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:3px;background:var(--magenta);transition:right .25s ease}
@@ -474,6 +471,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
+  .brand img{height:50px}
   .main-nav{gap:16px}
   .main-nav a{font-size:14px}
 }
@@ -509,7 +507,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .wrap{padding:0 16px}
   .hdr{gap:10px}
   .brand{gap:8px}
-  .brand img{height:36px}
+  .brand img{height:42px}
   .brand .bt b{font-size:18px}
   .lang{padding:2px;gap:1px}
   .lang button{padding:6px 8px;font-size:12px}
@@ -541,9 +539,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
 <header class="site-header" id="top">
   <div class="wrap hdr">
-    <a class="brand" href="#top" aria-label="Goeunshop">
-      <img src="header-mark.png" alt="Goeunshop rainbow logo">
-      <span class="bt"><b>Goeunshop</b><small>BANGKOK WAREHOUSE OUTLET</small></span>
+    <a class="brand" href="#top" aria-label="Goeunshop 고은이네">
+      <img src="logo-header.png" alt="고은이네 Goeunshop" width="386" height="300">
     </a>
 
     <nav class="main-nav" aria-label="Main">
