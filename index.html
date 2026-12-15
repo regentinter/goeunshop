@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goeunshop — Bangkok Warehouse Outlet for the Whole Family</title>
-<meta name="description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices. Get a 10% opening coupon at goeunshop.com.">
+<title>Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027</title>
+<meta name="description" content="Bangkok warehouse outlet for the whole family — women's, kids' and men's clothing, bags, cosmetics and Korean street food. Grand opening in March 2027; get a 10% opening coupon at goeunshop.com.">
 <link rel="canonical" href="https://www.goeunshop.com/">
 <meta name="theme-color" content="#E11D74">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Goeunshop">
-<meta property="og:title" content="Goeunshop — Bangkok Warehouse Outlet for the Whole Family">
-<meta property="og:description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices.">
+<meta property="og:title" content="Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027">
+<meta property="og:description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Grand opening March 2027.">
 <meta property="og:url" content="https://www.goeunshop.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="th_TH">
@@ -22,8 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Goeunshop — Bangkok warehouse outlet for the whole family">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Goeunshop — Bangkok Warehouse Outlet">
-<meta name="twitter:description" content="One warehouse for the whole family: women's, kids' and men's wear, bags, cosmetics and Korean street food in Bangkok.">
+<meta name="twitter:title" content="Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027">
+<meta name="twitter:description" content="One warehouse for the whole family in Bangkok. Grand opening March 2027 — 10% opening coupon at goeunshop.com.">
 <meta name="twitter:image" content="https://www.goeunshop.com/og-image.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -181,6 +181,13 @@ body.nav-open .drawer{transform:translateY(0)}
   color:var(--magenta);text-transform:uppercase;
 }
 .eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--magenta)}
+.opening-ribbon{
+  display:inline-flex;align-items:center;gap:9px;margin:16px 0 0;
+  background:linear-gradient(90deg,rgba(247,223,103,.55),rgba(242,125,125,.28));
+  border:1.6px dashed var(--magenta);border-radius:999px;
+  padding:9px 18px;font-weight:800;font-size:15px;color:var(--magenta);line-height:1.2;
+}
+.opening-ribbon .spark{font-size:13px}
 .hero h1{font-size:clamp(36px,4.9vw,60px);font-weight:800;margin:18px 0 20px}
 .hero h1 em{font-style:normal;color:var(--magenta)}
 .lede{font-size:clamp(15px,1.2vw,17.5px);line-height:1.8;color:var(--ink-soft);max-width:33em}
@@ -418,7 +425,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
     padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     background:rgba(255,249,244,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    transform:translateY(115%);transition:transform .28s ease;
   }
+  .mobile-cta.show{transform:none}
   .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
   body{padding-bottom:78px}
   .code-box{padding:16px}
@@ -493,10 +502,17 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">
-          <span data-lang="en" lang="en">Bangkok · warehouse outlet · opening soon</span>
-          <span data-lang="th" lang="th">กรุงเทพฯ · เอาท์เล็ตโกดัง · เปิดเร็ว ๆ นี้</span>
-          <span data-lang="ko" lang="ko">방콕 · 창고형 아웃렛 · 오픈 준비 중</span>
+          <span data-lang="en" lang="en">Bangkok · warehouse outlet</span>
+          <span data-lang="th" lang="th">กรุงเทพฯ · เอาท์เล็ตโกดัง</span>
+          <span data-lang="ko" lang="ko">방콕 · 창고형 아웃렛</span>
         </span>
+
+        <div class="opening-ribbon">
+          <span class="spark" aria-hidden="true">✦</span>
+          <span data-lang="en" lang="en">Grand opening · March 2027</span>
+          <span data-lang="th" lang="th">เปิดตัวอย่างยิ่งใหญ่ · มีนาคม 2027</span>
+          <span data-lang="ko" lang="ko">2027년 3월, 화려한 그랜드 오프닝</span>
+        </div>
 
         <h1>
           <span data-lang="en" lang="en">One warehouse.<br><em>Everything</em> for the whole family.</span>
@@ -529,7 +545,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
       <div class="hero-art">
         <span class="soon-badge">
-          <span data-lang="en" lang="en">OPENING SOON</span><span data-lang="th" lang="th">เปิดเร็ว ๆ นี้</span><span data-lang="ko" lang="ko">오픈 준비 중</span>
+          <span data-lang="en" lang="en">GRAND OPENING 2027.03</span><span data-lang="th" lang="th">เปิดยิ่งใหญ่ มี.ค. 2027</span><span data-lang="ko" lang="ko">그랜드 오픈 2027.03</span>
         </span>
         <img src="assets/hero-illustration.jpg" width="1602" height="901" alt="Illustration of a family shopping in the Goeunshop warehouse outlet in Bangkok">
       </div>
@@ -540,26 +556,26 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" data-lang="en">
       <div class="ticker-set">
-        <span>OPENING SOON</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>OPENING SOON</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="th" lang="th">
       <div class="ticker-set">
-        <span>เปิดเร็ว ๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>เปิดเร็ว ๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="ko" lang="ko">
       <div class="ticker-set">
-        <span>오픈 준비 중</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>오픈 준비 중</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
     </div>
   </div>
@@ -815,9 +831,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
           <span data-lang="ko" lang="ko">방콕에서 만나요</span>
         </h2>
         <p class="lede">
-          <span data-lang="en" lang="en">We're preparing our first warehouse store. The address, opening date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
-          <span data-lang="th" lang="th">เรากำลังเตรียมโกดังสาขาแรก ที่อยู่ วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
-          <span data-lang="ko" lang="ko">첫 창고형 매장을 준비하고 있습니다. 주소와 오픈 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
+          <span data-lang="en" lang="en">Our first warehouse store opens with a grand opening in March 2027. The exact address, date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
+          <span data-lang="th" lang="th">โกดังสาขาแรกของเราจะเปิดอย่างยิ่งใหญ่ในเดือนมีนาคม 2027 ที่อยู่ชัดเจน วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">첫 창고형 매장은 2027년 3월 그랜드 오프닝으로 문을 엽니다. 정확한 주소와 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
         </p>
 
         <ul class="info">
@@ -825,14 +841,14 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
             <div>
               <b><span data-lang="en" lang="en">Address</span><span data-lang="th" lang="th">ที่อยู่</span><span data-lang="ko" lang="ko">주소</span></b>
-              <span class="val"><span data-lang="en" lang="en">Bangkok, Thailand — the exact address will be announced with the opening.</span><span data-lang="th" lang="th">กรุงเทพฯ ประเทศไทย — จะประกาศที่อยู่ชัดเจนพร้อมวันเปิดร้าน</span><span data-lang="ko" lang="ko">태국 방콕 — 정확한 주소는 오픈과 함께 공개합니다.</span></span>
+              <span class="val"><span data-lang="en" lang="en">Bangkok, Thailand — the exact address will be announced before the March 2027 grand opening.</span><span data-lang="th" lang="th">กรุงเทพฯ ประเทศไทย — จะประกาศที่อยู่ชัดเจนก่อนงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">태국 방콕 — 정확한 주소는 2027년 3월 그랜드 오프닝 전에 공개합니다.</span></span>
             </div>
           </li>
           <li>
             <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg></span>
             <div>
               <b><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาเปิด-ปิด</span><span data-lang="ko" lang="ko">영업시간</span></b>
-              <span class="val"><span data-lang="en" lang="en">Announced together with the opening date.</span><span data-lang="th" lang="th">จะแจ้งพร้อมวันเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 날짜와 함께 안내드립니다.</span></span>
+              <span class="val"><span data-lang="en" lang="en">Announced together with the March 2027 grand opening.</span><span data-lang="th" lang="th">จะแจ้งพร้อมงานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">2027년 3월 그랜드 오프닝과 함께 안내드립니다.</span></span>
             </div>
           </li>
           <li>
@@ -974,9 +990,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </div>
 
     <p class="fineprint">
-      <span data-lang="en" lang="en">One code per person. Available after the store opening; the coupon can't be exchanged for cash.</span>
-      <span data-lang="th" lang="th">หนึ่งรหัสต่อหนึ่งท่าน ใช้ได้หลังร้านเปิด และไม่สามารถแลกเป็นเงินสดได้</span>
-      <span data-lang="ko" lang="ko">1인 1매, 매장 오픈 후 사용 가능하며 현금으로 교환되지 않습니다.</span>
+      <span data-lang="en" lang="en">One code per person. Usable from the March 2027 grand opening; the coupon can't be exchanged for cash.</span>
+      <span data-lang="th" lang="th">หนึ่งรหัสต่อหนึ่งท่าน ใช้ได้ตั้งแต่งานเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027 และไม่สามารถแลกเป็นเงินสดได้</span>
+      <span data-lang="ko" lang="ko">1인 1매, 2027년 3월 그랜드 오프닝부터 사용 가능하며 현금으로 교환되지 않습니다.</span>
     </p>
 
     <div class="modal-sns">
@@ -997,16 +1013,16 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   var LANGS = ['th','en','ko'];
   var META = {
     en: {
-      title: 'Goeunshop — Bangkok Warehouse Outlet for the Whole Family',
-      desc: "Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Genuine Korean products at warehouse prices. Get a 10% opening coupon at goeunshop.com."
+      title: 'Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027',
+      desc: "Bangkok warehouse outlet for the whole family — women's, kids' and men's clothing, bags, cosmetics and Korean street food. Grand opening in March 2027; get a 10% opening coupon at goeunshop.com."
     },
     th: {
-      title: 'โกอึนช้อป (Goeunshop) — เอาท์เล็ตโกดังกรุงเทพฯ ครบทั้งครอบครัว',
-      desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ สินค้าเกาหลีของแท้ในราคาโกดัง รับคูปองส่วนลด 10% ที่ goeunshop.com'
+      title: 'โกอึนช้อป (Goeunshop) — เอาท์เล็ตโกดังกรุงเทพฯ เปิดยิ่งใหญ่ มีนาคม 2027',
+      desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ เปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027 รับคูปองส่วนลด 10% ที่ goeunshop.com'
     },
     ko: {
-      title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛',
-      desc: '여성·아동·남성 의류와 가방, 화장품, 매장 앞 K-스트리트 푸드까지 방콕에서 한자리에서. 한국 정품을 창고형 가격으로. goeunshop.com에서 10% 할인 쿠폰을 받아 가세요.'
+      title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛 · 2027년 3월 그랜드 오픈',
+      desc: '여성·아동·남성 의류와 가방, 화장품, 매장 앞 K-스트리트 푸드까지 방콕에서 한자리에서. 2027년 3월 그랜드 오프닝. goeunshop.com에서 10% 할인 쿠폰을 받아 가세요.'
     }
   };
 
@@ -1065,7 +1081,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   var header = document.querySelector('.site-header');
   function onScroll(){
     if (!header) return;
-    header.classList.toggle('scrolled', (window.scrollY || document.documentElement.scrollTop || 0) > 8);
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    header.classList.toggle('scrolled', y > 8);
+    var mcta = document.querySelector('.mobile-cta');
+    if (mcta) mcta.classList.toggle('show', y > 420);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
