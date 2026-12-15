@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027</title>
-<meta name="description" content="Bangkok warehouse outlet for the whole family — real women's, kids' and men's clothing from ฿150 (most ฿200), shoes, bags, kids' toys, cosmetics and Korean street food. Grand opening March 2027; 10% opening coupon at goeunshop.com.">
+<title>Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027</title>
+<meta name="description" content="Bangkok warehouse outlet store for the whole family — real women's, kids' and men's clothing from ฿150 (most ฿200), shoes, bags, accessories, kids' toys, cosmetics and Korean street food. Grand opening March 2027; 10% opening coupon at goeunshop.com.">
 <link rel="canonical" href="https://www.goeunshop.com/">
 <meta name="theme-color" content="#E11D74">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Goeunshop">
-<meta property="og:title" content="Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027">
+<meta property="og:title" content="Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027">
 <meta property="og:description" content="Women's, kids' and men's clothing, bags, cosmetics and Korean street food under one roof in Bangkok. Grand opening March 2027.">
 <meta property="og:url" content="https://www.goeunshop.com/">
 <meta property="og:locale" content="en_US">
@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://www.goeunshop.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Goeunshop — Bangkok warehouse outlet for the whole family">
+<meta property="og:image:alt" content="Goeunshop — Bangkok warehouse outlet store for the whole family">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027">
-<meta name="twitter:description" content="One warehouse for the whole family in Bangkok. Grand opening March 2027 — 10% opening coupon at goeunshop.com.">
+<meta name="twitter:title" content="Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027">
+<meta name="twitter:description" content="One warehouse outlet store for the whole family in Bangkok. Grand opening March 2027 — 10% opening coupon at goeunshop.com.">
 <meta name="twitter:image" content="https://www.goeunshop.com/og-image.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -45,7 +45,7 @@
   "url": "https://www.goeunshop.com/",
   "logo": "https://www.goeunshop.com/favicon-512.png",
   "image": "https://www.goeunshop.com/og-image.jpg",
-  "description": "Warehouse-style outlet in Bangkok for the whole family: women's, kids' and men's clothing, bags, cosmetics with Thai FDA registration, and Korean street food.",
+  "description": "Warehouse outlet store in Bangkok for the whole family: women's, kids' and men's clothing, bags, cosmetics with Thai FDA registration, and Korean street food.",
   "parentOrganization": {
     "@type": "Organization",
     "name": "Regent International Thailand",
@@ -445,6 +445,41 @@ body.locked{overflow:hidden}
 .food-name{font-weight:700;font-size:15.5px}
 .food .price{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:17px;color:var(--magenta);white-space:nowrap}
 
+/* stock prep */
+.prep{background:var(--butter);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prep-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.prep-no{display:block;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--magenta);margin-bottom:8px}
+.prep-step b{display:block;font-size:17px;font-weight:800;line-height:1.35;margin-bottom:7px}
+.prep-step p{font-size:13.5px;color:var(--ink-soft);line-height:1.68}
+
+/* street food photo cards */
+.sf-hero{margin:0 0 24px;position:relative;border-radius:24px;overflow:hidden;border:3px solid var(--ink);box-shadow:12px 12px 0 rgba(247,223,103,.55);background:var(--butter)}
+.sf-hero img{width:100%;height:auto;display:block;aspect-ratio:16/7;object-fit:cover}
+.sf-hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:46px 22px 18px;background:linear-gradient(180deg,rgba(26,20,20,0) 0%,rgba(26,20,20,.8) 100%);color:#fff;font-size:14px;font-weight:700;line-height:1.55}
+.sf-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sf-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sf-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(46,42,42,.1)}
+.sf-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--butter)}
+.sf-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sf-card:hover .sf-img img{transform:scale(1.05)}
+.sf-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:16px;line-height:1;padding:9px 15px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
+.sf-body{padding:15px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sf-cat{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--magenta)}
+.sf-body b{font-size:16.5px;font-weight:800;line-height:1.35}
+.sf-body p{font-size:13px;color:var(--ink-soft);line-height:1.65;flex:1}
+.sf-tag{align-self:flex-start;margin-top:4px;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.1em;color:var(--ink);background:var(--butter);border-radius:999px;padding:5px 10px}
+.sf-note{margin-top:18px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:74ch}
+
+/* two supply lines */
+.supply-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:30px}
+.supply-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--magenta);border-radius:18px;padding:22px 24px}
+.supply-card.alt{border-left-color:#2F86B5}
+.supply-k{display:block;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--magenta);margin-bottom:6px}
+.supply-card.alt .supply-k{color:#2F86B5}
+.supply-card b{display:block;font-size:18px;font-weight:800;margin-bottom:7px;line-height:1.35}
+.supply-card p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+
 /* wholesale */
 .wholesale{background:#2A2526;color:#FAF3EE}
 .ws-card{background:#332D2E;border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:38px;max-width:940px;margin:0 auto}
@@ -561,6 +596,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .strip-grid{grid-template-columns:repeat(2,1fr)}
   .arr-grid{grid-template-columns:repeat(2,1fr)}
   .food-grid{grid-template-columns:repeat(2,1fr)}
+  .sf-cards{grid-template-columns:1fr 1fr}
+  .prep-grid{grid-template-columns:1fr 1fr}
+  .supply-grid{grid-template-columns:1fr}
   .ev-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:28px}
   .ws-card{padding:26px}
@@ -590,7 +628,12 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .mobile-cta.show{transform:none}
   .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
   body{padding-bottom:78px}
-  .arr-grid,.food-grid,.cf-row{grid-template-columns:1fr}
+  .arr-grid,.food-grid,.cf-row,.sf-cards{grid-template-columns:1fr}
+  .prep-grid{grid-template-columns:1fr}
+  .sf-hero{border-width:2px;box-shadow:7px 7px 0 rgba(247,223,103,.55);border-radius:18px}
+  .sf-hero img{aspect-ratio:16/10}
+  .sf-hero figcaption{padding:30px 14px 12px;font-size:12.5px}
+  .supply-card{padding:18px 18px}
   .gal-grid{grid-auto-rows:158px;gap:10px}
   .gal-tile figcaption{padding:28px 11px 10px;font-size:12px}
   .gal-tile figcaption em{font-size:10.5px}
@@ -638,7 +681,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   </div>
 
   <div class="drawer" id="drawer">
-    <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Location &amp; directions</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">창고 위치·오시는 길</span></a>
+    <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Location &amp; directions</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">창고 매장 위치·오시는 길</span></a>
     <a href="#products" onclick="closeNav()"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·소매가격</span></a>
     <a href="#gallery" onclick="closeNav()"><span data-lang="en" lang="en">Real store photos</span><span data-lang="th" lang="th">ภาพจริงในร้าน</span><span data-lang="ko" lang="ko">실제 사진</span></a>
     <a href="#arrivals" onclick="closeNav()"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></a>
@@ -674,9 +717,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">
-          <span data-lang="en" lang="en">Bangkok · warehouse outlet</span>
-          <span data-lang="th" lang="th">กรุงเทพฯ · เอาท์เล็ตโกดัง</span>
-          <span data-lang="ko" lang="ko">방콕 · 창고형 아웃렛</span>
+          <span data-lang="en" lang="en">Bangkok · Warehouse Outlet Store</span>
+          <span data-lang="th" lang="th">กรุงเทพฯ · โกดังร้านเอาต์เล็ต</span>
+          <span data-lang="ko" lang="ko">방콕 · 창고 매장</span>
         </span>
 
         <div class="opening-ribbon">
@@ -687,9 +730,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         </div>
 
         <h1>
-          <span data-lang="en" lang="en">One warehouse.<br><em>Everything</em> for the whole family.</span>
-          <span data-lang="th" lang="th">โกดังเดียว<br><em>ครบ</em>ทั้งครอบครัว</span>
-          <span data-lang="ko" lang="ko">창고 하나에<br>온 가족이 <em>다</em> 있습니다</span>
+          <span data-lang="en" lang="en">One warehouse store.<br><em>Everything</em> for the whole family.</span>
+          <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตเดียว<br><em>ครบ</em>ทั้งครอบครัว</span>
+          <span data-lang="ko" lang="ko">창고 매장 하나에<br>온 가족이 <em>다</em> 있습니다</span>
         </h1>
 
         <p class="lede">
@@ -720,7 +763,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span class="soon-badge">
           <span data-lang="en" lang="en">GRAND OPENING 2027.03</span><span data-lang="th" lang="th">เปิดยิ่งใหญ่ มี.ค. 2027</span><span data-lang="ko" lang="ko">그랜드 오픈 2027.03</span>
         </span>
-        <img src="assets/hero-illustration.jpg" width="1602" height="901" alt="Illustration of a family shopping in the Goeunshop warehouse outlet in Bangkok">
+        <img src="assets/hero-illustration.jpg" width="1602" height="901" alt="Illustration of a family shopping in the Goeunshop warehouse outlet store in Bangkok">
       </div>
     </div>
   </section>
@@ -758,7 +801,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <div class="wrap strip-grid">
       <a class="strip-card" href="#visit">
         <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-11.1a7 7 0 1 0-14 0c0 5 7 11.1 7 11.1z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span>
-        <span><b><span data-lang="en" lang="en">Warehouse location</span><span data-lang="th" lang="th">ที่ตั้งโกดัง</span><span data-lang="ko" lang="ko">창고 위치</span></b><small><span data-lang="en" lang="en">Bangkok · opens March 2027</span><span data-lang="th" lang="th">กรุงเทพฯ · เปิด มี.ค. 2027</span><span data-lang="ko" lang="ko">방콕 · 2027년 3월 오픈</span></small></span>
+        <span><b><span data-lang="en" lang="en">Warehouse outlet store location</span><span data-lang="th" lang="th">ที่ตั้งร้านเอาต์เล็ต</span><span data-lang="ko" lang="ko">창고 매장 위치</span></b><small><span data-lang="en" lang="en">Bangkok · opens March 2027</span><span data-lang="th" lang="th">กรุงเทพฯ · เปิด มี.ค. 2027</span><span data-lang="ko" lang="ko">방콕 · 2027년 3월 오픈</span></small></span>
       </a>
       <a class="strip-card" href="#products">
         <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.4 20.8a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4V4.6a1.6 1.6 0 0 1 1.6-1.6h8.4a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg></span>
@@ -791,8 +834,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         </h2>
         <p class="lede">
           <span data-lang="en" lang="en">Our first warehouse store opens with a grand opening in March 2027. The exact address, date and opening hours will be posted here and on SNS as soon as they are confirmed.</span>
-          <span data-lang="th" lang="th">โกดังสาขาแรกของเราจะเปิดอย่างยิ่งใหญ่ในเดือนมีนาคม 2027 ที่อยู่ชัดเจน วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
-          <span data-lang="ko" lang="ko">첫 창고형 매장은 2027년 3월 그랜드 오프닝으로 문을 엽니다. 정확한 주소와 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
+          <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตสาขาแรกของเราจะเปิดอย่างยิ่งใหญ่ในเดือนมีนาคม 2027 ที่อยู่ชัดเจน วันเปิดร้าน และเวลาเปิด-ปิด จะลงที่นี่และทาง SNS ทันทีที่ยืนยันแล้ว</span>
+          <span data-lang="ko" lang="ko">첫 창고 매장은 2027년 3월 그랜드 오프닝으로 문을 엽니다. 정확한 주소와 날짜, 영업시간이 확정되는 대로 이곳과 SNS에 올려 드립니다.</span>
         </p>
 
         <ul class="info">
@@ -814,7 +857,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.8 9v7.5h12.4V9"/><path d="M9.5 16.5V13h5v3.5"/><path d="M3.5 19.5h17"/></svg></span>
             <div>
               <b><span data-lang="en" lang="en">The store</span><span data-lang="th" lang="th">ตัวร้าน</span><span data-lang="ko" lang="ko">매장</span></b>
-              <span class="val"><span data-lang="en" lang="en">A warehouse-style outlet you can walk through with the whole family, cart included.</span><span data-lang="th" lang="th">เอาท์เล็ตโกดังที่เดินช้อปได้ทั้งครอบครัว พร้อมรถเข็น</span><span data-lang="ko" lang="ko">카트를 끌고 온 가족이 함께 걷고 고를 수 있는 창고형 매장입니다.</span></span>
+              <span class="val"><span data-lang="en" lang="en">A warehouse outlet store you can walk through with the whole family, cart included.</span><span data-lang="th" lang="th">ร้านเอาท์เล็ตโกดังที่เดินช้อปได้ทั้งครอบครัว พร้อมรถเข็น</span><span data-lang="ko" lang="ko">카트를 끌고 온 가족이 함께 걷고 고를 수 있는 창고 매장입니다.</span></span>
             </div>
           </li>
         </ul>
@@ -927,22 +970,22 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span data-lang="ko" lang="ko">매장 앞 K-스트리트 푸드</span>
           </h3>
           <p>
-            <span data-lang="en" lang="en">Tteokbokki, kimbap and corn dogs by the entrance — the reason the kids will ask to come along.</span>
-            <span data-lang="th" lang="th">ต็อกบกกี คิมบับ และคอร์นด็อกที่หน้าร้าน เหตุผลที่เด็ก ๆ จะขอตามมาด้วย</span>
-            <span data-lang="ko" lang="ko">떡볶이, 김밥, 핫도그까지 매장 앞에서. 아이들이 먼저 가자고 하는 이유입니다.</span>
+            <span data-lang="en" lang="en">Tteokbokki and eomuk skewers, crispy cheese corn dogs, butter-grilled squid and dalgona candy by the entrance — the reason the kids will ask to come along.</span>
+            <span data-lang="th" lang="th">ต็อกบกกีกับออมุกเสียบไม้ คอร์นด็อกชีสกรอบ หมึกย่างเนย และดัลโกนาที่หน้าร้าน เหตุผลที่เด็ก ๆ จะขอตามมาด้วย</span>
+            <span data-lang="ko" lang="ko">떡볶이·어묵 꼬치, 크리스피 치즈 핫도그, 버터구이 오징어, 달고나 뽑기까지 매장 앞에서. 아이들이 먼저 가자고 하는 이유입니다.</span>
           </p>
-          <p class="tags" style="--c:#D9822B"><span data-lang="en" lang="en">Tteokbokki · Kimbap · Snacks</span><span data-lang="th" lang="th">ต็อกบกกี · คิมบับ · ของกินเล่น</span><span data-lang="ko" lang="ko">떡볶이 · 김밥 · 간식</span></p>
+          <p class="tags" style="--c:#D9822B"><span data-lang="en" lang="en">Tteokbokki · Corn dog · Dalgona</span><span data-lang="th" lang="th">ต็อกบกกี · คอร์นด็อก · ดัลโกนา</span><span data-lang="ko" lang="ko">떡볶이 · 핫도그 · 달고나</span></p>
         </article>
         <article class="cat reveal" style="--c:#2F86B5">
           <div class="cat-top">
             <span class="cat-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 16.4h17.6v2.4a1.2 1.2 0 0 1-1.2 1.2H4.4a1.2 1.2 0 0 1-1.2-1.2z"/><path d="M3.2 16.4v-3.1c0-.9.7-1.6 1.6-1.6h2.7l2.5-3.4c.5-.7 1.5-.7 2 0l1.5 2.1 4.1 1.1c1.7.5 2.8 1.9 2.8 3.6v1.3"/><path d="M10 12.3h2.1"/></svg>
             </span>
-            <span class="cat-badge" style="--c:#2F86B5">SHOES · BAGS</span>
+            <span class="cat-badge" style="--c:#2F86B5">SHOES · BAGS · ACC</span>
           </div>
-          <h3><span data-lang="en" lang="en">Shoes and bags</span><span data-lang="th" lang="th">รองเท้าและกระเป๋า</span><span data-lang="ko" lang="ko">구두 · 가방</span></h3>
-          <p><span data-lang="en" lang="en">Flats, heels, sneakers and sandals for women and men, with bags alongside. Try them on at the rack before you decide.</span><span data-lang="th" lang="th">รองเท้าส้นแบน ส้นสูง ผ้าใบ และรองเท้าแตะทั้งผู้หญิงและผู้ชาย พร้อมกระเป๋าวางคู่กัน ลองใส่หน้าแร็กได้เลย</span><span data-lang="ko" lang="ko">여성·남성 구두, 힐, 스니커즈, 샌들과 가방까지. 매대에서 직접 신어 보고 고르세요.</span></p>
-          <p class="tags" style="--c:#2F86B5"><span data-lang="en" lang="en">Flats · Heels · Sneakers · Bags</span><span data-lang="th" lang="th">รองเท้าส้นแบน · ส้นสูง · ผ้าใบ · กระเป๋า</span><span data-lang="ko" lang="ko">플랫 · 힐 · 스니커즈 · 가방</span></p>
+          <h3><span data-lang="en" lang="en">Shoes, bags &amp; accessories</span><span data-lang="th" lang="th">รองเท้า กระเป๋า และแอคเซสซอรี</span><span data-lang="ko" lang="ko">구두 · 가방 · 액세서리</span></h3>
+          <p><span data-lang="en" lang="en">Flats, heels, sneakers, silver boots and colourful sandals for women and men, with handbags, totes and crossbody bags alongside — then sunglasses, caps, belts and small accessories on the next table. Try them on at the rack before you decide.</span><span data-lang="th" lang="th">ส้นแบน ส้นสูง ผ้าใบ บูทสีเงิน และรองเท้าแตะหลากสีทั้งผู้หญิงและผู้ชาย พร้อมกระเป๋าถือ โท้ท และกระเป๋าสะพายข้าง ถัดไปเป็นแว่นกันแดด หมวก เข็มขัด และแอคเซสซอรีชิ้นเล็ก ลองใส่หน้าแร็กได้เลย</span><span data-lang="ko" lang="ko">여성·남성 플랫, 힐, 스니커즈, 실버 부츠, 컬러 샌들에 핸드백·토트백·크로스백까지. 옆 테이블에는 선글라스, 모자, 벨트, 소품을 함께 들여놓습니다. 매대에서 직접 신어 보고 고르세요.</span></p>
+          <p class="tags" style="--c:#2F86B5"><span data-lang="en" lang="en">Flats · Heels · Handbags · Accessories</span><span data-lang="th" lang="th">ส้นแบน · ส้นสูง · กระเป๋า · แอคเซสซอรี</span><span data-lang="ko" lang="ko">플랫 · 힐 · 가방 · 액세서리</span></p>
         </article>
         <article class="cat reveal" style="--c:#C0455C">
           <div class="cat-top">
@@ -971,9 +1014,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <figure class="gal-tile gal-big">
           <img src="assets/products/store-wide.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Rows of clothing racks inside the Goeunshop warehouse outlet">
           <figcaption>
-            <span data-lang="en" lang="en">A full warehouse floor<em>Racks in long rows, carts welcome</em></span>
-            <span data-lang="th" lang="th">โกดังเต็มชั้น<em>ราวเรียงเป็นแถว เข็นรถเข็นได้</em></span>
-            <span data-lang="ko" lang="ko">창고 전체 진열<em>매대가 줄지어, 카트로 한 바퀴</em></span>
+            <span data-lang="en" lang="en">A full warehouse store floor<em>Racks in long rows, carts welcome</em></span>
+            <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตเต็มชั้น<em>ราวเรียงเป็นแถว เข็นรถเข็นได้</em></span>
+            <span data-lang="ko" lang="ko">창고 매장 전체 진열<em>매대가 줄지어, 카트로 한 바퀴</em></span>
           </figcaption>
         </figure>
         <figure class="gal-tile gal-wide">
@@ -1041,7 +1084,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
           </figcaption>
         </figure>
         <figure class="gal-tile">
-          <img src="assets/products/shoes-warehouse.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Warehouse stacked with boxes of shoes">
+          <img src="assets/products/shoes-warehouse.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Warehouse store stacked with boxes of shoes">
           <figcaption>
             <span data-lang="en" lang="en">Shoe stock<em>Boxes in, shelves filled</em></span>
             <span data-lang="th" lang="th">สต็อกรองเท้า<em>กล่องเข้า ชั้นเต็ม</em></span>
@@ -1064,8 +1107,73 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span data-lang="ko" lang="ko">아이 장난감<em>로봇·피규어 · 매장 문의</em></span>
           </figcaption>
         </figure>
+        <figure class="gal-tile">
+          <img src="assets/products/shoes-wall.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shoe wall in the Goeunshop warehouse store: heels, flats, sandals and sneakers">
+          <figcaption>
+            <span data-lang="en" lang="en">The shoe wall<em>Heels, flats, sandals · from ฿200</em></span>
+            <span data-lang="th" lang="th">ผนังรองเท้า<em>ส้นสูง ส้นแบน รองเท้าแตะ · เริ่ม 200 บาท</em></span>
+            <span data-lang="ko" lang="ko">구두 진열 벽<em>힐·플랫·샌들 · ฿200대부터</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/products/shoe-silver-boots.webp" width="1080" height="1180" loading="lazy" decoding="async" alt="Silver ankle boots with buckle straps on the outlet floor">
+          <figcaption>
+            <span data-lang="en" lang="en">Silver ankle boots<em>Buckle straps · in store</em></span>
+            <span data-lang="th" lang="th">บูทสีเงิน<em>สายรัดหัวเข็มขัด · ที่ร้าน</em></span>
+            <span data-lang="ko" lang="ko">실버 앵클 부츠<em>버클 스트랩 · 매장 문의</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/products/shoe-patent-heel.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Red patent peep-toe heel held up in the warehouse store">
+          <figcaption>
+            <span data-lang="en" lang="en">Patent heels<em>Colour heels · in store</em></span>
+            <span data-lang="th" lang="th">รองเท้าส้นสูงหนังเงา<em>ส้นสูงหลากสี · ที่ร้าน</em></span>
+            <span data-lang="ko" lang="ko">에나멜 힐<em>컬러 힐 · 매장 문의</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/products/shoe-blue-sandal.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Blue lace-up wedge sandal with a cork sole held in front of a shoe shelf">
+          <figcaption>
+            <span data-lang="en" lang="en">Blue wedge sandals<em>Cork wedge · in store</em></span>
+            <span data-lang="th" lang="th">รองเท้าแตะส้นลิ่มสีน้ำเงิน<em>ส้นไม้คอร์ก · ที่ร้าน</em></span>
+            <span data-lang="ko" lang="ko">블루 웨지 샌들<em>코르크 웨지 · 매장 문의</em></span>
+          </figcaption>
+        </figure>
       </div>
-      <p class="gal-note"><span data-lang="en" lang="en">These are the actual goods we selected and inspected — clothes, shoes and toys. Rack layout and stock change with each delivery.</span><span data-lang="th" lang="th">ภาพเหล่านี้คือสินค้าจริงที่เราคัดและตรวจแล้ว ทั้งเสื้อผ้า รองเท้า และของเล่น การจัดวางและสต็อกอาจเปลี่ยนไปในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">사진은 매입·검수한 실제 상품입니다. 의류·구두·장난감이 함께 들어옵니다. 진열 위치와 재고는 입고 회차에 따라 달라질 수 있습니다.</span></p>
+      <p class="gal-note"><span data-lang="en" lang="en">These are the actual goods we selected and inspected — clothes, shoes and toys. Every sack that arrives is opened piece by piece, checked and steam-ironed before it goes on a hanger, so you try on clothes the way you would in any shop. Rack layout and stock change with each delivery.</span><span data-lang="th" lang="th">ภาพเหล่านี้คือสินค้าจริงที่เราคัดและตรวจแล้ว ทั้งเสื้อผ้า รองเท้า และของเล่น ทุกถุงที่เข้ามาเราจะเปิดทีละชิ้น ตรวจสอบ และรีดด้วยไอน้ำก่อนแขวนเข้าพร้อม เพื่อให้ลองเสื้อผ้าได้เหมือนร้านทั่วไป การจัดวางและสต็อกอาจเปลี่ยนไปในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">사진은 매입·검수한 실제 상품입니다. 의류·구두·장난감이 함께 들어옵니다. 톤백으로 들어온 옷이라도 전량 하나씩 꺼내 검수하고 스팀 다림질해 옷걸이에 걸어 두니, 어느 매장에서처럼 입어 보고 고르실 수 있습니다. 진열 위치와 재고는 입고 회차에 따라 달라질 수 있습니다.</span></p>
+    </div>
+  </section>
+
+  <!-- STOCK PREP -->
+  <section class="sec prep" id="prep">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">From sack to hanger</span><span data-lang="th" lang="th">จากถุงสู่ไม้แขวน</span><span data-lang="ko" lang="ko">포대에서 옷걸이까지</span></span>
+        <h2><span data-lang="en" lang="en">It arrives by the sack. It goes out ironed and on a hanger.</span><span data-lang="th" lang="th">เข้ามาเป็นถุง แต่ออกไปโดยรีดแล้วและแขวนอย่างดี</span><span data-lang="ko" lang="ko">가마니로 들어와도, 다려서 옷걸이에 걸어 팔아요</span></h2>
+        <p><span data-lang="en" lang="en">Cheap stock usually means a pile of crumpled clothes in a corner. We do the opposite: every bulk sack is opened piece by piece, inspected, steam-ironed and hung on a rack, so you can hold it up, try it on and choose the way you would in any shop.</span><span data-lang="th" lang="th">สินค้าถูกมักหมายถึงกองเสื้อผ้ายับ ๆ อยู่มุมหนึ่ง เราทำตรงกันข้าม ทุกถุงใหญ่จะถูกเปิดทีละชิ้น ตรวจสอบ รีดด้วยไอน้ำ แล้วแขวนบนแร็ก ให้คุณยกขึ้นดู ลองใส่ และเลือกได้เหมือนร้านทั่วไป</span><span data-lang="ko" lang="ko">싼 재고라고 해서 구겨진 옷더미를 쌓아 두지 않습니다. 가마니로 들어온 물량도 하나씩 꺼내 검수하고 스팀 다림질해서 옷걸이에 걸어 진열합니다. 들춰 보고, 입어 보고, 고르는 건 어느 매장과 같습니다.</span></p>
+      </div>
+      <div class="prep-grid">
+        <div class="prep-step reveal">
+          <span class="prep-no">01</span>
+          <b><span data-lang="en" lang="en">Open every sack</span><span data-lang="th" lang="th">เปิดทุกถุง</span><span data-lang="ko" lang="ko">전량 개봉</span></b>
+          <p><span data-lang="en" lang="en">Ton bags are opened at the store, not left sealed in the back.</span><span data-lang="th" lang="th">ถุงใหญ่ถูกเปิดที่ร้าน ไม่ใช่ทิ้งไว้ในสต็อกหลังร้าน</span><span data-lang="ko" lang="ko">톤백은 창고 매장에서 직접 열어 하나씩 확인합니다.</span></p>
+        </div>
+        <div class="prep-step reveal">
+          <span class="prep-no">02</span>
+          <b><span data-lang="en" lang="en">Check piece by piece</span><span data-lang="th" lang="th">ตรวจทีละชิ้น</span><span data-lang="ko" lang="ko">한 벌씩 검수</span></b>
+          <p><span data-lang="en" lang="en">Stains, missing buttons and faulty stitching come out before the garment reaches a rack.</span><span data-lang="th" lang="th">คราบ กระดุมขาด และตะเข็บหลุดถูกคัดออกก่อนขึ้นแร็ก</span><span data-lang="ko" lang="ko">얼룩, 단추·박음질 불량은 매대에 올라가기 전에 걸러냅니다.</span></p>
+        </div>
+        <div class="prep-step reveal">
+          <span class="prep-no">03</span>
+          <b><span data-lang="en" lang="en">Steam-iron</span><span data-lang="th" lang="th">รีดด้วยไอน้ำ</span><span data-lang="ko" lang="ko">스팀 다림질</span></b>
+          <p><span data-lang="en" lang="en">Creases from the bag are steamed out, so the clothes look like new stock on the shelf.</span><span data-lang="th" lang="th">รีดรอยยับจากถุงออก จนดูเหมือนสินค้าใหม่บนชั้น</span><span data-lang="ko" lang="ko">포대에 눌린 주름을 펴서 새 상품처럼 매대에 올립니다.</span></p>
+        </div>
+        <div class="prep-step reveal">
+          <span class="prep-no">04</span>
+          <b><span data-lang="en" lang="en">Hang and try on</span><span data-lang="th" lang="th">แขวนและลอง</span><span data-lang="ko" lang="ko">옷걸이 진열 · 시착</span></b>
+          <p><span data-lang="en" lang="en">Racked by size and colour, with room to stand in front of the mirror and try it on.</span><span data-lang="th" lang="th">แขวนแยกไซซ์และสี มีพื้นที่หน้าแกร่งให้ลองได้</span><span data-lang="ko" lang="ko">사이즈·컬러별로 걸어 두고, 거울 앞에서 입어 보실 수 있습니다.</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1114,19 +1222,65 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
           </div>
         </div>
       </div>
-      <p class="prod-group">SHOES · BAGS · TOYS</p>
-      <div class="prod-cards cols-2">
+      <div class="supply-grid">
+        <div class="supply-card reveal">
+          <span class="supply-k">SUPPLY LINE 01 · BULK</span>
+          <b><span data-lang="en" lang="en">Bulk sack (ton bag) clothing</span><span data-lang="th" lang="th">เสื้อผ้าเหมาถุง (톤백)</span><span data-lang="ko" lang="ko">톤백 대량 의류</span></b>
+          <p>
+            <span data-lang="en" lang="en">Clothing that comes in by the ton bag — dozens of pieces in one sack at the lowest price per piece. The line our ฿150–฿200 racks are built on, and the one we quote to wholesale partners.</span>
+            <span data-lang="th" lang="th">เสื้อผ้าที่เข้ามาเป็นถุงใหญ่ทีละหลายสิบชิ้น ในราคาต่อชิ้นต่ำที่สุด เป็นไลน์ที่ทำให้ชั้นราคา 150–200 บาทของเราเป็นไปได้ และเป็นไลน์ที่เราเสนอให้พาร์ทเนอร์ขายส่ง</span>
+            <span data-lang="ko" lang="ko">톤백(포대) 단위로 대량 입고되는 초저가 의류입니다. 한 포대에 수십 벌이 들어오고 벌당 단가가 가장 낮습니다. ฿150~฿200 매대를 만드는 라인이자 도매 파트너에게 제안하는 라인입니다.</span>
+          </p>
+        </div>
+        <div class="supply-card alt reveal">
+          <span class="supply-k">SUPPLY LINE 02 · BRAND</span>
+          <b><span data-lang="en" lang="en">Individually packed brand apparel</span><span data-lang="th" lang="th">เสื้อผ้าแบรนด์แพ็กแยกชิ้น</span><span data-lang="ko" lang="ko">개별 포장 브랜드 의류</span></b>
+          <p>
+            <span data-lang="en" lang="en">Brand apparel that arrives individually packed, clean and ready to hang — ordered by piece or by quantity. For shops, online sellers and anyone who needs stock that looks new on the shelf.</span>
+            <span data-lang="th" lang="th">เสื้อผ้าแบรนด์ที่เข้ามาแบบแพ็กแยกชิ้น สะอาด พร้อมแขวน สั่งได้เป็นชิ้นหรือตามจำนวน เหมาะกับร้านค้า ผู้ขายออนไลน์ และใครที่ต้องการสต็อกที่ดูใหม่บนชั้น</span>
+            <span data-lang="ko" lang="ko">낱개로 깔끔하게 개별 포장되어 들어오는 브랜드 의류입니다. 벌 단위·수량 단위로 주문할 수 있어 매장이나 온라인 판매자처럼 새 상품처럼 보이는 재고가 필요한 곳에 맞습니다.</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="prod-group">SHOES · BAGS · ACCESSORIES</p>
+      <div class="prod-cards">
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/shoes-shelf.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shoes &amp; bags">
             <span class="pcard-price">฿200~</span>
           </div>
           <div class="pcard-body">
-            <span class="pcard-cat">SHOES · BAGS</span>
-            <b><span data-lang="en" lang="en">Shoes &amp; bags</span><span data-lang="th" lang="th">รองเท้าและกระเป๋า</span><span data-lang="ko" lang="ko">구두 · 가방</span></b>
-            <p><span data-lang="en" lang="en">Flats, heels, sneakers and sandals, plus bags. Prices from about ฿200 — exact opening prices are shown in store.</span><span data-lang="th" lang="th">ส้นแบน ส้นสูง ผ้าใบ รองเท้าแตะ และกระเป๋า เริ่มประมาณ 200 บาท ราคาเปิดร้านดูได้ที่หน้าร้าน</span><span data-lang="ko" lang="ko">플랫·힐·스니커즈·샌들과 가방. ฿200대부터 시작하고, 정확한 오픈가는 매장에서 안내합니다.</span></p>
+            <span class="pcard-cat">SHOES</span>
+            <b><span data-lang="en" lang="en">Shoes</span><span data-lang="th" lang="th">รองเท้า</span><span data-lang="ko" lang="ko">구두</span></b>
+            <p><span data-lang="en" lang="en">Flats, heels, sneakers, silver boots and sandals. Prices from about ฿200 — exact opening prices are shown in store.</span><span data-lang="th" lang="th">ส้นแบน ส้นสูง ผ้าใบ บูทสีเงิน และรองเท้าแตะ เริ่มประมาณ 200 บาท ราคาเปิดร้านดูได้ที่หน้าร้าน</span><span data-lang="ko" lang="ko">플랫·힐·스니커즈·실버 부츠·샌들. ฿200대부터 시작하고, 정확한 오픈가는 매장에서 안내합니다.</span></p>
           </div>
         </div>
+        <div class="pcard reveal">
+          <div class="pcard-img">
+            <img src="assets/products/handbags-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Handbags, totes and crossbody bags on outlet shelves">
+            <span class="pcard-price">฿200~</span>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">BAGS</span>
+            <b><span data-lang="en" lang="en">Handbags &amp; totes</span><span data-lang="th" lang="th">กระเป๋าถือและโท้ท</span><span data-lang="ko" lang="ko">핸드백 · 토트백</span></b>
+            <p><span data-lang="en" lang="en">Totes, shoulder bags and small crossbody bags arranged on the shelves, from about ฿200.</span><span data-lang="th" lang="th">โท้ท กระเป๋าสะพายไหล่ และกระเป๋าสะพายข้างใบเล็ก จัดเรียงบนชั้น เริ่มประมาณ 200 บาท</span><span data-lang="ko" lang="ko">토트백, 숄더백, 크로스백을 매대에 진열합니다. ฿200대부터.</span></p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-img">
+            <img src="assets/products/accessories-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sunglasses, caps, belts and small accessories on an outlet table">
+            <span class="pcard-price"><span data-lang="en" lang="en">In store</span><span data-lang="th" lang="th">ที่ร้าน</span><span data-lang="ko" lang="ko">매장 문의</span></span>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">ACCESSORIES</span>
+            <b><span data-lang="en" lang="en">Fashion accessories</span><span data-lang="th" lang="th">แฟชั่นแอคเซสซอรี</span><span data-lang="ko" lang="ko">패션 액세서리</span></b>
+            <p><span data-lang="en" lang="en">Sunglasses, caps and bucket hats, belts, hair clips, wallets and keyrings in one corner.</span><span data-lang="th" lang="th">แว่นกันแดด หมวกแก๊ปและบัคเก็ตแฮท เข็มขัด กิ๊บติดผม กระเป๋าสตางค์ และพวงกุญแจ รวมไว้มุมเดียว</span><span data-lang="ko" lang="ko">선글라스, 모자, 벨트, 머리핀, 지갑, 키링까지 한 코너에 모았습니다.</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="prod-group">KIDS' TOYS</p>
+      <div class="prod-cards cols-2">
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/toys.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' toys">
@@ -1181,35 +1335,83 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   </section>
 
   <!-- STREET FOOD -->
-  <section class="sec" id="streetfood">
+  <section class="sec streetfood" id="streetfood">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">K-스트리트 푸드</span></span>
-        <h2><span data-lang="en" lang="en">Korean street food at the front door</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลีที่หน้าร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 먹는 한국 길거리 음식</span></h2>
-        <p><span data-lang="en" lang="en">Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for. Menu and prices below are a sample for the opening.</span><span data-lang="th" lang="th">ทำสดใหม่ที่หน้าร้าน ให้การช้อปจบด้วยของกินที่เด็ก ๆ ขอเอง เมนูและราคาด้านล่างเป็นตัวอย่างสำหรับการเปิดร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 바로 만들어 드립니다. 아래 메뉴와 가격은 오픈을 위한 예시입니다.</span></p>
+        <h2><span data-lang="en" lang="en">Four things we cook at the front door</span><span data-lang="th" lang="th">สี่เมนูที่เราทำสดที่หน้าร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 바로 만드는 네 가지</span></h2>
+        <p><span data-lang="en" lang="en">Street food, not a restaurant: tteokbokki with eomuk skewers, a crispy cheese corn dog, butter-grilled squid and dalgona candy — the things people actually buy standing up at a Korean night market. Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for.</span><span data-lang="th" lang="th">สตรีทฟู้ดจริง ๆ ไม่ใช่ร้านอาหาร: ต็อกบกกีกับออมุกเสียบไม้ คอร์นด็อกชีสกรอบ หมึกย่างเนย และดัลโกนา ของกินที่คนซื้อกินแบบยืน ๆ ที่ตลาดกลางคืนเกาหลี ทำสดใหม่ที่หน้าร้าน การมาช้อปจึงจบด้วยของกินที่เด็ก ๆ ขอเอง</span><span data-lang="ko" lang="ko">식당이 아니라 길거리 음식입니다. 떡볶이와 어묵 꼬치, 크리스피 치즈 핫도그, 버터구이 오징어, 그리고 달고나 뽑기. 한국 야시장에서 서서 사 먹는 그 네 가지입니다. 매장 앞에서 바로 만들어 드립니다.</span></p>
         <span class="chip-sample"><span data-lang="en" lang="en">Sample menu</span><span data-lang="th" lang="th">เมนูตัวอย่าง</span><span data-lang="ko" lang="ko">예시 메뉴</span></span>
       </div>
-      <div class="food-grid">
-        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Tteokbokki</span><span data-lang="th" lang="th">ต็อกบกกี</span><span data-lang="ko" lang="ko">떡볶이</span></span>
-          <span class="price">฿60</span>
-        </div>        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Kimbap</span><span data-lang="th" lang="th">คิมบับ</span><span data-lang="ko" lang="ko">김밥</span></span>
-          <span class="price">฿45</span>
-        </div>        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Corn dog</span><span data-lang="th" lang="th">คอร์นด็อก</span><span data-lang="ko" lang="ko">핫도그</span></span>
-          <span class="price">฿40</span>
-        </div>        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Fried chicken (3 pcs)</span><span data-lang="th" lang="th">ไก่ทอดเกาหลี 3 ชิ้น</span><span data-lang="ko" lang="ko">양념치킨 3조각</span></span>
-          <span class="price">฿90</span>
-        </div>        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Ramen</span><span data-lang="th" lang="th">รามยอน</span><span data-lang="ko" lang="ko">라면</span></span>
-          <span class="price">฿55</span>
-        </div>        <div class="food reveal">
-          <span class="food-name"><span data-lang="en" lang="en">Drink</span><span data-lang="th" lang="th">เครื่องดื่ม</span><span data-lang="ko" lang="ko">음료</span></span>
-          <span class="price">฿25</span>
-        </div>
+
+      <figure class="sf-hero reveal">
+        <img src="assets/products/k-street-food-table.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Korean street food stall table with tteokbokki, eomuk skewers, corn dogs, butter-grilled squid and dalgona candy">
+        <figcaption>
+          <span data-lang="en" lang="en">Tteokbokki, eomuk skewers, corn dogs, butter-grilled squid and dalgona — the four things we make at the door.</span>
+          <span data-lang="th" lang="th">ต็อกบกกี ออมุกเสียบไม้ คอร์นด็อก หมึกย่างเนย และดัลโกนา สี่อย่างที่เราทำที่หน้าร้าน</span>
+          <span data-lang="ko" lang="ko">떡볶이·어묵 꼬치, 핫도그, 버터구이 오징어, 달고나. 매장 앞에서 만드는 네 가지입니다.</span>
+        </figcaption>
+      </figure>
+
+      <div class="sf-cards">
+        <article class="sf-card reveal">
+          <div class="sf-img">
+            <img src="assets/products/tteokbokki-eomuk.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Spicy tteokbokki rice cakes in red sauce with a fish cake skewer in broth">
+            <span class="sf-price">฿60</span>
+          </div>
+          <div class="sf-body">
+            <span class="sf-cat">01 · TTEOKBOKKI</span>
+            <b><span data-lang="en" lang="en">Spicy tteokbokki &amp; eomuk skewers</span><span data-lang="th" lang="th">ต็อกบกกี &amp; ออมุกเสียบไม้</span><span data-lang="ko" lang="ko">떡볶이 &amp; 어묵 꼬치</span></b>
+            <p><span data-lang="en" lang="en">Chewy rice cakes in a sweet-spicy gochujang sauce, with flat fish cake and a skewer of eomuk standing in hot broth. The skewer on its own is ฿25.</span><span data-lang="th" lang="th">ต็อกบกกีเหนียวนุ่มคลุกซอสโคชูจังหวานเผ็ด พร้อมออมุกแผ่นและออมุกเสียบไม้จุ่มน้ำซุป เสียบไม้เดียว 25 บาท</span><span data-lang="ko" lang="ko">쫄깃한 떡에 달콤매콤한 고추장 소스, 어묵과 국물에 담근 어묵 꼬치까지. 어묵 꼬치는 ฿25입니다.</span></p>
+            <span class="sf-tag"><span data-lang="en" lang="en">Street classic</span><span data-lang="th" lang="th">คลาสสิกข้างถนน</span><span data-lang="ko" lang="ko">길거리 기본</span></span>
+          </div>
+        </article>
+
+        <article class="sf-card reveal">
+          <div class="sf-img">
+            <img src="assets/products/corn-dog-cheese.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Crispy Korean cheese corn dogs with stretched mozzarella, ketchup and mustard">
+            <span class="sf-price">฿40</span>
+          </div>
+          <div class="sf-body">
+            <span class="sf-cat">02 · CORN DOG</span>
+            <b><span data-lang="en" lang="en">Crispy cheese corn dog</span><span data-lang="th" lang="th">คอร์นด็อกชีสกรอบ</span><span data-lang="ko" lang="ko">크리스피 치즈 핫도그</span></b>
+            <p><span data-lang="en" lang="en">Golden panko crust outside, mozzarella that stretches when you pull, ketchup and mustard on top. Fried when you order.</span><span data-lang="th" lang="th">กรอบนอกด้วยเกล็ดขนมปัง ไส้ชีสโมซซาเรลลายืด ราดซอสมะเขือเทศและมัสตาร์ด ทอดใหม่เมื่อสั่ง</span><span data-lang="ko" lang="ko">겉은 바삭한 빵가루, 속은 길게 늘어나는 모차렐라 치즈. 주문하면 바로 튀겨 케첩·머스터드를 올려 드립니다.</span></p>
+            <span class="sf-tag"><span data-lang="en" lang="en">Kids' favourite</span><span data-lang="th" lang="th">เด็ก ๆ ชอบ</span><span data-lang="ko" lang="ko">아이들이 먼저 찾는</span></span>
+          </div>
+        </article>
+
+        <article class="sf-card reveal">
+          <div class="sf-img">
+            <img src="assets/products/butter-grilled-squid.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Butter-grilled dried squid strips sizzling on a flat grill">
+            <span class="sf-price">฿60</span>
+          </div>
+          <div class="sf-body">
+            <span class="sf-cat">03 · SQUID</span>
+            <b><span data-lang="en" lang="en">Butter-grilled squid</span><span data-lang="th" lang="th">หมึกย่างเนย</span><span data-lang="ko" lang="ko">버터구이 오징어</span></b>
+            <p><span data-lang="en" lang="en">Dried squid torn into strips and grilled on the flat top with butter until the edges turn crisp and the smell stops people walking past.</span><span data-lang="th" lang="th">หมึกแห้งฉีกเป็นเส้น ย่างกับเนยบนกระทะแบนจนขอบกรอบ กลิ่นหอมจนคนเดินผ่านต้องหยุด</span><span data-lang="ko" lang="ko">말린 오징어를 버터와 함께 철판에 구워 가장자리가 바삭해질 때까지. 지나가던 사람이 멈추는 냄새입니다.</span></p>
+            <span class="sf-tag"><span data-lang="en" lang="en">Snack to walk with</span><span data-lang="th" lang="th">ถือเดินกินได้</span><span data-lang="ko" lang="ko">들고 걷는 간식</span></span>
+          </div>
+        </article>
+
+        <article class="sf-card reveal">
+          <div class="sf-img">
+            <img src="assets/products/dalgona-candy.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Dalgona sugar candy discs with a pressed star and umbrella shape and a needle">
+            <span class="sf-price">฿30</span>
+          </div>
+          <div class="sf-body">
+            <span class="sf-cat">04 · DALGONA</span>
+            <b><span data-lang="en" lang="en">Dalgona candy (ppopgi)</span><span data-lang="th" lang="th">ดัลโกนา ขนมน้ำตาลแคะลาย</span><span data-lang="ko" lang="ko">달고나 뽑기</span></b>
+            <p><span data-lang="en" lang="en">Sugar and baking soda cooked down and pressed with a star, heart or umbrella. Pick the shape out with a needle without cracking it — you can try it at the store.</span><span data-lang="th" lang="th">น้ำตาลเคี่ยวกับผงฟู อัดเป็นแผ่นแล้วกดลายดาว หัวใจ หรือร่ม ลองใช้เข็มแคะลายออกมาโดยไม่ให้แตก ได้ที่ร้านเรา</span><span data-lang="ko" lang="ko">설탕과 베이킹소다를 졸여 별·하트·우산 모양을 찍은 뽑기 설탕. 바늘로 모양을 깨지지 않게 뽑아 보세요. 매장에서 직접 해 볼 수 있습니다.</span></p>
+            <span class="sf-tag"><span data-lang="en" lang="en">The challenge</span><span data-lang="th" lang="th">ชาเลนจ์แคะลาย</span><span data-lang="ko" lang="ko">뽑기 도전</span></span>
+          </div>
+        </article>
       </div>
+
+      <p class="sf-note">
+        <span data-lang="en" lang="en">Menu and prices are a sample for the opening. Photos are menu previews of each dish; the stall at the storefront is what you get on the day.</span>
+        <span data-lang="th" lang="th">เมนูและราคาเป็นตัวอย่างสำหรับการเปิดร้าน ภาพเป็นภาพตัวอย่างของแต่ละเมนู ของจริงที่หน้าร้านคือสิ่งที่ได้รับในวันนั้น</span>
+        <span data-lang="ko" lang="ko">메뉴와 가격은 오픈을 위한 예시입니다. 사진은 각 메뉴의 이미지 예시이며, 실제로는 매장 앞 조리대에서 만들어 드립니다.</span>
+      </p>
     </div>
   </section>
 
@@ -1283,7 +1485,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <h2><span data-lang="en" lang="en">Wholesale list</span><span data-lang="th" lang="th">รายการขายส่ง</span><span data-lang="ko" lang="ko">도매 리스트</span></h2>
             <button class="ws-exit" type="button" onclick="lockWholesale()"><span data-lang="en" lang="en">Close</span><span data-lang="th" lang="th">ปิด</span><span data-lang="ko" lang="ko">닫기</span></button>
           </div>
-          <p class="ws-note"><span data-lang="en" lang="en">Partner list in THB. Clothing is a flat ฿100 per piece at MOQ; cosmetics are priced per item; shoes, bags and toys are quoted separately. MOQ is the minimum order per line.</span><span data-lang="th" lang="th">รายการสำหรับพาร์ทเนอร์เป็นเงินบาท เสื้อผ้าราคาเดียว 100 บาทต่อชิ้นตาม MOQ ส่วนเครื่องสำอาง รองเท้า กระเป๋า และของเล่นคิดราคาแยกตามรายการ MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ</span><span data-lang="ko" lang="ko">파트너 전용 도매 리스트(THB)입니다. 의류는 MOQ 기준 균일 ฿100, 화장품은 품목별 도매가입니다. 구두·가방·완구 도매 조건은 별도 협의합니다. MOQ는 품목별 최소 주문 수량입니다.</span></p>
+          <p class="ws-note"><span data-lang="en" lang="en">Partner list in THB. Clothing is a flat ฿100 per piece at MOQ; cosmetics are priced per item; shoes, bags and toys are quoted separately. MOQ is the minimum order per line. Both clothing lines are available to partners: bulk sack (ton bag) stock, and individually packed brand apparel ordered by piece.</span><span data-lang="th" lang="th">รายการสำหรับพาร์ทเนอร์เป็นเงินบาท เสื้อผ้าราคาเดียว 100 บาทต่อชิ้นตาม MOQ ส่วนเครื่องสำอาง รองเท้า กระเป๋า และของเล่นคิดราคาแยกตามรายการ MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ เสื้อผ้ามีสองไลน์ให้พาร์ทเนอร์เลือก คือแบบเหมาถุงใหญ่ และแบบแบรนด์แพ็กแยกชิ้นตามจำนวน</span><span data-lang="ko" lang="ko">파트너 전용 도매 리스트(THB)입니다. 의류는 MOQ 기준 균일 ฿100, 화장품은 품목별 도매가입니다. 구두·가방·완구 도매 조건은 별도 협의합니다. MOQ는 품목별 최소 주문 수량입니다. 의류는 톤백 대량과 개별 포장 브랜드 의류 두 라인 모두 공급 가능합니다.</span></p>
           <div class="ws-scroll">
             <table class="ws-table">
               <thead><tr>
@@ -1578,7 +1780,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="sns-card reveal">
           <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h2.3a4.2 4.2 0 0 0 3.7 3.4v2.8a6.7 6.7 0 0 1-3.7-1.3v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9z"/></svg></span>
           <h3>TikTok</h3>
-          <p><span data-lang="en" lang="en">A first look inside the warehouse before we open.</span><span data-lang="th" lang="th">พาดูในโกดังก่อนใครก่อนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 전, 창고 안을 먼저 보여 드립니다.</span></p>
+          <p><span data-lang="en" lang="en">A first look inside the warehouse store before we open.</span><span data-lang="th" lang="th">พาดูในโกดังร้านเอาต์เล็ตก่อนใครก่อนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 전, 창고 매장 안을 먼저 보여 드립니다.</span></p>
           <span class="soon"><span data-lang="en" lang="en">Coming soon</span><span data-lang="th" lang="th">เร็ว ๆ นี้</span><span data-lang="ko" lang="ko">곧 공개</span></span>
         </div>
       </div>
@@ -1592,9 +1794,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <div>
       <img src="footer-logo.png" alt="Goeunshop" width="334" height="260">
       <p>
-        <span data-lang="en" lang="en">A warehouse outlet for the whole family, in Bangkok.</span>
-        <span data-lang="th" lang="th">เอาท์เล็ตโกดังสำหรับทั้งครอบครัว ในกรุงเทพฯ</span>
-        <span data-lang="ko" lang="ko">방콕의 온 가족 창고형 아웃렛.</span>
+        <span data-lang="en" lang="en">A warehouse outlet store for the whole family, in Bangkok.</span>
+        <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตสำหรับทั้งครอบครัว ในกรุงเทพฯ</span>
+        <span data-lang="ko" lang="ko">방콕의 온 가족 창고 매장.</span>
       </p>
     </div>
     <div>
@@ -1686,15 +1888,15 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   var LANGS = ['th','en','ko'];
   var META = {
     en: {
-      title: 'Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027',
-      desc: "Bangkok warehouse outlet for the whole family — women's, kids' and men's clothing, bags, cosmetics and Korean street food. Grand opening in March 2027; get a 10% opening coupon at goeunshop.com."
+      title: 'Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027',
+      desc: "Bangkok warehouse outlet store for the whole family — women's, kids' and men's clothing, bags, cosmetics and Korean street food. Grand opening in March 2027; get a 10% opening coupon at goeunshop.com."
     },
     th: {
-      title: 'โกอึนช้อป (Goeunshop) — เอาท์เล็ตโกดังกรุงเทพฯ เปิดยิ่งใหญ่ มีนาคม 2027',
+      title: 'โกอึนช้อป (Goeunshop) — โกดังร้านเอาต์เล็ตกรุงเทพฯ เปิดยิ่งใหญ่ มีนาคม 2027',
       desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ เปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027 รับคูปองส่วนลด 10% ที่ goeunshop.com'
     },
     ko: {
-      title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛 · 2027년 3월 그랜드 오픈',
+      title: '고은이네 (Goeunshop) — 방콕 온 가족 창고 매장 · 2027년 3월 그랜드 오픈',
       desc: '여성·아동·남성 의류와 가방, 화장품, 매장 앞 K-스트리트 푸드까지 방콕에서 한자리에서. 2027년 3월 그랜드 오프닝. goeunshop.com에서 10% 할인 쿠폰을 받아 가세요.'
     }
   };
