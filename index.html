@@ -55,6 +55,7 @@
     "addressLocality": "Bangkok",
     "addressCountry": "TH"
   },
+  "email": "info@regentinter.com",
   "areaServed": "TH",
   "currenciesAccepted": "THB"
 }
@@ -439,6 +440,10 @@ body.locked{overflow:hidden}
 .ws-total{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-weight:800;font-size:17px;color:#fff}
 .ws-total strong{color:var(--yellow);font-family:'Baloo 2',Pretendard,sans-serif;font-size:22px}
 .ws-copy{margin-top:16px}
+.ws-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ws-actions .btn{margin-top:0}
+.ws-mail{background:transparent;border:1.6px solid rgba(255,255,255,.45);color:#fff;font-size:14px;padding:12px 20px}
+.ws-mail:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 
 /* events */
@@ -455,6 +460,31 @@ body.locked{overflow:hidden}
 .ev-cta{margin-top:26px;background:#fff;border:2px dashed var(--magenta);border-radius:20px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .ev-cta p{font-size:15px;font-weight:600;color:var(--ink);max-width:56ch;line-height:1.7}
 .ev-cta .btn{font-size:15px;padding:13px 24px}
+
+
+/* contact */
+.contact{background:#fff;border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.contact-copy h2{font-size:clamp(26px,3vw,38px);margin:14px 0 14px}
+.contact-copy p{color:var(--ink-soft);font-size:15.5px;line-height:1.8}
+.mail-link{display:inline-block;margin-top:20px;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:20px;color:var(--magenta);border-bottom:2px solid rgba(225,29,116,.35);padding-bottom:2px}
+.mail-link:hover{border-color:var(--magenta)}
+.contact-note{margin-top:16px;font-size:12.5px;color:var(--ink-soft)}
+.contact-form{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
+.contact-form input,.contact-form select,.contact-form textarea{
+  border:1.4px solid var(--line-strong);border-radius:10px;background:#fff;padding:11px 13px;
+  font:inherit;font-size:14.5px;color:var(--ink);width:100%;
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--magenta);outline-offset:1px;border-color:transparent}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form .btn{align-self:flex-start;margin-top:4px}
+.cf-note{font-size:12px;color:var(--ink-soft);margin-top:-4px}
+.cf-status{font-size:13.5px;font-weight:700;border-radius:10px;padding:10px 14px;line-height:1.6}
+.cf-status.ok{background:#EAF7EF;color:#1E6B3F;border:1px solid #BFE5CD}
+.cf-status.err{background:#FFF1F4;color:#A31642;border:1px solid #F7C2CF}
+.contact-form.sending .btn{opacity:.6;pointer-events:none}
 
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
@@ -496,6 +526,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .arr-grid{grid-template-columns:repeat(2,1fr)}
   .food-grid{grid-template-columns:repeat(2,1fr)}
   .ev-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:28px}
   .ws-card{padding:26px}
   .promo-grid{grid-template-columns:1fr;border-top:0}
   .promo-item{border-right:0;border-top:1px solid rgba(255,255,255,.28);padding:26px 0}
@@ -523,7 +554,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .mobile-cta.show{transform:none}
   .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
   body{padding-bottom:78px}
-  .arr-grid,.food-grid{grid-template-columns:1fr}
+  .arr-grid,.food-grid,.cf-row{grid-template-columns:1fr}
   .ws-card{padding:22px;border-radius:20px}
   .price-table th,.price-table td{padding:12px 14px;font-size:14px}
   .code-box{padding:16px}
@@ -989,7 +1020,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
       <div class="ev-cta reveal">
         <p><span data-lang="en" lang="en">Want to film here? YouTubers, TikTokers and influencers — tell us in advance and we’ll set the store up for your shoot.</span><span data-lang="th" lang="th">อยากมาถ่ายทำที่นี่? ยูทูบเบอร์ TikToker และอินฟลูเอนเซอร์ แจ้งล่วงหน้าได้ เราจะเตรียมร้านให้สำหรับการถ่ายทำ</span><span data-lang="ko" lang="ko">여기서 촬영하고 싶으신가요? 유튜버·틱톡커·인플루언서는 미리 알려 주시면 촬영하기 좋게 매장을 준비해 드립니다.</span></p>
-        <a class="btn btn-primary" href="https://regentinter.com/" target="_blank" rel="noopener"><span data-lang="en" lang="en">Contact for a shoot</span><span data-lang="th" lang="th">ติดต่อขอถ่ายทำ</span><span data-lang="ko" lang="ko">촬영 문의하기</span> <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" href="#contact" onclick="presetInquiry('Collaboration / filming')"><span data-lang="en" lang="en">Contact for a shoot</span><span data-lang="th" lang="th">ติดต่อขอถ่ายทำ</span><span data-lang="ko" lang="ko">촬영 문의하기</span> <span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -1007,7 +1038,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <button type="submit"><span data-lang="en" lang="en">Open</span><span data-lang="th" lang="th">เปิด</span><span data-lang="ko" lang="ko">열기</span></button>
           </form>
           <p class="ws-err" id="wsErr" hidden><span data-lang="en" lang="en">That code is not right. Please check with us.</span><span data-lang="th" lang="th">รหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span><span data-lang="ko" lang="ko">코드가 맞지 않습니다. 다시 확인해 주세요.</span></p>
-          <p class="ws-note"><span data-lang="en" lang="en">No partner code yet? Wholesale and order enquiries: </span><span data-lang="th" lang="th">ยังไม่มีรหัสพาร์ทเนอร์? สอบถามขายส่งและสั่งซื้อ: </span><span data-lang="ko" lang="ko">아직 파트너 코드가 없으신가요? 도매·오더 문의: </span><a href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com</a></p>
+          <p class="ws-note"><span data-lang="en" lang="en">No partner code yet? Wholesale and order enquiries: </span><span data-lang="th" lang="th">ยังไม่มีรหัสพาร์ทเนอร์? สอบถามขายส่งและสั่งซื้อ: </span><span data-lang="ko" lang="ko">아직 파트너 코드가 없으신가요? 도매·오더 문의: </span><a href="mailto:info@regentinter.com">info@regentinter.com</a></p>
         </div>
 
         <div id="wsBody" hidden>
@@ -1082,9 +1113,14 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <span><span data-lang="en" lang="en">Order total</span><span data-lang="th" lang="th">ยอดรวม</span><span data-lang="ko" lang="ko">오더 합계</span></span>
             <strong id="wsTotal">฿0</strong>
           </div>
-          <button class="btn btn-cream ws-copy" type="button" onclick="copyOrder()">
-            <span data-lang="en" lang="en">Copy order list</span><span data-lang="th" lang="th">คัดลอกรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">오더 리스트 복사</span>
-          </button>
+          <div class="ws-actions">
+            <button class="btn btn-cream ws-copy" type="button" onclick="copyOrder()">
+              <span data-lang="en" lang="en">Copy order list</span><span data-lang="th" lang="th">คัดลอกรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">오더 리스트 복사</span>
+            </button>
+            <a class="btn ws-mail" href="mailto:info@regentinter.com" onclick="emailOrder();return false;">
+              <span data-lang="en" lang="en">Send order to info@regentinter.com</span><span data-lang="th" lang="th">ส่งออเดอร์ไปที่ info@regentinter.com</span><span data-lang="ko" lang="ko">info@regentinter.com으로 오더 보내기</span>
+            </a>
+          </div>
           <p class="ws-note" id="wsCopyNote" hidden><span data-lang="en" lang="en">Copied. Paste it in a message to us.</span><span data-lang="th" lang="th">คัดลอกแล้ว วางในข้อความถึงเราได้เลย</span><span data-lang="ko" lang="ko">복사했어요. 문의 메시지에 붙여 넣어 주세요.</span></p>
         </div>
       </div>
@@ -1222,6 +1258,45 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </div>
   </section>
 
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></span>
+        <h2><span data-lang="en" lang="en">One address for every inquiry</span><span data-lang="th" lang="th">ที่อยู่เดียวสำหรับทุกคำถาม</span><span data-lang="ko" lang="ko">모든 문의는 한 곳으로</span></h2>
+        <p><span data-lang="en" lang="en">Wholesale orders, product and price questions, collaboration or filming, and anything else — send it here and we will check it and reply.</span><span data-lang="th" lang="th">ออเดอร์ขายส่ง คำถามเรื่องสินค้าและราคา ความร่วมมือหรือการถ่ายทำ และเรื่องอื่น ๆ ส่งมาที่นี่ เราจะตรวจสอบและตอบกลับ</span><span data-lang="ko" lang="ko">도매 오더, 제품·가격 문의, 협업·촬영, 그 밖의 어떤 문의든 남겨 주시면 저희가 확인하고 회신드립니다.</span></p>
+        <a class="mail-link" href="mailto:info@regentinter.com">info@regentinter.com</a>
+        <p class="contact-note"><span data-lang="en" lang="en">Operated by Regent International Thailand.</span><span data-lang="th" lang="th">ดำเนินการโดยรีเจ้นท์ อินเตอร์เนชั่นแนล ไทยแลนด์</span><span data-lang="ko" lang="ko">리젠트 인터내셔널 태국 운영.</span></p>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" onsubmit="sendInquiry(event)" novalidate>
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="source" value="goeunshop.com">
+        <div class="cf-row">
+          <label><span><span data-lang="en" lang="en">Name *</span><span data-lang="th" lang="th">ชื่อ *</span><span data-lang="ko" lang="ko">이름 *</span></span><input name="name" required autocomplete="name"></label>
+          <label><span><span data-lang="en" lang="en">Email *</span><span data-lang="th" lang="th">อีเมล *</span><span data-lang="ko" lang="ko">이메일 *</span></span><input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="cf-row">
+          <label><span><span data-lang="en" lang="en">Phone</span><span data-lang="th" lang="th">เบอร์โทร</span><span data-lang="ko" lang="ko">연락처</span></span><input name="phone" autocomplete="tel"></label>
+          <label><span><span data-lang="en" lang="en">Company</span><span data-lang="th" lang="th">บริษัท</span><span data-lang="ko" lang="ko">회사·상호</span></span><input name="company" autocomplete="organization"></label>
+        </div>
+        <label><span><span data-lang="en" lang="en">Type of inquiry</span><span data-lang="th" lang="th">ประเภทคำถาม</span><span data-lang="ko" lang="ko">문의 유형</span></span>
+          <select name="type">
+            <option value="Wholesale order"><span data-lang="en" lang="en">Wholesale order</span><span data-lang="th" lang="th">ออเดอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 오더</span></option>
+            <option value="Product / price"><span data-lang="en" lang="en">Product / price</span><span data-lang="th" lang="th">สินค้า / ราคา</span><span data-lang="ko" lang="ko">제품·가격</span></option>
+            <option value="Collaboration / filming"><span data-lang="en" lang="en">Collaboration / filming</span><span data-lang="th" lang="th">ความร่วมมือ / ถ่ายทำ</span><span data-lang="ko" lang="ko">협업·촬영</span></option>
+            <option value="Other"><span data-lang="en" lang="en">Other</span><span data-lang="th" lang="th">อื่น ๆ</span><span data-lang="ko" lang="ko">기타</span></option>
+          </select>
+        </label>
+        <label><span><span data-lang="en" lang="en">Message *</span><span data-lang="th" lang="th">ข้อความ *</span><span data-lang="ko" lang="ko">문의 내용 *</span></span><textarea name="message" rows="5" required></textarea></label>
+        <button class="btn btn-primary" type="submit"><span data-lang="en" lang="en">Send inquiry</span><span data-lang="th" lang="th">ส่งคำถาม</span><span data-lang="ko" lang="ko">문의 보내기</span> <span class="arw" aria-hidden="true">&rarr;</span></button>
+        <p class="cf-note"><span data-lang="en" lang="en">Delivered to info@regentinter.com.</span><span data-lang="th" lang="th">ส่งถึง info@regentinter.com</span><span data-lang="ko" lang="ko">info@regentinter.com으로 접수됩니다.</span></p>
+        <p class="cf-status" id="cfStatus" hidden></p>
+      </form>
+    </div>
+  </section>
+
   <!-- SNS -->
   <section class="sec" id="sns" style="padding-top:0">
     <div class="wrap">
@@ -1287,6 +1362,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ด</span><span data-lang="ko" lang="ko">스트리트 푸드</span></a>
         <a href="#wholesale"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너</span></a>
         <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+        <a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a>
         <a href="#sns"><span data-lang="en" lang="en">SNS</span><span data-lang="th" lang="th">SNS</span><span data-lang="ko" lang="ko">SNS</span></a>
       </nav>
     </div>
@@ -1297,7 +1373,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span data-lang="th" lang="th">รีเจ้นท์ อินเตอร์เนชั่นแนล ไทยแลนด์ — การค้า การจัดจำหน่าย และไลฟ์สไตล์เกาหลีในเกาหลีและไทย</span>
         <span data-lang="ko" lang="ko">리젠트 인터내셔널 태국 — 한국과 태국을 잇는 무역·유통·K-라이프스타일.</span>
       </p>
-      <p style="margin-top:10px"><a class="outlink" href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com &nearr;</a></p>
+      <p style="margin-top:10px"><a class="outlink" href="mailto:info@regentinter.com">info@regentinter.com</a></p>
+      <p style="margin-top:6px"><a class="outlink" href="https://regentinter.com/" target="_blank" rel="noopener">regentinter.com &nearr;</a></p>
     </div>
   </div>
   <div class="wrap foot-bottom">
@@ -1625,6 +1702,70 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       if (l0 && b0){ l0.hidden = true; b0.hidden = false; wsRefresh(); }
     }
   } catch (e) {}
+
+
+  /* inquiries -> info@regentinter.com */
+  var CONTACT_EMAIL = 'info@regentinter.com';
+  var CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+
+  var CF_MSG = {
+    sending: {ko:'보내는 중…', en:'Sending…', th:'กำลังส่ง…'},
+    ok: {ko:'문의가 접수되었습니다. 확인 후 회신드리겠습니다.', en:'Your inquiry has been received. We will check it and reply.', th:'ได้รับคำถามของคุณแล้ว เราจะตรวจสอบและติดต่อกลับ'},
+    mail: {ko:'메일 앱이 열립니다. 열리지 않으면 info@regentinter.com으로 보내 주세요.', en:'Your mail app will open. If it does not, please write to info@regentinter.com.', th:'ระบบจะเปิดแอปอีเมล หากไม่เปิด กรุณาส่งมาที่ info@regentinter.com'},
+    err: {ko:'전송하지 못했습니다. info@regentinter.com으로 직접 보내 주세요.', en:'We could not send it. Please write to info@regentinter.com directly.', th:'ส่งไม่สำเร็จ กรุณาส่งมาที่ info@regentinter.com โดยตรง'}
+  };
+  function cfLang(){ return document.documentElement.getAttribute('data-lang-active') || 'en'; }
+  function cfSetStatus(state, key){
+    var el = document.getElementById('cfStatus');
+    if (!el) return;
+    el.hidden = false;
+    el.className = 'cf-status ' + (state === 'ok' ? 'ok' : (state === 'err' ? 'err' : ''));
+    el.textContent = (CF_MSG[key] || CF_MSG.err)[cfLang()] || CF_MSG.err.en;
+  }
+  function cfMailto(data){
+    var lines = [];
+    for (var k in data){ if (Object.prototype.hasOwnProperty.call(data, k) && String(data[k]).trim() && k.charAt(0) !== '_') lines.push(k + ': ' + data[k]); }
+    var subject = '[Goeunshop] ' + (data.type || 'Inquiry') + ' - ' + (data.name || '');
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  window.sendInquiry = function(e){
+    if (e) e.preventDefault();
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var fd = new FormData(form), data = {};
+    fd.forEach(function(v,k){ data[k] = v; });
+    data._subject = '[Goeunshop] ' + (data.type || 'Inquiry') + ' - ' + (data.name || '');
+    form.classList.add('sending');
+    cfSetStatus('', 'sending');
+    var fallback = function(){ form.classList.remove('sending'); cfSetStatus('err','mail'); cfMailto(data); };
+    try {
+      fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(data)
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          form.classList.remove('sending');
+          if (res.ok && (res.j.success === 'true' || res.j.success === true)){ form.reset(); cfSetStatus('ok','ok'); }
+          else { cfSetStatus('err','mail'); cfMailto(data); }
+        }).catch(fallback);
+    } catch (err) { fallback(); }
+  };
+
+  window.presetInquiry = function(type){
+    var sel = document.querySelector('#contactForm select[name="type"]');
+    if (sel){
+      for (var i=0;i<sel.options.length;i++){ if (sel.options[i].value === type) sel.selectedIndex = i; }
+    }
+  };
+
+  window.emailOrder = function(){
+    var lines = window.__wsLines || [];
+    if (!lines.length){ alert('Select items first.'); return; }
+    var body = 'Goeunshop wholesale order request\n' + lines.join('\n') + '\nTotal: THB ' + (window.__wsTotal || 0).toLocaleString();
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] Wholesale order') + '&body=' + encodeURIComponent(body);
+  };
 
   /* language */
   window.setLang(detectLang(), false);
