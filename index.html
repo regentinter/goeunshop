@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goeunshop — Bangkok Warehouse Outlet · Grand Opening March 2027</title>
-<meta name="description" content="Bangkok warehouse outlet for the whole family — women's, kids' and men's clothing, bags, cosmetics and Korean street food. Grand opening in March 2027; get a 10% opening coupon at goeunshop.com.">
+<meta name="description" content="Bangkok warehouse outlet for the whole family — real women's, kids' and men's clothing from ฿150 (most ฿200), cosmetics and Korean street food. Grand opening March 2027; 10% opening coupon at goeunshop.com.">
 <link rel="canonical" href="https://www.goeunshop.com/">
 <meta name="theme-color" content="#E11D74">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -200,6 +200,7 @@ body.nav-open .drawer{transform:translateY(0)}
 .hero-chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--magenta)}
 .hero-chips li:nth-child(2)::before{background:var(--sky)}
 .hero-chips li:nth-child(3)::before{background:var(--yellow)}
+.hero-chips li:nth-child(4)::before{background:var(--purple)}
 .hero-art{position:relative}
 .hero-art img{
   width:100%;border-radius:26px;border:4px solid var(--ink);
@@ -399,6 +400,32 @@ body.locked{overflow:hidden}
 .price-table tbody tr:hover{background:#FFFCF7}
 .chip-sample{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#FFF1F6;color:var(--magenta);border:1.4px dashed var(--magenta);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.04em}
 
+/* real photo gallery */
+.gallery{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:200px}
+.gal-tile{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--butter)}
+.gal-tile img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.gal-tile:hover img{transform:scale(1.035)}
+.gal-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,rgba(26,20,20,0) 0%,rgba(26,20,20,.74) 100%);color:#fff;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.01em}
+.gal-tile figcaption em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.86);margin-top:3px;line-height:1.45}
+.gal-big{grid-column:span 2;grid-row:span 2}
+.gal-wide{grid-column:span 2}
+.gal-note{margin-top:20px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:70ch}
+
+/* product photo cards */
+.prod-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.pcard{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(46,42,42,.1)}
+.pcard-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--butter)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pcard:hover .pcard-img img{transform:scale(1.04)}
+.pcard-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:17px;line-height:1;padding:10px 16px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
+.pcard-body{padding:16px 18px 18px}
+.pcard-cat{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--magenta)}
+.pcard-body b{display:block;font-size:17px;font-weight:800;margin:5px 0 4px;line-height:1.35}
+.pcard-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.price-note{margin-top:16px;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+
 /* arrivals */
 .arrivals{background:var(--butter);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .arr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -525,6 +552,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .soon-badge{top:-14px;left:8px}
   .hero-bg{display:none}
   .cat-grid,.why-grid,.visit-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  .prod-cards{grid-template-columns:1fr 1fr}
   .strip-grid{grid-template-columns:repeat(2,1fr)}
   .arr-grid{grid-template-columns:repeat(2,1fr)}
   .food-grid{grid-template-columns:repeat(2,1fr)}
@@ -558,6 +587,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .mobile-cta button{width:100%;border:0;border-radius:999px;background:var(--magenta);color:#fff;font-weight:800;font-size:16px;padding:15px;box-shadow:0 8px 20px rgba(225,29,116,.3)}
   body{padding-bottom:78px}
   .arr-grid,.food-grid,.cf-row{grid-template-columns:1fr}
+  .gal-grid{grid-auto-rows:150px;gap:10px}
+  .gal-tile figcaption{padding:28px 11px 10px;font-size:12px}
+  .gal-tile figcaption em{font-size:10.5px}
+  .prod-cards{grid-template-columns:1fr}
   .ws-card{padding:22px;border-radius:20px}
   .price-table th,.price-table td{padding:12px 14px;font-size:14px}
   .code-box{padding:16px}
@@ -602,6 +635,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   <div class="drawer" id="drawer">
     <a href="#visit" onclick="closeNav()"><span data-lang="en" lang="en">Location &amp; directions</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">창고 위치·오시는 길</span></a>
     <a href="#products" onclick="closeNav()"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·소매가격</span></a>
+    <a href="#gallery" onclick="closeNav()"><span data-lang="en" lang="en">Real store photos</span><span data-lang="th" lang="th">ภาพจริงในร้าน</span><span data-lang="ko" lang="ko">실제 사진</span></a>
     <a href="#arrivals" onclick="closeNav()"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></a>
     <a href="#events" onclick="closeNav()"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></a>
     <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">K-Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ด</span><span data-lang="ko" lang="ko">K-스트리트 푸드 메뉴</span></a>
@@ -673,6 +707,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
           <li><span data-lang="en" lang="en">Korean genuine products</span><span data-lang="th" lang="th">สินค้าเกาหลีของแท้</span><span data-lang="ko" lang="ko">한국 정품</span></li>
           <li><span data-lang="en" lang="en">Thai FDA-approved cosmetics</span><span data-lang="th" lang="th">เครื่องสำอางผ่าน อย. ไทย</span><span data-lang="ko" lang="ko">태국 FDA 허가 화장품</span></li>
           <li><span data-lang="en" lang="en">K-street food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">K-스트리트 푸드</span></li>
+          <li><span data-lang="en" lang="en">Most clothing ฿200</span><span data-lang="th" lang="th">เสื้อผ้าส่วนใหญ่ 200 บาท</span><span data-lang="ko" lang="ko">의류 대부분 ฿200</span></li>
         </ul>
       </div>
 
@@ -689,26 +724,26 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" data-lang="en">
       <div class="ticker-set">
-        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>FLAT ฿200 ON MOST CLOTHING</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>FLAT ฿200 ON MOST CLOTHING</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="th" lang="th">
       <div class="ticker-set">
-        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ 200 บาท</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ 200 บาท</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="ko" lang="ko">
       <div class="ticker-set">
-        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 균일 ฿200</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 균일 ฿200</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
     </div>
   </div>
@@ -722,7 +757,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       </a>
       <a class="strip-card" href="#products">
         <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.4 20.8a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4V4.6a1.6 1.6 0 0 1 1.6-1.6h8.4a2 2 0 0 1 1.4.6l6.2 6.2a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg></span>
-        <span><b><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트·소매가</span></b><small><span data-lang="en" lang="en">Women, kids, men, cosmetics</span><span data-lang="th" lang="th">ผู้หญิง เด็ก ผู้ชาย เครื่องสำอาง</span><span data-lang="ko" lang="ko">여성·아동·남성·화장품</span></small></span>
+        <span><b><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트·소매가</span></b><small><span data-lang="en" lang="en">Women · kids · men · from ฿150</span><span data-lang="th" lang="th">ผู้หญิง · เด็ก · ผู้ชาย · เริ่ม 150 บาท</span><span data-lang="ko" lang="ko">여성·아동·남성 · ฿150부터</span></small></span>
       </a>
       <a class="strip-card" href="#arrivals">
         <span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3.5v3M16 3.5v3"/></svg></span>
@@ -897,17 +932,131 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </div>
   </section>
 
+  <!-- GALLERY -->
+  <section class="sec gallery" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span data-lang="en" lang="en">Real photos · real clothes</span><span data-lang="th" lang="th">ภาพจริง · สินค้าจริง</span><span data-lang="ko" lang="ko">실제 사진 · 실제 옷</span></span>
+        <h2><span data-lang="en" lang="en">The clothes that will hang on our racks</span><span data-lang="th" lang="th">เสื้อผ้าจริงที่จะแขวนอยู่บนราวในร้านเรา</span><span data-lang="ko" lang="ko">매장에 걸릴 옷, 실제 사진으로</span></h2>
+        <p><span data-lang="en" lang="en">Shot one by one while we chose the stock — no catalogue renders. Most clothing sells at a flat ฿200, kids' and men's pieces from ฿150.</span><span data-lang="th" lang="th">ถ่ายทีละตัวตอนที่เราคัดสินค้า ไม่ใช่ภาพจากแคตตาล็อก เสื้อผ้าส่วนใหญ่ราคาเดียว 200 บาท สินค้าเด็กและผู้ชายเริ่ม 150 บาท</span><span data-lang="ko" lang="ko">상품을 하나씩 고르며 찍은 실제 사진입니다. 카탈로그 이미지가 아닙니다. 의류는 대부분 균일 ฿200, 아동·남성은 ฿150부터입니다.</span></p>
+      </div>
+      <div class="gal-grid">
+        <figure class="gal-tile gal-big">
+          <img src="assets/products/store-wide.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Rows of clothing racks inside the Goeunshop warehouse outlet">
+          <figcaption>
+            <span data-lang="en" lang="en">A full warehouse floor<em>Racks in long rows, carts welcome</em></span>
+            <span data-lang="th" lang="th">โกดังเต็มชั้น<em>ราวเรียงเป็นแถว เข็นรถเข็นได้</em></span>
+            <span data-lang="ko" lang="ko">창고 전체 진열<em>매대가 줄지어, 카트로 한 바퀴</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile gal-wide">
+          <img src="assets/products/store-aisle.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Aisle between clothing racks">
+          <figcaption>
+            <span data-lang="en" lang="en">The aisle between the racks<em>One loop takes in the whole floor</em></span>
+            <span data-lang="th" lang="th">ทางเดินระหว่างราว<em>เดินรอบเดียวเห็นครบทั้งชั้น</em></span>
+            <span data-lang="ko" lang="ko">매대 사이 통로<em>한 바퀴로 매장 전체를</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/women-dresses.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Women's dresses and sleeveless tops on white hangers">
+          <figcaption>
+            <span data-lang="en" lang="en">Women's wear<em>Dresses, blouses · ฿200</em></span>
+            <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง<em>เดรส เบลาส์ · 200 บาท</em></span>
+            <span data-lang="ko" lang="ko">여성복<em>원피스·블라우스 · ฿200</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/men-shirts.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Men's shirts hanging in colour order">
+          <figcaption>
+            <span data-lang="en" lang="en">Men's shirts<em>Everyday shirts · ฿200</em></span>
+            <span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย<em>เชิ้ตใส่ได้ทุกวัน · 200 บาท</em></span>
+            <span data-lang="ko" lang="ko">남성 셔츠<em>데일리 셔츠 · ฿200</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/kids-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' shorts and tees in bright colours">
+          <figcaption>
+            <span data-lang="en" lang="en">Kids' wear<em>Shorts, tees · from ฿150</em></span>
+            <span data-lang="th" lang="th">เสื้อผ้าเด็ก<em>กางเกงขาสั้น เสื้อยืด · เริ่ม 150 บาท</em></span>
+            <span data-lang="ko" lang="ko">아동복<em>반바지·티셔츠 · ฿150부터</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/folded-shirts.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Long table stacked with folded shirts">
+          <figcaption>
+            <span data-lang="en" lang="en">Bulk stock<em>Shirts stacked by size and colour</em></span>
+            <span data-lang="th" lang="th">สต็อกล็อตใหญ่<em>เชิ้ตพับแยกไซซ์และสี</em></span>
+            <span data-lang="ko" lang="ko">대량 입고<em>사이즈·컬러별로 쌓아 둔 셔츠</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/women-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Colourful women's and kids' trousers on a rack">
+          <figcaption>
+            <span data-lang="en" lang="en">Colour pants<em>Women's and kids' summer colours</em></span>
+            <span data-lang="th" lang="th">กางเกงหลากสี<em>สีซัมเมอร์ของผู้หญิงและเด็ก</em></span>
+            <span data-lang="ko" lang="ko">컬러 팬츠<em>여성·아동 여름 컬러</em></span>
+          </figcaption>
+        </figure>
+        <figure class="gal-tile ">
+          <img src="assets/products/polo-detail.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Blue pique polo shirt on a hanger">
+          <figcaption>
+            <span data-lang="en" lang="en">Pique polo<em>Collar tees · ฿200</em></span>
+            <span data-lang="th" lang="th">เสื้อโปโล่<em>เสื้อคอปก · 200 บาท</em></span>
+            <span data-lang="ko" lang="ko">피케 티셔츠<em>카라 티셔츠 · ฿200</em></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="gal-note"><span data-lang="en" lang="en">These are the actual garments we selected and inspected. Rack layout and stock change with each delivery.</span><span data-lang="th" lang="th">ภาพเหล่านี้คือสินค้าจริงที่เราคัดและตรวจแล้ว การจัดวางและสต็อกอาจเปลี่ยนไปในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">사진은 매입·검수한 실제 상품입니다. 진열 위치와 재고는 입고 회차에 따라 달라질 수 있습니다.</span></p>
+    </div>
+  </section>
+
   <!-- PRODUCTS -->
   <section class="sec" id="products">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트 · 소매가격</span></span>
         <h2><span data-lang="en" lang="en">What we sell, and what it costs</span><span data-lang="th" lang="th">เราขายอะไร ราคาเท่าไหร่</span><span data-lang="ko" lang="ko">무엇을, 얼마에 파는지</span></h2>
-        <p><span data-lang="en" lang="en">Every item on the shelves, with its retail price in THB. This opening list is a sample — the real products and prices are confirmed for the March 2027 grand opening.</span><span data-lang="th" lang="th">สินค้าทุกชิ้นบนชั้นพร้อมราคาขายปลีกเป็นเงินบาท รายการนี้เป็นตัวอย่างสำหรับการเปิดร้าน สินค้าและราคาจริงจะยืนยันก่อนเปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">매장에 들어오는 품목과 소매가(THB)입니다. 지금 목록은 오픈 준비용 예시이고, 2027년 3월 그랜드 오프닝 때 실제 상품과 가격으로 확정됩니다.</span></p>
-        <span class="chip-sample"><span data-lang="en" lang="en">Sample prices</span><span data-lang="th" lang="th">ราคาตัวอย่าง</span><span data-lang="ko" lang="ko">예시 가격</span></span>
+        <p><span data-lang="en" lang="en">Clothing is a flat ฿200 for the opening, with kids' and men's pieces from ฿150. What you see on the racks above is what is listed here.</span><span data-lang="th" lang="th">เสื้อผ้าราคาเดียว 200 บาทในช่วงเปิดร้าน สินค้าเด็กและผู้ชายเริ่ม 150 บาท สิ่งที่เห็นบนราวด้านบนคือรายการด้านล่างนี้</span><span data-lang="ko" lang="ko">오픈 기간 의류는 대부분 균일 ฿200, 아동·남성은 ฿150부터입니다. 위 매대 사진의 옷이 아래 리스트 그대로입니다.</span></p>
+        <span class="chip-sample"><span data-lang="en" lang="en">Opening flat price</span><span data-lang="th" lang="th">ราคาเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 판매가</span></span>
+      </div>
+      <div class="prod-cards">
+        <div class="pcard reveal">
+          <div class="pcard-img">
+            <img src="assets/products/women-dresses.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Women's wear">
+            <span class="pcard-price">฿200</span>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">WOMEN</span>
+            <b><span data-lang="en" lang="en">Women's wear</span><span data-lang="th" lang="th">เสื้อผ้าผู้หญิง</span><span data-lang="ko" lang="ko">여성복</span></b>
+            <p><span data-lang="en" lang="en">Dresses, blouses, shirts, skirts and pants — one price.</span><span data-lang="th" lang="th">เดรส เบลาส์ เชิ้ต กระโปรง กางเกง ราคาเดียว</span><span data-lang="ko" lang="ko">원피스·블라우스·셔츠·스커트·팬츠 균일가</span></p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-img">
+            <img src="assets/products/kids-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' wear">
+            <span class="pcard-price">฿150~</span>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">KIDS</span>
+            <b><span data-lang="en" lang="en">Kids' wear</span><span data-lang="th" lang="th">เสื้อผ้าเด็ก</span><span data-lang="ko" lang="ko">아동복</span></b>
+            <p><span data-lang="en" lang="en">Tees and shorts ฿150, two-piece sets ฿200.</span><span data-lang="th" lang="th">เสื้อยืดและกางเกงขาสั้น 150 บาท ชุดเซ็ต 200 บาท</span><span data-lang="ko" lang="ko">티셔츠·팬츠 ฿150, 상하세트 ฿200</span></p>
+          </div>
+        </div>
+        <div class="pcard reveal">
+          <div class="pcard-img">
+            <img src="assets/products/men-shirts-stack.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Men's wear">
+            <span class="pcard-price">฿200</span>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">MEN</span>
+            <b><span data-lang="en" lang="en">Men's wear</span><span data-lang="th" lang="th">เสื้อผ้าผู้ชาย</span><span data-lang="ko" lang="ko">남성복</span></b>
+            <p><span data-lang="en" lang="en">Shirts and pants ฿200, plain tees ฿150.</span><span data-lang="th" lang="th">เสื้อเชิ้ตและกางเกง 200 บาท เสื้อยืด 150 บาท</span><span data-lang="ko" lang="ko">셔츠·팬츠 ฿200, 기본 티셔츠 ฿150</span></p>
+          </div>
+        </div>
       </div>
       <div class="tabs" role="tablist" aria-label="Product categories"><button class="tab active" type="button" role="tab" data-tab="women" aria-selected="true" onclick="switchTab('women')">WOMEN</button><button class="tab" type="button" role="tab" data-tab="kidsmen" aria-selected="false" onclick="switchTab('kidsmen')">KIDS · MEN</button><button class="tab" type="button" role="tab" data-tab="beauty" aria-selected="false" onclick="switchTab('beauty')">THAI FDA</button></div>
-      <div class="price-panel" data-panel="women"><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td><td class="num">฿290</td></tr><tr><td><span data-lang="en" lang="en">Denim pants</span><span data-lang="th" lang="th">กางเกงยีนส์</span><span data-lang="ko" lang="ko">데님 팬츠</span></td><td class="num">฿450</td></tr><tr><td><span data-lang="en" lang="en">Knit cardigan</span><span data-lang="th" lang="th">คาร์ดิแกนถัก</span><span data-lang="ko" lang="ko">니트 가디건</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Shoulder bag</span><span data-lang="th" lang="th">กระเป๋าสะพาย</span><span data-lang="ko" lang="ko">숄더백</span></td><td class="num">฿490</td></tr><tr><td><span data-lang="en" lang="en">Wallet</span><span data-lang="th" lang="th">กระเป๋าสตางค์</span><span data-lang="ko" lang="ko">반지갑</span></td><td class="num">฿250</td></tr></tbody></table></div></div><div class="price-panel" data-panel="kidsmen" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Kids set</span><span data-lang="th" lang="th">ชุดเด็ก</span><span data-lang="ko" lang="ko">아동 상하세트</span></td><td class="num">฿250</td></tr><tr><td><span data-lang="en" lang="en">Kids sneakers</span><span data-lang="th" lang="th">รองเท้าผ้าใบเด็ก</span><span data-lang="ko" lang="ko">아동 운동화</span></td><td class="num">฿390</td></tr><tr><td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td><td class="num">฿350</td></tr><tr><td><span data-lang="en" lang="en">Men's tee</span><span data-lang="th" lang="th">เสื้อยืดผู้ชาย</span><span data-lang="ko" lang="ko">남성 티셔츠</span></td><td class="num">฿190</td></tr><tr><td><span data-lang="en" lang="en">Men's trousers</span><span data-lang="th" lang="th">กางเกงผู้ชาย</span><span data-lang="ko" lang="ko">남성 팬츠</span></td><td class="num">฿420</td></tr></tbody></table></div></div><div class="price-panel" data-panel="beauty" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td><td class="num">฿320</td></tr><tr><td><span data-lang="en" lang="en">Sunscreen SPF50</span><span data-lang="th" lang="th">กันแดด SPF50</span><span data-lang="ko" lang="ko">선크림 SPF50</span></td><td class="num">฿280</td></tr><tr><td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td><td class="num">฿190</td></tr><tr><td><span data-lang="en" lang="en">Cleansing foam</span><span data-lang="th" lang="th">โฟมล้างหน้า</span><span data-lang="ko" lang="ko">클렌징 폼</span></td><td class="num">฿180</td></tr><tr><td><span data-lang="en" lang="en">Sheet mask (5 pcs)</span><span data-lang="th" lang="th">มาส์กหน้า (5 แผ่น)</span><span data-lang="ko" lang="ko">마스크팩 5매</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Hair oil</span><span data-lang="th" lang="th">ฮาร์ออยล์</span><span data-lang="ko" lang="ko">헤어 오일</span></td><td class="num">฿260</td></tr></tbody></table></div></div>
+      <div class="price-panel" data-panel="women"><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ต</span><span data-lang="ko" lang="ko">셔츠</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Skirt</span><span data-lang="th" lang="th">กระโปรง</span><span data-lang="ko" lang="ko">스커트</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Pants (incl. denim)</span><span data-lang="th" lang="th">กางเกง (รวมยีนส์)</span><span data-lang="ko" lang="ko">팬츠 (데님 포함)</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Knit / cardigan</span><span data-lang="th" lang="th">เสื้อถัก / คาร์ดิแกน</span><span data-lang="ko" lang="ko">니트·가디건</span></td><td class="num">฿200</td></tr></tbody></table></div></div><div class="price-panel" data-panel="kidsmen" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Kids pants / shorts</span><span data-lang="th" lang="th">กางเกงเด็ก</span><span data-lang="ko" lang="ko">아동 팬츠·반바지</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Kids two-piece set</span><span data-lang="th" lang="th">ชุดเด็ก</span><span data-lang="ko" lang="ko">아동 상하세트</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td><td class="num">฿200</td></tr><tr><td><span data-lang="en" lang="en">Men's tee</span><span data-lang="th" lang="th">เสื้อยืดผู้ชาย</span><span data-lang="ko" lang="ko">남성 티셔츠</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Men's pants</span><span data-lang="th" lang="th">กางเกงผู้ชาย</span><span data-lang="ko" lang="ko">남성 팬츠</span></td><td class="num">฿200</td></tr></tbody></table></div></div><div class="price-panel" data-panel="beauty" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Retail price (THB)</span><span data-lang="th" lang="th">ราคาขายปลีก (บาท)</span><span data-lang="ko" lang="ko">소매가 (THB)</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td><td class="num">฿320</td></tr><tr><td><span data-lang="en" lang="en">Sunscreen SPF50</span><span data-lang="th" lang="th">กันแดด SPF50</span><span data-lang="ko" lang="ko">선크림 SPF50</span></td><td class="num">฿280</td></tr><tr><td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td><td class="num">฿190</td></tr><tr><td><span data-lang="en" lang="en">Cleansing foam</span><span data-lang="th" lang="th">โฟมล้างหน้า</span><span data-lang="ko" lang="ko">클렌징 폼</span></td><td class="num">฿180</td></tr><tr><td><span data-lang="en" lang="en">Sheet mask (5 pcs)</span><span data-lang="th" lang="th">มาส์กหน้า (5 แผ่น)</span><span data-lang="ko" lang="ko">마스크팩 5매</span></td><td class="num">฿150</td></tr><tr><td><span data-lang="en" lang="en">Hair oil</span><span data-lang="th" lang="th">ฮาร์ออยล์</span><span data-lang="ko" lang="ko">헤어 오일</span></td><td class="num">฿260</td></tr></tbody></table></div><p class="price-note"><span data-lang="en" lang="en">Cosmetics prices are confirmed at the opening.</span><span data-lang="th" lang="th">ราคาเครื่องสำอางจะยืนยันตอนเปิดร้าน</span><span data-lang="ko" lang="ko">화장품 가격은 오픈 시 확정됩니다.</span></p></div>
+      <p class="price-note"><span data-lang="en" lang="en">Opening prices in THB. A few items may differ by style or size.</span><span data-lang="th" lang="th">ราคาช่วงเปิดร้านเป็นเงินบาท บางรายการอาจต่างตามแบบหรือไซซ์</span><span data-lang="ko" lang="ko">오픈 기념 판매가(THB)입니다. 품목·사이즈에 따라 일부 조정될 수 있습니다.</span></p>
     </div>
   </section>
 
@@ -1049,7 +1198,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
             <h2><span data-lang="en" lang="en">Wholesale list</span><span data-lang="th" lang="th">รายการขายส่ง</span><span data-lang="ko" lang="ko">도매 리스트</span></h2>
             <button class="ws-exit" type="button" onclick="lockWholesale()"><span data-lang="en" lang="en">Close</span><span data-lang="th" lang="th">ปิด</span><span data-lang="ko" lang="ko">닫기</span></button>
           </div>
-          <p class="ws-note"><span data-lang="en" lang="en">Sample wholesale prices in THB. MOQ is the minimum order quantity per line.</span><span data-lang="th" lang="th">ราคาขายส่งตัวอย่างเป็นเงินบาท MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ</span><span data-lang="ko" lang="ko">예시 도매가(THB)입니다. MOQ는 품목별 최소 주문 수량입니다.</span></p>
+          <p class="ws-note"><span data-lang="en" lang="en">Partner list in THB. Clothing is a flat ฿100 per piece at MOQ; cosmetics are priced per item. MOQ is the minimum order per line.</span><span data-lang="th" lang="th">รายการสำหรับพาร์ทเนอร์เป็นเงินบาท เสื้อผ้าราคาเดียว 100 บาทต่อชิ้นตาม MOQ ส่วนเครื่องสำอางคิดตามรายการ MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ</span><span data-lang="ko" lang="ko">파트너 전용 도매 리스트(THB)입니다. 의류는 MOQ 기준 균일 ฿100, 화장품은 품목별 도매가입니다. MOQ는 품목별 최소 주문 수량입니다.</span></p>
           <div class="ws-scroll">
             <table class="ws-table">
               <thead><tr>
@@ -1060,49 +1209,56 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
                 <th class="num"><span data-lang="en" lang="en">Qty</span><span data-lang="th" lang="th">จำนวน</span><span data-lang="ko" lang="ko">수량</span></th>
               </tr></thead>
               <tbody>
-          <tr data-ws-row data-name="Dress" data-price="210" data-moq="30">
+          <tr data-ws-row data-name="Dress" data-price="100" data-moq="30">
             <td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td>
             <td class="num">30</td>
-            <td class="num">฿210</td>
+            <td class="num">฿100</td>
             <td class="num">60 pcs</td>
             <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Blouse" data-price="165" data-moq="30">
+          </tr>
+          <tr data-ws-row data-name="Blouse" data-price="100" data-moq="30">
             <td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td>
             <td class="num">30</td>
-            <td class="num">฿165</td>
+            <td class="num">฿100</td>
             <td class="num">60 pcs</td>
             <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Denim pants" data-price="260" data-moq="30">
-            <td><span data-lang="en" lang="en">Denim pants</span><span data-lang="th" lang="th">กางเกงยีนส์</span><span data-lang="ko" lang="ko">데님 팬츠</span></td>
-            <td class="num">30</td>
-            <td class="num">฿260</td>
-            <td class="num">40 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Shoulder bag" data-price="290" data-moq="20">
-            <td><span data-lang="en" lang="en">Shoulder bag</span><span data-lang="th" lang="th">กระเป๋าสะพาย</span><span data-lang="ko" lang="ko">숄더백</span></td>
-            <td class="num">20</td>
-            <td class="num">฿290</td>
-            <td class="num">40 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="20" step="1" value="20" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Kids tee" data-price="85" data-moq="50">
-            <td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td>
-            <td class="num">50</td>
-            <td class="num">฿85</td>
-            <td class="num">100 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="50" step="1" value="50" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Men's shirt" data-price="200" data-moq="40">
-            <td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td>
+          </tr>
+          <tr data-ws-row data-name="Shirt" data-price="100" data-moq="40">
+            <td><span data-lang="en" lang="en">Shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ต</span><span data-lang="ko" lang="ko">셔츠</span></td>
             <td class="num">40</td>
-            <td class="num">฿200</td>
+            <td class="num">฿100</td>
             <td class="num">60 pcs</td>
             <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="40" step="1" value="40" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Moisture cream" data-price="195" data-moq="60">
+          </tr>
+          <tr data-ws-row data-name="Pants (incl. denim)" data-price="100" data-moq="30">
+            <td><span data-lang="en" lang="en">Pants (incl. denim)</span><span data-lang="th" lang="th">กางเกง (รวมยีนส์)</span><span data-lang="ko" lang="ko">팬츠 (데님 포함)</span></td>
+            <td class="num">30</td>
+            <td class="num">฿100</td>
+            <td class="num">40 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>
+          <tr data-ws-row data-name="Knit / cardigan" data-price="100" data-moq="30">
+            <td><span data-lang="en" lang="en">Knit / cardigan</span><span data-lang="th" lang="th">เสื้อถัก / คาร์ดิแกน</span><span data-lang="ko" lang="ko">니트·가디건</span></td>
+            <td class="num">30</td>
+            <td class="num">฿100</td>
+            <td class="num">60 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>
+          <tr data-ws-row data-name="Kids tee" data-price="100" data-moq="50">
+            <td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td>
+            <td class="num">50</td>
+            <td class="num">฿100</td>
+            <td class="num">100 pcs</td>
+            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="50" step="1" value="50" onchange="wsRefresh()" oninput="wsRefresh()"></td>
+          </tr>
+          <tr data-ws-row data-name="Moisture cream" data-price="195" data-moq="60">
             <td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td>
             <td class="num">60</td>
             <td class="num">฿195</td>
             <td class="num">120 pcs</td>
             <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="60" step="1" value="60" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>          <tr data-ws-row data-name="Lip tint" data-price="110" data-moq="120">
+          </tr>
+          <tr data-ws-row data-name="Lip tint" data-price="110" data-moq="120">
             <td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td>
             <td class="num">120</td>
             <td class="num">฿110</td>
