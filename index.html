@@ -472,6 +472,21 @@ body.locked{overflow:hidden}
 .sf-body p{font-size:13px;color:var(--ink-soft);line-height:1.65;flex:1}
 .sf-tag{align-self:flex-start;margin-top:4px;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.1em;color:var(--ink);background:var(--butter);border-radius:999px;padding:5px 10px}
 .sf-note{margin-top:18px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:74ch}
+.sf-suggest{margin-top:26px;background:linear-gradient(135deg,#FFF9EB 0%,#FFF2F7 100%);border:2px dashed rgba(225,29,116,.38);border-radius:22px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.sf-sug-copy{flex:1 1 320px}
+.sf-sug-badge{display:inline-block;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--magenta);background:#fff;border:1px solid rgba(225,29,116,.24);border-radius:999px;padding:4px 11px;margin-bottom:8px}
+.sf-sug-copy h3{font-size:19px;font-weight:800;line-height:1.35;margin-bottom:5px;color:var(--ink)}
+.sf-sug-copy p{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.sf-sug-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sf-sug-chip{border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;transition:all .16s}
+.sf-sug-chip:hover{border-color:var(--magenta);color:var(--magenta);background:#FFF5FA}
+.sf-sug-form{flex:1 1 340px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sf-sug-form input{flex:1 1 200px;min-width:0;height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .16s}
+.sf-sug-form input:focus{border-color:var(--magenta)}
+.sf-sug-btn{height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--magenta);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(225,29,116,.24);transition:transform .16s,filter .16s}
+.sf-sug-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.sf-sug-done{flex-basis:100%;font-size:13px;font-weight:700;color:var(--magenta);display:none}
+.sf-sug-done.show{display:block}
 
 /* two supply lines */
 .supply-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:30px}
@@ -1419,6 +1434,25 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         </article>
       </div>
 
+      <div class="sf-suggest reveal">
+        <div class="sf-sug-copy">
+          <span class="sf-sug-badge"><span data-lang="en" lang="en">OPEN SUGGESTION</span><span data-lang="th" lang="th">แนะนำเมนู</span><span data-lang="ko" lang="ko">메뉴 제안</span></span>
+          <h3><span data-lang="en" lang="en">Craving another Korean street food? Tell us!</span><span data-lang="th" lang="th">อยากกินสตรีทฟู้ดเกาหลีเมนูไหนอีก บอกเราได้เลย!</span><span data-lang="ko" lang="ko">원하는 한국 스트리트 푸드 메뉴가 있으시면 제안해 주세요!</span></h3>
+          <p><span data-lang="en" lang="en">Drop the snack you want to see at Goeunshop Bangkok — we'll reflect popular picks in our grand opening lineup.</span><span data-lang="th" lang="th">เมนูไหนที่คนอยากกินเยอะ เราจะนำไปจัดไว้ในไลน์อัปเปิดร้านที่กรุงเทพฯ</span><span data-lang="ko" lang="ko">방콕 고은이네 매장에서 꼭 먹고 싶은 길거리 간식을 적어 주시면 오픈 메뉴에 적극 반영할게요.</span></p>
+          <div class="sf-sug-chips">
+            <button type="button" class="sf-sug-chip" onclick="pickFoodWish(this.textContent)"><span data-lang="en" lang="en">+ Hotteok</span><span data-lang="th" lang="th">+ โฮต็อก</span><span data-lang="ko" lang="ko">+ 호떡</span></button>
+            <button type="button" class="sf-sug-chip" onclick="pickFoodWish(this.textContent)"><span data-lang="en" lang="en">+ Bungeoppang</span><span data-lang="th" lang="th">+ ขนมปลาปังอบ</span><span data-lang="ko" lang="ko">+ 붕어빵</span></button>
+            <button type="button" class="sf-sug-chip" onclick="pickFoodWish(this.textContent)"><span data-lang="en" lang="en">+ Tornado potato</span><span data-lang="th" lang="th">+ มันฝรั่งเกลียว</span><span data-lang="ko" lang="ko">+ 회오리 감자</span></button>
+            <button type="button" class="sf-sug-chip" onclick="pickFoodWish(this.textContent)"><span data-lang="en" lang="en">+ Gyeranppang</span><span data-lang="th" lang="th">+ ขนมปังไข่</span><span data-lang="ko" lang="ko">+ 계란빵</span></button>
+          </div>
+        </div>
+        <form class="sf-sug-form" onsubmit="return submitFoodWish(event)">
+          <input id="sfWishInput" type="text" maxlength="120" placeholder="e.g. Hotteok, Bungeoppang, Tornado potato..." aria-label="Suggest a Korean street food menu">
+          <button type="submit" class="sf-sug-btn"><span data-lang="en" lang="en">Suggest menu</span><span data-lang="th" lang="th">ส่งคำแนะนำ</span><span data-lang="ko" lang="ko">메뉴 제안하기</span></button>
+          <p id="sfWishDone" class="sf-sug-done"><span data-lang="en" lang="en">Thank you! Your street food idea has been prepared to send to Goeunshop.</span><span data-lang="th" lang="th">ขอบคุณครับ! เตรียมส่งคำแนะนำเมนูของคุณให้โกอึนช้อปแล้ว</span><span data-lang="ko" lang="ko">감사합니다! 적어 주신 메뉴 제안을 고은이네로 보낼 준비가 되었어요.</span></p>
+        </form>
+      </div>
+
       <p class="sf-note">
         <span data-lang="en" lang="en">Menu and prices are a sample for the opening. Photos are menu previews of each dish; the stall at the storefront is what you get on the day.</span>
         <span data-lang="th" lang="th">เมนูและราคาเป็นตัวอย่างสำหรับการเปิดร้าน ภาพเป็นภาพตัวอย่างของแต่ละเมนู ของจริงที่หน้าร้านคือสิ่งที่ได้รับในวันนั้น</span>
@@ -2235,6 +2269,28 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     if (!lines.length){ alert('Select items first.'); return; }
     var body = 'Goeunshop wholesale order request\n' + lines.join('\n') + '\nPrices: on inquiry (wholesale)';
     window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] Wholesale order') + '&body=' + encodeURIComponent(body);
+  };
+
+  window.pickFoodWish = function(label){
+    var inp = document.getElementById('sfWishInput');
+    if (!inp) return;
+    var item = label.replace(/^\+\s*/, '').trim();
+    var cur = inp.value.trim();
+    if (!cur) inp.value = item;
+    else if (cur.indexOf(item) === -1) inp.value = cur + ', ' + item;
+    inp.focus();
+  };
+
+  window.submitFoodWish = function(e){
+    if (e) e.preventDefault();
+    var inp = document.getElementById('sfWishInput');
+    var done = document.getElementById('sfWishDone');
+    var val = inp ? inp.value.trim() : '';
+    if (!val){ if (inp) inp.focus(); return false; }
+    var url = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] K-Street Food Suggestion: ' + val) + '&body=' + encodeURIComponent('Suggested Korean street food menu:\n' + val + '\n');
+    try { window.location.href = url; } catch (err) {}
+    if (done) done.classList.add('show');
+    return false;
   };
 
   /* language */
