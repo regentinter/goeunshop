@@ -484,13 +484,13 @@ body.locked{overflow:hidden}
 
 /* arrivals */
 .arrivals{background:var(--butter);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.arr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.arr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .arr-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:9px}
 .arr-week{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.16em;color:var(--magenta)}
 .arr-date{font-weight:800;font-size:16px;line-height:1.4}
 .arr-eg{font-style:normal;font-size:11px;color:var(--ink-soft);font-weight:600;border:1px solid var(--line-strong);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
 .arr-card p{font-size:14px;color:var(--ink-soft);line-height:1.6;flex:1}
-.arr-tag{align-self:flex-start;font-family:'Baloo 2',Pretendard,'Noto Sans Thai',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--ink);background:var(--butter);border-radius:999px;padding:5px 11px}
+.arr-tag{align-self:flex-start;font-family:'Baloo 2',Pretendard,'Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.04em;color:#B0125A;background:#FDE7F0;border-radius:999px;padding:6px 13px}
 
 /* street food */
 .food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -714,6 +714,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .prod-cards.cols-2{grid-template-columns:1fr 1fr}
   .strip-grid{grid-template-columns:1fr}
   .arr-grid{grid-template-columns:repeat(2,1fr)}
+  .arr-grid .arr-card:last-child:nth-child(odd){grid-column:1/-1}
   .food-grid{grid-template-columns:repeat(2,1fr)}
   .sf-cards{grid-template-columns:1fr 1fr}
   .prep-grid{grid-template-columns:1fr 1fr}
@@ -1551,30 +1552,33 @@ body.ws-member .ws-exit{display:none}
       <div class="sec-head reveal">
         <span class="eyebrow"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></span>
         <h2><span data-lang="en" lang="en">When new stock lands</span><span data-lang="th" lang="th">สินค้าใหม่เข้าเมื่อไหร่</span><span data-lang="ko" lang="ko">신상품이 들어오는 날</span></h2>
-        <p><span data-lang="en" lang="en">After the opening, every new arrival and its date is posted here first. Below is the sample schedule for the opening month.</span><span data-lang="th" lang="th">หลังเปิดร้าน สินค้าใหม่และวันที่เข้าจะลงที่นี่ก่อนใคร ด้านล่างคือตัวอย่างกำหนดการของเดือนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 후 매주 들어오는 신상품과 입고 날짜를 이곳에 가장 먼저 올립니다. 아래는 오픈 첫 달의 예시 일정입니다.</span></p>
-        <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Sample schedule</span><span data-lang="th" lang="th">กำหนดการตัวอย่าง</span><span data-lang="ko" lang="ko">예시 일정</span></span>
+        <p><span data-lang="en" lang="en">After the opening, every new arrival and its date is posted here first.</span><span data-lang="th" lang="th">หลังเปิดร้าน สินค้าใหม่และวันที่เข้าจะลงที่นี่ก่อนใคร</span><span data-lang="ko" lang="ko">오픈 후 매주 들어오는 신상품과 입고 날짜를 이곳에 가장 먼저 올립니다.</span></p>
       </div>
       <div class="arr-grid">
         <div class="arr-card reveal">
-          <span class="arr-week">WEEK 1</span>
-          <span class="arr-date">2027.03.01 – 03.07 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
-          <p><span data-lang="en" lang="en">Opening week: women’s spring line, 40 items</span><span data-lang="th" lang="th">สัปดาห์เปิดร้าน: เสื้อผ้าผู้หญิงคอลเล็กชันฤดูใบไม้ผลิ 40 รายการ</span><span data-lang="ko" lang="ko">오픈 주간: 여성 봄 신상 40종</span></p>
-          <span class="arr-tag">OPENING</span>
-        </div>        <div class="arr-card reveal">
-          <span class="arr-week">WEEK 2</span>
-          <span class="arr-date">2027.03.08 – 03.14 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
-          <p><span data-lang="en" lang="en">Kids’ and men’s clothing, 30 items</span><span data-lang="th" lang="th">เสื้อผ้าเด็กและผู้ชาย 30 รายการ</span><span data-lang="ko" lang="ko">아동·남성 의류 30종</span></p>
-          <span class="arr-tag">KIDS · MEN</span>
-        </div>        <div class="arr-card reveal">
-          <span class="arr-week">WEEK 3</span>
-          <span class="arr-date">2027.03.15 – 03.21 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
-          <p><span data-lang="en" lang="en">Cosmetics &amp; supplements, 12 new items</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริม 12 รายการใหม่</span><span data-lang="ko" lang="ko">화장품·건강기능식품 12종</span></p>
-          <span class="arr-tag"><span data-lang="en" lang="en">COSMETICS · SUPPLEMENTS</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริม</span><span data-lang="ko" lang="ko">화장품 · 건강기능식품</span></span>
-        </div>        <div class="arr-card reveal">
-          <span class="arr-week">WEEK 4</span>
-          <span class="arr-date">2027.03.22 – 03.28 <em class="arr-eg"><span data-lang="en" lang="en">sample</span><span data-lang="th" lang="th">ตัวอย่าง</span><span data-lang="ko" lang="ko">예시</span></em></span>
-          <p><span data-lang="en" lang="en">Women’s restock + new street food menu</span><span data-lang="th" lang="th">เสื้อผ้าผู้หญิงเข้าใหม่ + เมนูสตรีทฟู้ดใหม่</span><span data-lang="ko" lang="ko">여성 재입고 + 스트리트 푸드 신메뉴</span></p>
-          <span class="arr-tag">STREET FOOD</span>
+          <span class="arr-date"><span data-lang="en" lang="en">Apparel (Men, Women, Kids)</span><span data-lang="th" lang="th">เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span data-lang="ko" lang="ko">의류 (남성, 여성, 아동)</span></span>
+          <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
+          <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
+        </div>
+        <div class="arr-card reveal">
+          <span class="arr-date"><span data-lang="en" lang="en">Goods (Bags, Shoes, Accessories)</span><span data-lang="th" lang="th">สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span data-lang="ko" lang="ko">잡화 (가방, 구두, 액세서리)</span></span>
+          <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
+          <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
+        </div>
+        <div class="arr-card reveal">
+          <span class="arr-date"><span data-lang="en" lang="en">Cosmetics · Supplements</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span data-lang="ko" lang="ko">화장품 · 건강기능식품</span></span>
+          <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
+          <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
+        </div>
+        <div class="arr-card reveal">
+          <span class="arr-date"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
+          <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
+          <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
+        </div>
+        <div class="arr-card reveal">
+          <span class="arr-date"><span data-lang="en" lang="en">Kids' Toys</span><span data-lang="th" lang="th">ของเล่นเด็ก</span><span data-lang="ko" lang="ko">어린이 장난감</span></span>
+          <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
+          <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
         </div>
       </div>
     </div>
