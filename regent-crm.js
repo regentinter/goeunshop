@@ -59,6 +59,9 @@
   if (typeof CFG.welcomePoints === 'number') BRAND_CFG.welcomePoints = CFG.welcomePoints;
   if (CFG.currency === 'KRW' || CFG.currency === 'THB') BRAND_CFG.currency = CFG.currency;
 
+  // 고은이네는 '도매·대량구매 파트너 전용' 모드 — 모든 도매 전용 문구·필드는 brand === 'goeunshop' 일 때만 동작한다.
+  var IS_WS = BRAND === 'goeunshop';
+
   var LANG = 'EN';
   var lastFocus = null;
   var customer = null;
@@ -417,12 +420,174 @@
     }
   };
 
+  /* 고은이네 전용 — 도매·대량구매 파트너(i18n). BRAND === 'goeunshop' 일 때만 쓰인다. */
+  var WS_I18N = {
+    KR: {
+      ws_trigger_login: '도매 로그인 / 등록',
+      ws_trigger_member: '도매회원',
+      ws_aria_open: '도매 파트너 로그인 또는 등록',
+      ws_badge: '도매 · 대량구매 파트너 전용',
+      ws_headline: '도매 파트너 등록하고 전용 도매가 · 대량 입고 알림을 받아보세요',
+      ws_benefit1: '도매 회원 전용가 열람',
+      ws_benefit2: '대량(톤백/박스) 입고 우선 알림',
+      ws_benefit3: '수량별 추가 할인 · 우선 배정',
+      ws_label_shop: '상호 / 매장명 (권장)',
+      ws_ph_shop: '예: 나이스 의류 / Nice Shop',
+      ws_label_nickname: '담당자 이름 / 닉네임 (선택)',
+      ws_ph_nickname: '불러드릴 이름',
+      ws_label_type: '주요 취급 품목',
+      ws_type_clothing: '의류 톤백/박스',
+      ws_type_accessories: '잡화/신발',
+      ws_type_beauty: '화장품/건강기능식품',
+      ws_type_mixed: '복합 도매',
+      ws_consent_privacy_detail: '수집 항목: 상호·매장명, 담당자 이름, 이메일 또는 전화번호, 취급 품목, 가입 경로·서비스 이용 기록. 목적: 도매 파트너 관리, 도매가·입고 알림 제공, 문의 응대. 보유 기간: 탈퇴 후 지체 없이 파기. 동의를 거부할 수 있으나 가입이 제한됩니다.',
+      ws_consent_marketing: '[선택] 대량 입고·도매 소식을 LINE·카카오·이메일로 받습니다',
+      ws_btn_signup_submit: '도매 파트너 신청하기',
+      ws_switch_to_signup: '처음이신가요? 도매 파트너 등록하기',
+      ws_switch_to_login: '이미 도매 회원이신가요? 로그인',
+      ws_success_title: '{name}님, 도매 파트너 등록이 접수되었습니다',
+      ws_success_sub: '도매 파트너 승인 후 도매가 열람 권한과 대량 입고 알림이 열립니다.',
+      ws_status_label: '도매 파트너 상태',
+      ws_status_pending: '승인 대기',
+      ws_access_label: '도매가 열람 권한',
+      ws_access_value: '승인 후 열람',
+      ws_shop_label: '상호 / 매장명',
+      ws_type_label: '주요 취급 품목',
+      ws_chip_partner: '도매 파트너',
+      ws_sec_status: '도매 파트너 정보',
+      ws_sec_notify: '입고 알림 설정',
+      ws_notify_hint: '관심 품목의 대량 입고 소식을 먼저 보내드립니다.',
+      ws_toggle_tonbag: '톤백 의류',
+      ws_toggle_brand: '브랜드 라벨 의류',
+      ws_toggle_beauty: '화장품/건기식',
+      ws_toggle_shoes: '신발/가방',
+      ws_channel_label: '받는 방법',
+      ws_notify_saved: '입고 알림 설정을 저장했어요',
+      ws_sec_contact: '도매 상담 · 오더 문의',
+      ws_contact_hint: '도매가와 최소 주문 수량(MOQ)은 오픈 전 확정되며, 승인된 도매 파트너에게 리스트와 함께 안내드립니다.',
+      ws_btn_continue: '매장 둘러보기',
+      ws_btn_mypage: '내 도매 파트너 정보 보기',
+      ws_pending_note: '도매가는 오픈 전 확정되며, 도매 파트너 승인 후 도매 리스트와 함께 안내드립니다.',
+      ws_default_name: '도매 파트너'
+    },
+    EN: {
+      ws_trigger_login: 'Wholesale Login / Join',
+      ws_trigger_member: 'Wholesale',
+      ws_aria_open: 'Wholesale partner log in or sign up',
+      ws_badge: 'Wholesale & Bulk Buyers Only',
+      ws_headline: 'Register as a wholesale partner for member wholesale prices and bulk arrival alerts',
+      ws_benefit1: 'Member-only wholesale prices',
+      ws_benefit2: 'Priority alerts on bulk (ton bag / box) arrivals',
+      ws_benefit3: 'Volume discounts · priority allocation',
+      ws_label_shop: 'Shop / Business name (recommended)',
+      ws_ph_shop: 'e.g. Nice Clothing / Nice Shop',
+      ws_label_nickname: 'Contact name / nickname (optional)',
+      ws_ph_nickname: 'What should we call you?',
+      ws_label_type: 'Main product lines',
+      ws_type_clothing: 'Clothing ton bag / box',
+      ws_type_accessories: 'Accessories / Shoes',
+      ws_type_beauty: 'Cosmetics / Supplements',
+      ws_type_mixed: 'Mixed wholesale',
+      ws_consent_privacy_detail: 'Collected: shop or business name, contact name, email or phone number, product lines, sign-up channel and usage records. Purpose: wholesale partner management, wholesale price and arrival alerts, customer support. Retained until withdrawal, then deleted promptly. You may decline, but sign-up will be limited.',
+      ws_consent_marketing: '[Optional] Send me bulk arrival and wholesale news by LINE, Kakao or email',
+      ws_btn_signup_submit: 'Apply as wholesale partner',
+      ws_switch_to_signup: 'New here? Register as a wholesale partner',
+      ws_switch_to_login: 'Already a wholesale member? Log in',
+      ws_success_title: 'Welcome, {name} — your wholesale partner registration is received',
+      ws_success_sub: 'Once approved, your wholesale price access and bulk arrival alerts will open.',
+      ws_status_label: 'Wholesale partner status',
+      ws_status_pending: 'Pending approval',
+      ws_access_label: 'Wholesale price access',
+      ws_access_value: 'Opens after approval',
+      ws_shop_label: 'Shop / Business name',
+      ws_type_label: 'Main product lines',
+      ws_chip_partner: 'Wholesale partner',
+      ws_sec_status: 'Wholesale partner details',
+      ws_sec_notify: 'Arrival alert settings',
+      ws_notify_hint: 'Be first to hear when bulk stock in your lines arrives.',
+      ws_toggle_tonbag: 'Ton bag clothing',
+      ws_toggle_brand: 'Brand-label clothing',
+      ws_toggle_beauty: 'Cosmetics / Supplements',
+      ws_toggle_shoes: 'Shoes / Bags',
+      ws_channel_label: 'How to reach you',
+      ws_notify_saved: 'Arrival alert settings saved',
+      ws_sec_contact: 'Wholesale enquiries · Orders',
+      ws_contact_hint: 'Wholesale prices and MOQ are confirmed before opening and shared with approved wholesale partners together with the wholesale list.',
+      ws_btn_continue: 'Browse the store',
+      ws_btn_mypage: 'View my wholesale account',
+      ws_pending_note: 'Wholesale prices are confirmed before opening and shared with approved wholesale partners together with the wholesale list.',
+      ws_default_name: 'Wholesale partner'
+    },
+    TH: {
+      ws_trigger_login: 'เข้าสู่ระบบ / สมัครค้าส่ง',
+      ws_trigger_member: 'ค้าส่ง',
+      ws_aria_open: 'เข้าสู่ระบบหรือสมัครพาร์ทเนอร์ค้าส่ง',
+      ws_badge: 'สำหรับพันธมิตรค้าส่งเท่านั้น',
+      ws_headline: 'สมัครพาร์ทเนอร์ค้าส่ง รับราคาส่งเฉพาะสมาชิกและการแจ้งเตือนสินค้าเข้าล็อตใหญ่ก่อนใคร',
+      ws_benefit1: 'ดูราคาส่งเฉพาะสมาชิก',
+      ws_benefit2: 'แจ้งเตือนล่วงหน้าสินค้าเข้าล็อตใหญ่ (กระสอบ/กล่อง)',
+      ws_benefit3: 'ส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน',
+      ws_label_shop: 'ชื่อร้าน / ชื่อธุรกิจ (แนะนำ)',
+      ws_ph_shop: 'เช่น Nice Clothing / Nice Shop',
+      ws_label_nickname: 'ชื่อผู้ติดต่อ / ชื่อเล่น (ไม่บังคับ)',
+      ws_ph_nickname: 'ชื่อที่ให้เราเรียกคุณ',
+      ws_label_type: 'สินค้าหลักที่ค้าขาย',
+      ws_type_clothing: 'เสื้อผ้ายกกระสอบ/กล่อง',
+      ws_type_accessories: 'เครื่องประดับ/รองเท้า',
+      ws_type_beauty: 'เครื่องสำอาง/อาหารเสริม',
+      ws_type_mixed: 'ขายส่งหลายหมวด',
+      ws_consent_privacy_detail: 'ข้อมูลที่เก็บ: ชื่อร้านหรือชื่อธุรกิจ ชื่อผู้ติดต่อ อีเมลหรือเบอร์โทรศัพท์ สินค้าหลัก ช่องทางสมัคร และบันทึกการใช้งาน วัตถุประสงค์: ดูแลพาร์ทเนอร์ค้าส่ง แจ้งราคาส่งและสินค้าเข้า ตอบข้อซักถาม ระยะเวลาเก็บ: ลบเมื่อถอนสมาชิก คุณปฏิเสธได้ แต่จะไม่สามารถสมัครสมาชิกได้',
+      ws_consent_marketing: '[ไม่บังคับ] รับข่าวสินค้าเข้าล็อตใหญ่และข่าวค้าส่งทาง LINE, Kakao หรืออีเมล',
+      ws_btn_signup_submit: 'สมัครเป็นพาร์ทเนอร์ค้าส่ง',
+      ws_switch_to_signup: 'ยังไม่เป็นสมาชิก? สมัครพาร์ทเนอร์ค้าส่ง',
+      ws_switch_to_login: 'เป็นสมาชิกค้าส่งอยู่แล้ว? เข้าสู่ระบบ',
+      ws_success_title: 'ยินดีต้อนรับ {name}! รับคำขอสมัครพาร์ทเนอร์ค้าส่งแล้ว',
+      ws_success_sub: 'หลังอนุมัติแล้ว จะเปิดสิทธิ์ดูราคาส่งและการแจ้งเตือนสินค้าเข้าล็อตใหญ่',
+      ws_status_label: 'สถานะพาร์ทเนอร์ค้าส่ง',
+      ws_status_pending: 'รออนุมัติ',
+      ws_access_label: 'สิทธิ์ดูราคาส่ง',
+      ws_access_value: 'เปิดดูได้หลังอนุมัติ',
+      ws_shop_label: 'ชื่อร้าน / ชื่อธุรกิจ',
+      ws_type_label: 'สินค้าหลักที่ค้าขาย',
+      ws_chip_partner: 'พาร์ทเนอร์ค้าส่ง',
+      ws_sec_status: 'ข้อมูลพาร์ทเนอร์ค้าส่ง',
+      ws_sec_notify: 'ตั้งค่าการแจ้งเตือนสินค้าเข้า',
+      ws_notify_hint: 'แจ้งล่วงหน้าเมื่อสินค้าเข้าล็อตใหญ่ในหมวดที่คุณสนใจ',
+      ws_toggle_tonbag: 'เสื้อผ้ายกกระสอบ',
+      ws_toggle_brand: 'เสื้อผ้าแบรนด์ติดป้าย',
+      ws_toggle_beauty: 'เครื่องสำอาง/อาหารเสริม',
+      ws_toggle_shoes: 'รองเท้า/กระเป๋า',
+      ws_channel_label: 'ช่องทางรับแจ้ง',
+      ws_notify_saved: 'บันทึกการตั้งค่าการแจ้งเตือนสินค้าเข้าแล้ว',
+      ws_sec_contact: 'สอบถามค้าส่ง · สั่งซื้อ',
+      ws_contact_hint: 'ราคาส่งและ MOQ จะยืนยันก่อนเปิดร้าน และแจ้งให้พาร์ทเนอร์ค้าส่งที่อนุมัติแล้วพร้อมรายการขายส่ง',
+      ws_btn_continue: 'เลือกดูร้านค้า',
+      ws_btn_mypage: 'ดูข้อมูลพาร์ทเนอร์ค้าส่งของฉัน',
+      ws_pending_note: 'ราคาส่งจะยืนยันก่อนเปิดร้าน และแจ้งให้พาร์ทเนอร์ค้าส่งที่อนุมัติแล้วพร้อมรายการขายส่ง',
+      ws_default_name: 'พาร์ทเนอร์ค้าส่ง'
+    }
+  };
+  function wsTypeLabel(v) {
+    var k = 'ws_type_' + String(v || 'clothing');
+    var tbl = WS_I18N[LANG] || WS_I18N.EN;
+    return tbl[k] || WS_I18N.EN[k] || WS_I18N.KR[k] || WS_I18N.KR.ws_type_clothing;
+  }
+
   function t(key, vars) {
-    var table = I18N[LANG] || I18N.EN;
-    var s = table[key];
-    if (s === undefined) s = I18N.EN[key];
-    if (s === undefined) s = I18N.KR[key];
-    if (s === undefined) s = key;
+    var table, s;
+    if (IS_WS && key.indexOf('ws_') === 0) {
+      table = WS_I18N[LANG] || WS_I18N.EN;
+      s = table[key];
+      if (s === undefined) s = WS_I18N.EN[key];
+      if (s === undefined) s = WS_I18N.KR[key];
+    }
+    if (s === undefined) {
+      table = I18N[LANG] || I18N.EN;
+      s = table[key];
+      if (s === undefined) s = I18N.EN[key];
+      if (s === undefined) s = I18N.KR[key];
+      if (s === undefined) s = key;
+    }
     if (vars) {
       for (var k in vars) {
         if (Object.prototype.hasOwnProperty.call(vars, k)) {
@@ -568,7 +733,7 @@
     view: 'auth',       // 'auth' | 'success' | 'mypage'
     mode: 'signup',     // 'signup' | 'login'
     method: 'password', // 'password' | 'otp'
-    form: { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false },
+    form: { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing' },
     busy: false,
     error: '',
     info: '',
@@ -750,6 +915,19 @@
     '.rcrm-like-btn.is-on svg path{fill:currentColor}',
     '.rcrm-brand-iamregent .rcrm-like-btn{color:#3b6dfc}',
     '.rcrm-brand-iamregent .rcrm-like-btn.is-on{background:#3b6dfc}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-field select{width:100%;height:50px;border:1.5px solid var(--rcrm-line);border-radius:14px;background:var(--rcrm-card);padding:0 14px;font-size:15px;color:var(--rcrm-ink);outline:none;font-family:inherit;line-height:1.2}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-field select:focus{border-color:var(--rcrm-primary);box-shadow:0 0 0 3px rgba(225,29,116,.14)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-eyebrow-ws{background:#FDE7F0;color:#B0125A}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"][data-rcrm-lang="KR"] h2{word-break:keep-all}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-rows{display:flex;flex-direction:column;gap:8px;margin:16px 0 12px;text-align:left}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-row span{color:var(--rcrm-soft);flex:0 0 auto}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-row b{color:var(--rcrm-primary);font-size:13.5px;text-align:right;word-break:break-word}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-stat.rcrm-ws b{font-size:17px;line-height:1.3}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-note{font-size:12px;line-height:1.55;color:var(--rcrm-soft);text-align:left;margin:8px 0 0}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-chlabel{margin:12px 0 6px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-contact{background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:14px;padding:13px 14px;text-align:left;font-size:12.5px;line-height:1.6;color:var(--rcrm-soft)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-contact a{display:inline-block;margin-top:6px;font-weight:800;color:var(--rcrm-primary);text-decoration:underline;text-underline-offset:3px}',
     '@media (max-width:560px){.rcrm-overlay{align-items:flex-end;padding:0}.rcrm-sheet{width:100%;max-height:92vh;border-radius:22px 22px 0 0}.rcrm-body{--rcrm-pad-x:20px;--rcrm-pad-b:calc(20px + env(safe-area-inset-bottom));padding:24px var(--rcrm-pad-x) var(--rcrm-pad-b)}.rcrm-btn-line,.rcrm-btn-kakao{height:50px}.rcrm-toasts{bottom:84px}}',
     '@media (prefers-reduced-motion:reduce){.rcrm-overlay,.rcrm-sheet,.rcrm-toast,.rcrm-submit,.rcrm-btn-line,.rcrm-btn-kakao,.rcrm-like-btn{transition:none !important}}'
   ].join('\n');
@@ -795,6 +973,15 @@
       ' placeholder="' + esc(ph || '') + '" autocomplete="' + (autocomplete || 'off') + '" spellcheck="false" autocapitalize="off">' +
       '</div>';
   }
+  function selectHtml(name, label, options, value) {
+    var h = '<div class="rcrm-field">' +
+      '<label for="rcrm-f-' + name + '">' + esc(label) + '</label>' +
+      '<select id="rcrm-f-' + name + '" data-rcrm-field="' + name + '">';
+    for (var i = 0; i < options.length; i++) {
+      h += '<option value="' + esc(options[i][0]) + '"' + (String(value) === String(options[i][0]) ? ' selected' : '') + '>' + esc(options[i][1]) + '</option>';
+    }
+    return h + '</select></div>';
+  }
 
   function renderAuth() {
     var isSignup = state.mode === 'signup';
@@ -811,13 +998,24 @@
     h += '</div>';
 
     h += '<div class="rcrm-hero">';
-    h += '<span class="rcrm-eyebrow">' + esc(t('brand_membership', { brand: brandName })) + '</span>';
-    h += '<h2 id="rcrm-title">' + esc(t('hero_headline')) + '</h2>';
-    h += '<ul class="rcrm-benefits">';
-    h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_points', { pts: ptsTxt })) + '</li>';
-    h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_coupon')) + '</li>';
-    h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_notify')) + '</li>';
-    h += '</ul>';
+    if (IS_WS) {
+      /* 고은이네: 도매·대량구매 파트너 전용 배지·헤드라인·혜택 (일반 소비자 포인트 문구 없음) */
+      h += '<span class="rcrm-eyebrow rcrm-eyebrow-ws">' + esc(t('ws_badge')) + '</span>';
+      h += '<h2 id="rcrm-title">' + esc(t('ws_headline')) + '</h2>';
+      h += '<ul class="rcrm-benefits">';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('ws_benefit1')) + '</li>';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('ws_benefit2')) + '</li>';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('ws_benefit3')) + '</li>';
+      h += '</ul>';
+    } else {
+      h += '<span class="rcrm-eyebrow">' + esc(t('brand_membership', { brand: brandName })) + '</span>';
+      h += '<h2 id="rcrm-title">' + esc(t('hero_headline')) + '</h2>';
+      h += '<ul class="rcrm-benefits">';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_points', { pts: ptsTxt })) + '</li>';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_coupon')) + '</li>';
+      h += '<li><span class="rcrm-dot" aria-hidden="true">✦</span>' + esc(t('benefit_notify')) + '</li>';
+      h += '</ul>';
+    }
     h += '</div>';
 
     h += '<div class="rcrm-social">';
@@ -848,7 +1046,19 @@
 
     var f = '';
     if (isSignup) {
-      f += fieldHtml('nickname', t('label_nickname'), 'text', state.form.nickname, t('ph_nickname'), 'nickname');
+      if (IS_WS) {
+        /* 고은이네 도매 파트너 가입: 상호/매장명 · 담당자 이름 · 주요 취급 품목 */
+        f += fieldHtml('shopname', t('ws_label_shop'), 'text', state.form.shopname, t('ws_ph_shop'), 'organization');
+        f += fieldHtml('nickname', t('ws_label_nickname'), 'text', state.form.nickname, t('ws_ph_nickname'), 'nickname');
+        f += selectHtml('wsType', t('ws_label_type'), [
+          ['clothing', t('ws_type_clothing')],
+          ['accessories', t('ws_type_accessories')],
+          ['beauty', t('ws_type_beauty')],
+          ['mixed', t('ws_type_mixed')]
+        ], state.form.wsType || 'clothing');
+      } else {
+        f += fieldHtml('nickname', t('label_nickname'), 'text', state.form.nickname, t('ph_nickname'), 'nickname');
+      }
     }
     f += fieldHtml('identifier', t('label_identifier'), 'text', state.form.identifier, t('ph_identifier'), 'username');
     if (isOtp) {
@@ -862,8 +1072,8 @@
     if (isSignup) {
       f += '<div class="rcrm-consents">';
       f += '<label class="rcrm-check"><input type="checkbox" data-rcrm-field="privacy"' + (state.form.privacy ? ' checked' : '') + '><span>' + esc(t('consent_privacy')) + '</span></label>';
-      f += '<details class="rcrm-details"><summary>' + esc(t('privacy_detail_toggle')) + '</summary><p class="rcrm-fine">' + esc(t('consent_privacy_detail')) + '</p></details>';
-      f += '<label class="rcrm-check"><input type="checkbox" data-rcrm-field="marketing"' + (state.form.marketing ? ' checked' : '') + '><span>' + esc(t('consent_marketing')) + '</span></label>';
+      f += '<details class="rcrm-details"><summary>' + esc(t('privacy_detail_toggle')) + '</summary><p class="rcrm-fine">' + esc(IS_WS ? t('ws_consent_privacy_detail') : t('consent_privacy_detail')) + '</p></details>';
+      f += '<label class="rcrm-check"><input type="checkbox" data-rcrm-field="marketing"' + (state.form.marketing ? ' checked' : '') + '><span>' + esc(IS_WS ? t('ws_consent_marketing') : t('consent_marketing')) + '</span></label>';
       f += '</div>';
     }
 
@@ -879,13 +1089,14 @@
         actions += '<button type="button" class="rcrm-link" data-rcrm-action="otp-send"' + dis + '>' + esc(t('btn_resend')) + '</button>';
       }
     } else {
-      var submitTxt = isSignup ? t('btn_signup_submit', { pts: ptsTxt }) : t('btn_login_submit');
+      var submitTxt = isSignup ? (IS_WS ? t('ws_btn_signup_submit') : t('btn_signup_submit', { pts: ptsTxt })) : t('btn_login_submit');
       actions += '<button type="submit" class="rcrm-submit"' + dis + '>' + esc(state.busy ? t('busy') : submitTxt) + '</button>';
     }
     f += '<div class="rcrm-sticky">' + actions + '</div>';
 
     h += '<form class="rcrm-form" data-rcrm-form="auth" novalidate>' + f + '</form>';
-    h += '<button type="button" class="rcrm-link" data-rcrm-action="switch-mode">' + esc(isSignup ? t('switch_to_login') : t('switch_to_signup')) + '</button>';
+    var swTxt = isSignup ? (IS_WS ? t('ws_switch_to_login') : t('switch_to_login')) : (IS_WS ? t('ws_switch_to_signup') : t('switch_to_signup'));
+    h += '<button type="button" class="rcrm-link" data-rcrm-action="switch-mode">' + esc(swTxt) + '</button>';
     return h;
   }
 
@@ -915,6 +1126,7 @@
   }
 
   function renderSuccess() {
+    if (IS_WS) return renderWsSuccess();
     var s = state.success || {};
     var c = s.customer || customer || {};
     var name = c.nickname || c.name || '';
@@ -942,7 +1154,96 @@
     return h;
   }
 
+  function renderWsSuccess() {
+    /* 고은이네 도매 파트너 등록 완료 화면 — 포인트·쿠폰 대신 파트너 상태 안내 */
+    var s = state.success || {};
+    var c = s.customer || customer || {};
+    var name = c.shop_name || c.nickname || c.name || t('ws_default_name');
+    var h = '<div class="rcrm-success">';
+    h += '<div class="rcrm-checkmark">' + SVG.check + '</div>';
+    h += '<h2 id="rcrm-title">' + esc(t('ws_success_title', { name: name })) + '</h2>';
+    h += '<p class="rcrm-sub">' + esc(t('ws_success_sub')) + '</p>';
+    h += '<div class="rcrm-ws-rows">';
+    h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_status_label')) + '</span><b>' + esc(t('ws_status_pending')) + '</b></div>';
+    h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_access_label')) + '</span><b>' + esc(t('ws_access_value')) + '</b></div>';
+    if (c.shop_name) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_shop_label')) + '</span><b>' + esc(c.shop_name) + '</b></div>';
+    if (c.ws_type) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_type_label')) + '</span><b>' + esc(wsTypeLabel(c.ws_type)) + '</b></div>';
+    h += '</div>';
+    h += '<button type="button" class="rcrm-submit" data-rcrm-action="continue">' + esc(t('ws_btn_continue')) + '</button>';
+    h += '<button type="button" class="rcrm-link rcrm-center" data-rcrm-action="mypage">' + esc(t('ws_btn_mypage')) + '</button>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderWsMypage() {
+    /* 고은이네 도매 파트너 마이페이지 — 적립금·쿠폰 대신 파트너 상태·입고 알림 설정 */
+    var c = customer || {};
+    var display = c.shop_name || c.nickname || c.name || t('ws_default_name');
+    var initial = String(display).trim().charAt(0).toUpperCase() || '?';
+    var h = '<div class="rcrm-mp">';
+
+    h += '<div class="rcrm-mp-head">';
+    h += '<div class="rcrm-avatar" aria-hidden="true">' + esc(initial) + '</div>';
+    h += '<div class="rcrm-mp-id"><h2 id="rcrm-title">' + esc(display) + '</h2>';
+    h += '<span class="rcrm-chip">' + esc(t('ws_chip_partner')) + '</span>';
+    if (c.shop_name && c.nickname && c.nickname !== c.shop_name) h += '<span class="rcrm-chip">' + esc(c.nickname) + '</span>';
+    h += '<small>' + esc(t('mypage_member_since', { date: fmtDate(c.created_at) })) + '</small>';
+    h += '</div></div>';
+
+    h += '<div class="rcrm-stats">';
+    h += '<div class="rcrm-stat rcrm-ws"><small>' + esc(t('ws_status_label')) + '</small><b>' + esc(t('ws_status_pending')) + '</b></div>';
+    h += '<div class="rcrm-stat rcrm-ws"><small>' + esc(t('ws_access_label')) + '</small><b>' + esc(t('ws_access_value')) + '</b></div>';
+    h += '</div>';
+    h += '<p class="rcrm-ws-note">' + esc(t('ws_pending_note')) + '</p>';
+
+    /* 도매 파트너 정보 */
+    h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_status')) + '</h3>';
+    h += '<div class="rcrm-ws-rows">';
+    if (c.shop_name) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_shop_label')) + '</span><b>' + esc(c.shop_name) + '</b></div>';
+    h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_type_label')) + '</span><b>' + esc(wsTypeLabel(c.ws_type)) + '</b></div>';
+    h += '<div class="rcrm-ws-row"><span>' + esc(t('label_identifier')) + '</span><b>' + esc(c.email || c.phone || '—') + '</b></div>';
+    h += '</div></section>';
+
+    /* 입고 알림 설정 — 품목(도매 전용) + 받는 방법 */
+    h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_notify')) + '</h3>';
+    h += '<p class="rcrm-sec-sub">' + esc(t('ws_notify_hint')) + '</p>';
+    h += '<div class="rcrm-toggles">';
+    var wsToggles = [
+      ['ws_notify_tonbag', 'ws_toggle_tonbag'],
+      ['ws_notify_brand', 'ws_toggle_brand'],
+      ['ws_notify_beauty', 'ws_toggle_beauty'],
+      ['ws_notify_shoes', 'ws_toggle_shoes']
+    ];
+    wsToggles.forEach(function (tg) {
+      h += '<label class="rcrm-toggle"><span>' + esc(t(tg[1])) + '</span>' +
+        '<input type="checkbox" data-rcrm-toggle="' + tg[0] + '"' + (c[tg[0]] ? ' checked' : '') + '><i aria-hidden="true"></i></label>';
+    });
+    h += '</div>';
+    h += '<p class="rcrm-sec-sub rcrm-ws-chlabel">' + esc(t('ws_channel_label')) + '</p>';
+    h += '<div class="rcrm-toggles">';
+    var chToggles = [
+      ['notify_line', 'toggle_line'],
+      ['notify_kakao', 'toggle_kakao'],
+      ['notify_email', 'toggle_email']
+    ];
+    chToggles.forEach(function (tg) {
+      h += '<label class="rcrm-toggle"><span>' + esc(t(tg[1])) + '</span>' +
+        '<input type="checkbox" data-rcrm-toggle="' + tg[0] + '"' + (c[tg[0]] ? ' checked' : '') + '><i aria-hidden="true"></i></label>';
+    });
+    h += '</div></section>';
+
+    /* 도매 상담 · 오더 문의 */
+    h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_contact')) + '</h3>';
+    h += '<div class="rcrm-ws-contact">' + esc(t('ws_contact_hint')) + '<br><a href="mailto:info@regentinter.com">info@regentinter.com</a></div>';
+    h += '</section>';
+
+    h += '<div class="rcrm-mp-foot"><button type="button" class="rcrm-logout" data-rcrm-action="logout">' + esc(t('btn_logout')) + '</button></div>';
+    h += '</div>';
+    return h;
+  }
+
   function renderMypage() {
+    if (IS_WS) return renderWsMypage();
     var c = customer || {};
     var name = c.nickname || c.name || '—';
     var initial = String(name).trim().charAt(0).toUpperCase() || '?';
@@ -1405,6 +1706,11 @@
       email: opts.email || null, phone: opts.phone || null,
       line_user_id: opts.line_user_id || null, kakao_id: opts.kakao_id || null,
       locale: LANG,
+      shop_name: opts.shopName || null,
+      ws_type: opts.wsType || null,
+      partner_status: IS_WS ? 'pending' : null,
+      ws_notify_tonbag: !!opts.marketing, ws_notify_brand: !!opts.marketing,
+      ws_notify_beauty: !!opts.marketing, ws_notify_shoes: !!opts.marketing,
       notify_line: !!(opts.marketing && opts.channel === 'line'),
       notify_kakao: !!(opts.marketing && opts.channel === 'kakao'),
       notify_email: !!(opts.marketing && opts.email),
@@ -1413,7 +1719,7 @@
       status: 'active', created_at: nowIso, last_seen_at: nowIso
     };
     db.customers.push(c);
-    demoGrantWelcome(db, c);
+    if (!IS_WS) demoGrantWelcome(db, c); /* 고은이네는 적립금·쿠폰 대신 도매 파트너 등록 */
     return c;
   }
   function demoFindByIdentifier(db, info) {
@@ -1456,14 +1762,15 @@
     if (demoFindByIdentifier(db, info)) return Promise.reject({ code: 'exists' });
     return hashPassword(info.password).then(function (h) {
       var c = demoNewCustomer(db, {
-        channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.nickname,
+        channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.name || info.nickname,
+        shopName: info.shopName, wsType: info.wsType,
         email: info.email, phone: info.phone, marketing: info.marketing
       });
       db.passwords[c.id] = h;
       demoSave(db);
       lsSet(KEY.demoMe, c.id);
       setCustomer(c);
-      return { customer: c, isNew: true, coupon: findWelcomeCoupon(db, c.id), points: BRAND_CFG.welcomePoints };
+      return { customer: c, isNew: true, coupon: IS_WS ? null : findWelcomeCoupon(db, c.id), points: IS_WS ? 0 : BRAND_CFG.welcomePoints };
     });
   }
   function demoLogin(info) {
@@ -1503,7 +1810,7 @@
     }
     lsSet(KEY.demoMe, c.id);
     setCustomer(c);
-    return Promise.resolve({ customer: c, isNew: isNew, coupon: isNew ? findWelcomeCoupon(db, c.id) : null, points: BRAND_CFG.welcomePoints });
+    return Promise.resolve({ customer: c, isNew: isNew, coupon: (isNew && !IS_WS) ? findWelcomeCoupon(db, c.id) : null, points: IS_WS ? 0 : BRAND_CFG.welcomePoints });
   }
 
   /* ------------------------------------------------------------------ *
@@ -1660,6 +1967,12 @@
       }
     };
     if (info.email) payload.email = info.email; else payload.phone = info.phone;
+    if (IS_WS) {
+      payload.data.shop_name = info.shopName || null;
+      payload.data.ws_type = info.wsType || null;
+      payload.data.partner_status = 'pending';
+      payload.data.role = 'wholesale';
+    }
     var qs = '?redirect_to=' + encodeURIComponent(location.origin + location.pathname);
     return authPost('/auth/v1/signup' + qs, payload).then(function (data) {
       if (data && data.access_token) {
@@ -1696,6 +2009,12 @@
       }
     };
     if (info.email) payload.email = info.email; else payload.phone = info.phone;
+    if (IS_WS) {
+      payload.data.shop_name = info.shopName || null;
+      payload.data.ws_type = info.wsType || null;
+      payload.data.partner_status = 'pending';
+      payload.data.role = 'wholesale';
+    }
     return authPost('/auth/v1/otp', payload);
   }
 
@@ -1869,7 +2188,7 @@
     state.otpDemoCode = null;
     state.info = '';
     state.error = '';
-    state.form = { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false };
+    state.form = { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing' };
     updateTriggers();
     emit('rcrm:logout', {});
     closeModal();
@@ -1880,7 +2199,8 @@
     if (!customer) return;
     customer[field] = !!val;
     lsSet(KEY.customer, customer);
-    if (CONNECTED && session) {
+    var wsLocal = IS_WS && field.indexOf('ws_') === 0; /* 고은이네 입고 알림(품목별)은 브라우저 저장으로 관리 */
+    if (CONNECTED && session && !wsLocal) {
       rpc('update_notification_prefs', {
         p_notify_line: !!customer.notify_line,
         p_notify_kakao: !!customer.notify_kakao,
@@ -1888,7 +2208,7 @@
         p_notify_new_arrival: !!customer.notify_new_arrival,
         p_notify_promo: !!customer.notify_promo
       }).then(function (c) {
-        if (c && c.id) { customer = c; lsSet(KEY.customer, c); toast(t('notify_saved')); }
+        if (c && c.id) { customer = c; lsSet(KEY.customer, c); toast(t(IS_WS ? 'ws_notify_saved' : 'notify_saved')); }
       }).catch(function () { toast(t('err_network')); });
     } else {
       var db = demoLoad();
@@ -1900,7 +2220,7 @@
         }
       }
       demoSave(db);
-      toast(t('notify_saved'));
+      toast(t(IS_WS ? 'ws_notify_saved' : 'notify_saved'));
     }
   }
 
@@ -1958,19 +2278,25 @@
     var isOtp = state.method === 'otp';
     var f = state.form;
     var nick = String(f.nickname || '').trim();
+    var shop = IS_WS ? String(f.shopname || '').trim() : '';
+    var wsType = IS_WS ? (f.wsType || 'clothing') : null;
     var id = normalizeIdentifier(f.identifier);
 
-    if (isSignup && !isOtp && !nick) { fail('err_nickname'); return; }
+    if (isSignup && !isOtp && !nick && !shop) { fail('err_nickname'); return; }
     if (!id.raw) { fail('err_identifier'); return; }
     if (!id.ok) { fail(id.type === 'email' ? 'err_email' : 'err_phone'); return; }
     if (!isOtp && (!f.password || String(f.password).length < 6)) { fail('err_password'); return; }
     if (isOtp && state.otpSent && !String(f.code || '').trim()) { fail('err_code'); return; }
     if (isSignup && !f.privacy) { fail('err_privacy'); return; }
 
+    var dispNick = nick || shop || defaultNick(id);
     var info = {
       email: id.type === 'email' ? id.value : null,
       phone: id.type === 'phone' ? id.value : null,
-      nickname: nick || defaultNick(id),
+      nickname: dispNick,
+      name: (IS_WS && shop) ? shop : dispNick,
+      shopName: IS_WS ? (shop || null) : null,
+      wsType: wsType,
       password: f.password,
       marketing: !!f.marketing,
       privacy: !!f.privacy,
@@ -2045,13 +2371,14 @@
     if (!c) {
       isNew = true;
       c = demoNewCustomer(db, {
-        channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.nickname,
+        channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.name || info.nickname,
+        shopName: info.shopName, wsType: info.wsType,
         email: info.email, phone: info.phone, marketing: info.marketing
       });
       demoSave(db);
     }
     lsSet(KEY.demoMe, c.id);
-    return Promise.resolve({ customer: c, isNew: isNew, coupon: isNew ? findWelcomeCoupon(db, c.id) : null, points: BRAND_CFG.welcomePoints });
+    return Promise.resolve({ customer: c, isNew: isNew, coupon: (isNew && !IS_WS) ? findWelcomeCoupon(db, c.id) : null, points: IS_WS ? 0 : BRAND_CFG.welcomePoints });
   }
 
   function handleOtpSend() {
@@ -2064,11 +2391,13 @@
     if (!id.raw) { fail('err_identifier'); return; }
     if (!id.ok) { fail(id.type === 'email' ? 'err_email' : 'err_phone'); return; }
     if (isSignup && !f.privacy) { fail('err_privacy'); return; }
-    var nick = String(f.nickname || '').trim() || defaultNick(id);
+    var shop = IS_WS ? String(f.shopname || '').trim() : '';
+    var nick = String(f.nickname || '').trim() || shop || defaultNick(id);
     var info = {
       email: id.type === 'email' ? id.value : null,
       phone: id.type === 'phone' ? id.value : null,
-      nickname: nick, identifier: id.value,
+      nickname: nick, name: (IS_WS && shop) ? shop : nick, identifier: id.value,
+      shopName: IS_WS ? (shop || null) : null, wsType: IS_WS ? (f.wsType || 'clothing') : null,
       marketing: !!f.marketing, privacy: !!f.privacy
     };
     state.busy = true;
@@ -2123,16 +2452,27 @@
    * ------------------------------------------------------------------ */
   function updateTriggers() {
     var labels = document.querySelectorAll('[data-rcrm-trigger-label]');
-    var txt = t('trigger_login');
-    if (customer) {
-      var nm = customer.nickname || customer.name || t('trigger_member');
-      if (nm.length > 12) nm = nm.slice(0, 12) + '…';
-      txt = nm;
-      if (state.points !== null && state.points !== undefined) txt += ' · ' + fmtPts(state.points);
+    var txt;
+    if (IS_WS) {
+      /* 고은이네: 로그인 전 '도매 로그인 / 등록', 로그인 후 '상호명(또는 닉네임) · 도매회원' */
+      txt = t('ws_trigger_login');
+      if (customer) {
+        var wnm = customer.shop_name || customer.nickname || customer.name || t('ws_default_name');
+        if (wnm.length > 12) wnm = wnm.slice(0, 12) + '…';
+        txt = wnm + ' · ' + t('ws_trigger_member');
+      }
+    } else {
+      txt = t('trigger_login');
+      if (customer) {
+        var nm = customer.nickname || customer.name || t('trigger_member');
+        if (nm.length > 12) nm = nm.slice(0, 12) + '…';
+        txt = nm;
+        if (state.points !== null && state.points !== undefined) txt += ' · ' + fmtPts(state.points);
+      }
     }
     for (var i = 0; i < labels.length; i++) labels[i].textContent = txt;
     var opens = document.querySelectorAll('[data-rcrm-open]');
-    var aria = customer ? t('trigger_member') : t('aria_open');
+    var aria = customer ? t('trigger_member') : (IS_WS ? t('ws_aria_open') : t('aria_open'));
     for (var j = 0; j < opens.length; j++) opens[j].setAttribute('aria-label', aria);
   }
 
@@ -2307,7 +2647,7 @@
         e.preventDefault();
         state.error = ''; state.info = '';
         if (customer) openMyPage();
-        else openModal('auth', { mode: 'signup' });
+        else openModal('auth', { mode: openEl.getAttribute('data-rcrm-mode') || 'signup' });
         return;
       }
       // 찜 버튼

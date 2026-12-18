@@ -244,7 +244,7 @@ body.nav-open .drawer{transform:translateY(0)}
 
 /* ---------- ticker ---------- */
 .ticker{background:var(--magenta);color:#fff;overflow:hidden;display:flex}
-.ticker-track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.ticker-track{display:flex;width:max-content;animation:marq 34s linear infinite;will-change:transform}
 .ticker-set{display:flex;align-items:center;gap:30px;padding:11px 15px 11px 30px}
 .ticker-set span{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;white-space:nowrap}
 .ticker-set .star{color:var(--yellow);font-size:12px}
@@ -570,6 +570,27 @@ body.locked{overflow:hidden}
 .ws-actions .btn{margin-top:0}
 .ws-mail{background:transparent;border:1.6px solid rgba(255,255,255,.45);color:#fff;font-size:14px;padding:12px 20px}
 .ws-mail:hover{background:#fff;color:var(--ink);border-color:#fff}
+/* wholesale — partner-only lock banner / benefits / member bar */
+.ws-lock-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;background:#221E1F;border:1.6px solid rgba(247,223,103,.5);border-radius:18px;padding:18px 20px}
+.ws-lock-ico{font-size:24px;line-height:1;flex:0 0 auto}
+.ws-lock-banner p{flex:1 1 240px;margin:0;font-size:15.5px;font-weight:700;color:#fff;line-height:1.6}
+.ws-lock-banner .ws-cta{flex:0 0 auto;font-size:14.5px;padding:12px 20px}
+.ws-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ws-perks li{background:#3D3637;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ws-perk-k{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--yellow)}
+.ws-perks b{font-size:15px;font-weight:800;line-height:1.45;color:#fff}
+.ws-apply-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;background:rgba(247,223,103,.08);border:1px dashed rgba(247,223,103,.45);border-radius:18px;padding:18px 20px}
+.ws-apply-row p{flex:1 1 240px;margin:0;font-size:14px;line-height:1.65;color:rgba(255,249,244,.84)}
+.ws-apply-row .ws-cta{flex:0 0 auto;font-size:14.5px;padding:12px 22px}
+.ws-code-details{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.ws-code-details summary{font-size:13px;font-weight:800;color:var(--yellow);cursor:pointer;list-style:none;display:inline-block}
+.ws-code-details summary::-webkit-details-marker{display:none}
+.ws-code-details summary::after{content:" \25BE";font-size:10px}
+.ws-code-details[open] summary::after{content:" \25B4"}
+.ws-code-details .ws-form{margin-top:12px}
+.ws-member-bar{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:14px}
+.ws-member-welcome{margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,249,244,.88)}
+.ws-member-bar .ws-badge{color:#fff;border-color:var(--magenta);background:var(--magenta)}
 
 
 /* events */
@@ -622,7 +643,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .ticker-track{animation:none}
+  .ticker-track{animation-duration:48s} /* 상단 티커는 '계속 흐르게' 요청에 따라 동작 줄이기 환경에서도 느리게 흘러간다 */
   .modal-card{animation:none}
 }
 
@@ -668,6 +689,9 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .ev-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:28px}
   .ws-card{padding:26px}
+  .ws-perks{grid-template-columns:1fr}
+  .ws-lock-banner,.ws-apply-row{padding:16px}
+  .ws-lock-banner .ws-cta,.ws-apply-row .ws-cta{width:100%}
   .promo-grid{grid-template-columns:1fr;border-top:0}
   .promo-item{border-right:0;border-top:1px solid rgba(255,255,255,.28);padding:26px 0}
   .sns-grid{grid-template-columns:1fr}
@@ -866,6 +890,17 @@ html[data-lang-active="th"] .ge-price-now{font-weight:700;line-height:1.15}
 html[data-lang-active="th"] .ge-price-off{font-weight:600;line-height:1.3}
 html[data-lang-active="th"] .ge-price-was{font-weight:400}
 html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line-height:1.6}
+/* 도매 섹션(어두운 카드) 글자는 언어와 관계없이 밝게 유지 */
+html[data-lang-active="en"] .ws-card p:not(.ws-note),
+html[data-lang-active="th"] .ws-card p:not(.ws-note),
+html[data-lang-active="ko"] .ws-card p:not(.ws-note){color:rgba(255,249,244,.84)}
+html[data-lang-active="en"] .ws-card .ws-lock-banner p,
+html[data-lang-active="th"] .ws-card .ws-lock-banner p,
+html[data-lang-active="ko"] .ws-card .ws-lock-banner p{color:#fff}
+html[data-lang-active="en"] .ws-card p.ws-member-welcome,
+html[data-lang-active="th"] .ws-card p.ws-member-welcome,
+html[data-lang-active="ko"] .ws-card p.ws-member-welcome{color:rgba(255,249,244,.88)}
+body.ws-member .ws-exit{display:none}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -894,9 +929,9 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
       <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false">KR</button>
     </div>
 
-    <button class="hdr-login" type="button" data-rcrm-open aria-haspopup="dialog">
+    <button class="hdr-login" type="button" data-rcrm-open data-rcrm-mode="signup" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-      <span data-rcrm-trigger-label>Log in / Join</span>
+      <span data-rcrm-trigger-label>Wholesale Login / Join</span>
     </button>
 
     <button class="hdr-cta" type="button" onclick="openCoupon()">
@@ -914,9 +949,9 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
     <a href="#events" onclick="closeNav()"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></a>
     <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">K-Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ด</span><span data-lang="ko" lang="ko">K-스트리트 푸드 메뉴</span></a>
     <a href="#wholesale" onclick="closeNav()"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">พาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용</span></a>
-    <button class="drawer-login" type="button" data-rcrm-open onclick="closeNav()">
+    <button class="drawer-login" type="button" data-rcrm-open data-rcrm-mode="signup" onclick="closeNav()">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-      <span data-rcrm-trigger-label>Log in / Join</span>
+      <span data-rcrm-trigger-label>Wholesale Login / Join</span>
     </button>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
       <span class="ge-num" data-lang="en" lang="en">Get my 10% coupon</span><span class="ge-num" data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
@@ -1773,18 +1808,43 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
     <div class="wrap">
       <div class="ws-card">
         <div id="wsLock">
-          <span class="ws-badge">PARTNERS ONLY</span>
+          <span class="ws-badge">WHOLESALE · PARTNERS ONLY</span>
           <h2><span data-lang="en" lang="en">Wholesale partner zone</span><span data-lang="th" lang="th">โซนพาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용 존</span></h2>
-          <p><span data-lang="en" lang="en">Wholesale prices and the wholesale list are not shown to regular customers. Enter your partner code to see wholesale prices, minimum order quantities and the order list.</span><span data-lang="th" lang="th">ราคาขายส่งและรายการขายส่งไม่แสดงต่อลูกค้าทั่วไป กรอกรหัสพาร์ทเนอร์เพื่อดูราคาขายส่ง จำนวนขั้นต่ำ และรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">도매가와 도매 리스트는 일반 고객에게 공개되지 않습니다. 파트너 코드를 입력하시면 도매가·최소 주문 수량·오더 리스트가 열립니다.</span></p>
-          <form class="ws-form" onsubmit="unlockWholesale(event)">
-            <input id="wsCode" type="text" autocomplete="off" spellcheck="false" placeholder="PARTNER CODE" aria-label="Partner code">
-            <button type="submit"><span data-lang="en" lang="en">Open</span><span data-lang="th" lang="th">เปิด</span><span data-lang="ko" lang="ko">열기</span></button>
-          </form>
-          <p class="ws-err" id="wsErr" hidden><span data-lang="en" lang="en">That code is not right. Please check with us.</span><span data-lang="th" lang="th">รหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span><span data-lang="ko" lang="ko">코드가 맞지 않습니다. 다시 확인해 주세요.</span></p>
+          <div class="ws-lock-banner">
+            <span class="ws-lock-ico" aria-hidden="true">🔒</span>
+            <p><span data-lang="en" lang="en">Log in as a wholesale member to see wholesale prices and bulk order terms.</span><span data-lang="th" lang="th">เข้าสู่ระบบสมาชิกค้าส่งเพื่อดูราคาส่งและเงื่อนไขการสั่งซื้อจำนวนมาก</span><span data-lang="ko" lang="ko">도매 회원 로그인 시 도매가 및 대량 발주 조건을 확인하실 수 있습니다.</span></p>
+            <button class="btn btn-primary ws-cta" type="button" data-rcrm-open data-rcrm-mode="login">
+              <span data-lang="en" lang="en">Wholesale Login / Join</span><span data-lang="th" lang="th">เข้าสู่ระบบ / สมัครค้าส่ง</span><span data-lang="ko" lang="ko">도매 로그인 / 등록</span>
+            </button>
+          </div>
+          <ul class="ws-perks">
+            <li><span class="ws-perk-k">01</span><b><span data-lang="en" lang="en">Member-only wholesale prices</span><span data-lang="th" lang="th">ราคาส่งเฉพาะสมาชิก</span><span data-lang="ko" lang="ko">도매 회원 전용가 열람</span></b></li>
+            <li><span class="ws-perk-k">02</span><b><span data-lang="en" lang="en">Priority alerts on bulk (ton bag / box) arrivals</span><span data-lang="th" lang="th">แจ้งล่วงหน้าสินค้าเข้าล็อตใหญ่ (กระสอบ/กล่อง)</span><span data-lang="ko" lang="ko">대량(톤백/박스) 입고 우선 알림</span></b></li>
+            <li><span class="ws-perk-k">03</span><b><span data-lang="en" lang="en">Volume discounts · priority allocation</span><span data-lang="th" lang="th">ส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน</span><span data-lang="ko" lang="ko">수량별 추가 할인 · 우선 배정</span></b></li>
+          </ul>
+          <div class="ws-apply-row">
+            <p><span data-lang="en" lang="en">Wholesale &amp; bulk buyers only — register your shop or business name and main product lines to apply.</span><span data-lang="th" lang="th">สำหรับผู้ค้าส่งและผู้ซื้อจำนวนมากเท่านั้น — กรอกชื่อร้านและสินค้าหลักเพื่อสมัคร</span><span data-lang="ko" lang="ko">도매업자·대량구매 사업자 전용입니다. 상호/매장명과 주요 취급 품목을 적어 도매 회원으로 등록해 주세요.</span></p>
+            <button class="btn btn-primary ws-cta" type="button" data-rcrm-open data-rcrm-mode="signup">
+              <span data-lang="en" lang="en">Apply as wholesale partner</span><span data-lang="th" lang="th">สมัครพาร์ทเนอร์ค้าส่ง</span><span data-lang="ko" lang="ko">도매 회원 신청 / 로그인</span>
+            </button>
+          </div>
+          <details class="ws-code-details">
+            <summary><span data-lang="en" lang="en">Have a partner code?</span><span data-lang="th" lang="th">มีรหัสพาร์ทเนอร์?</span><span data-lang="ko" lang="ko">파트너 코드가 있으신가요?</span></summary>
+            <p><span data-lang="en" lang="en">Wholesale prices and the wholesale list are not shown to regular customers. Enter your partner code to see wholesale prices, minimum order quantities and the order list.</span><span data-lang="th" lang="th">ราคาขายส่งและรายการขายส่งไม่แสดงต่อลูกค้าทั่วไป กรอกรหัสพาร์ทเนอร์เพื่อดูราคาขายส่ง จำนวนขั้นต่ำ และรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">도매가와 도매 리스트는 일반 고객에게 공개되지 않습니다. 파트너 코드를 입력하시면 도매가·최소 주문 수량·오더 리스트가 열립니다.</span></p>
+            <form class="ws-form" onsubmit="unlockWholesale(event)">
+              <input id="wsCode" type="text" autocomplete="off" spellcheck="false" placeholder="PARTNER CODE" aria-label="Partner code">
+              <button type="submit"><span data-lang="en" lang="en">Open</span><span data-lang="th" lang="th">เปิด</span><span data-lang="ko" lang="ko">열기</span></button>
+            </form>
+            <p class="ws-err" id="wsErr" hidden><span data-lang="en" lang="en">That code is not right. Please check with us.</span><span data-lang="th" lang="th">รหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span><span data-lang="ko" lang="ko">코드가 맞지 않습니다. 다시 확인해 주세요.</span></p>
+          </details>
           <p class="ws-note"><span data-lang="en" lang="en">No partner code yet? Wholesale and order enquiries: </span><span data-lang="th" lang="th">ยังไม่มีรหัสพาร์ทเนอร์? สอบถามขายส่งและสั่งซื้อ: </span><span data-lang="ko" lang="ko">아직 파트너 코드가 없으신가요? 도매·오더 문의: </span><a href="mailto:info@regentinter.com">info@regentinter.com</a></p>
         </div>
 
         <div id="wsBody" hidden>
+          <div class="ws-member-bar">
+            <span class="ws-badge">WHOLESALE MEMBER · 도매 파트너</span>
+            <p class="ws-member-welcome"><span data-lang="en" lang="en">Wholesale member zone — member-only wholesale prices, bulk (ton bag / box) arrival alerts first and volume discounts · priority allocation.</span><span data-lang="th" lang="th">โซนสมาชิกค้าส่ง — ราคาส่งเฉพาะสมาชิก แจ้งเตือนสินค้าเข้าล็อตใหญ่ก่อนใคร และส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน</span><span data-lang="ko" lang="ko">도매 회원 전용 구역 — 도매 회원 전용가 열람 · 대량(톤백/박스) 입고 우선 알림 · 수량별 추가 할인 · 우선 배정</span></p>
+          </div>
           <div class="ws-head">
             <h2><span data-lang="en" lang="en">Wholesale list</span><span data-lang="th" lang="th">รายการขายส่ง</span><span data-lang="ko" lang="ko">도매 리스트</span></h2>
             <button class="ws-exit" type="button" onclick="lockWholesale()"><span data-lang="en" lang="en">Close</span><span data-lang="th" lang="th">ปิด</span><span data-lang="ko" lang="ko">닫기</span></button>
@@ -2404,13 +2464,9 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
     var err = document.getElementById('wsErr');
     var code = (input && input.value ? input.value : '').trim().toUpperCase().replace(/\s+/g, '');
     if (code === WS_CODE){
-      var lock = document.getElementById('wsLock');
-      var body = document.getElementById('wsBody');
-      if (lock) lock.hidden = true;
-      if (body) body.hidden = false;
-      if (err) err.hidden = true;
       try { sessionStorage.setItem('gs_ws', '1'); } catch (e2) {}
-      wsRefresh();
+      if (err) err.hidden = true;
+      window.syncWholesaleGate();
     } else if (err){
       err.hidden = false;
       if (input) input.focus();
@@ -2418,12 +2474,30 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
   };
 
   window.lockWholesale = function(){
-    var lock = document.getElementById('wsLock');
-    var body = document.getElementById('wsBody');
-    if (lock) lock.hidden = false;
-    if (body) body.hidden = true;
     try { sessionStorage.removeItem('gs_ws'); } catch (e) {}
+    window.syncWholesaleGate();
   };
+
+  /* 도매 파트너 전용 잠금/열림 — 로그인(CMS 도매회원) 또는 파트너 코드로 열림 */
+  function wsMember(){
+    try { return !!(window.RegentCRM && window.RegentCRM.getCustomer && window.RegentCRM.getCustomer()); } catch (e) { return false; }
+  }
+  window.syncWholesaleGate = function(){
+    var lock = document.getElementById('wsLock'), body = document.getElementById('wsBody');
+    if (!lock || !body) return;
+    var member = wsMember();
+    var byCode = false;
+    try { byCode = sessionStorage.getItem('gs_ws') === '1'; } catch (e) {}
+    var open = member || byCode;
+    lock.hidden = open;
+    body.hidden = !open;
+    document.body.classList.toggle('ws-member', member);
+    if (open) wsRefresh();
+  };
+  document.addEventListener('rcrm:ready', window.syncWholesaleGate);
+  document.addEventListener('rcrm:login', window.syncWholesaleGate);
+  document.addEventListener('rcrm:logout', window.syncWholesaleGate);
+  window.syncWholesaleGate();
 
   window.wsRefresh = function(){
     var total = 0;
@@ -2462,12 +2536,8 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
     }
   };
 
-  try {
-    if (sessionStorage.getItem('gs_ws') === '1'){
-      var l0 = document.getElementById('wsLock'), b0 = document.getElementById('wsBody');
-      if (l0 && b0){ l0.hidden = true; b0.hidden = false; wsRefresh(); }
-    }
-  } catch (e) {}
+  /* 초기 상태 — 로그인/파트너 코드가 없으면 잠금 배너만 보인다 */
+  window.syncWholesaleGate();
 
 
   /* inquiries -> info@regentinter.com */
@@ -2556,7 +2626,7 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
 })();
 </script>
 
-<!-- Regent membership — 회원가입·로그인·포인트/쿠폰·알림설정 (work/crm-auth/regent-crm.js) -->
+<!-- Regent CRM — 고은이네 도매·대량구매 파트너 전용 로그인·등록·입고 알림 (work/crm-auth/regent-crm.js, brand === 'goeunshop') -->
 <script>
   window.REGENT_CRM = {
     brand: 'goeunshop',
@@ -2564,6 +2634,6 @@ html[data-lang-active="th"] .hero-chips li{font-size:13.5px;font-weight:500;line
     supabaseAnonKey: ''   /* Supabase anon public key */
   };
 </script>
-<script src="regent-crm.js?v=20261218-lang1" defer></script>
+<script src="regent-crm.js?v=20261218-ws1" defer></script>
 </body>
 </html>
