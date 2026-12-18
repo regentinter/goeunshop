@@ -153,13 +153,6 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 }
 .lang button:hover{background:rgba(225,29,116,.10);color:var(--magenta)}
 .lang button.active,.lang button.active:hover{background:var(--magenta);color:#fff}
-.hdr-cta{
-  display:inline-flex;align-items:center;justify-content:center;height:32px;
-  border:0;border-radius:999px;background:#7C3AED;color:#fff;
-  font-weight:800;font-size:14px;line-height:1;padding:0 16px;white-space:nowrap;
-  box-shadow:0 6px 16px rgba(124,58,237,.28);transition:transform .18s,box-shadow .18s,background .18s;
-}
-.hdr-cta:hover{background:#6D28D9;transform:translateY(-2px);box-shadow:0 10px 22px rgba(124,58,237,.34)}
 .hdr-login{
   display:none;align-items:center;gap:6px;flex:0 0 auto;
   border:1.6px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
@@ -692,7 +685,6 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .hero-grid{gap:36px}
   .brand img{height:40px}
   .brand .bt small{display:none}
-  .hdr-cta{display:none}
 }
 @media (min-width:961px) and (max-width:1180px){
   .hdr-login{padding:10px 11px}
@@ -700,7 +692,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 }
 @media (max-width:960px){
   :root{--hdr:64px}
-  .main-nav,.hdr-cta{display:none}
+  .main-nav{display:none}
   .nav-toggle{display:flex;margin-left:0;flex:0 0 auto}
   .lang{margin-left:auto}
   .hero{padding:40px 0 48px}
@@ -963,10 +955,6 @@ body.ws-member .ws-exit{display:none}
       <button type="button" data-lang-btn="en" onclick="setLang('en',true)" aria-pressed="true" class="active">EN</button>
       <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false">KR</button>
     </div>
-
-    <button class="hdr-cta" type="button" onclick="openCoupon()">
-      <span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
-    </button>
 
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
   </div>
