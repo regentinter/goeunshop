@@ -75,7 +75,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
 <style>
 :root{
@@ -832,9 +833,9 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
    ============================================================ */
 
 /* ---------- KR · Pretendard ---------- */
-html[data-lang-active="ko"] body *{font-family:'AmazonLatin','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif}
-html[data-lang-active="ko"] body{font-family:'AmazonLatin','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em;font-weight:400}
-html[data-lang-active="ko"]{--price-font:'AmazonLatin','Prompt','Noto Sans Thai',Pretendard,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html[data-lang-active="ko"] body *{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif}
+html[data-lang-active="ko"] body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em;font-weight:400}
+html[data-lang-active="ko"]{--price-font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif}
 html[data-lang-active="ko"] .ge-num,
 html[data-lang-active="ko"] .ge-price-tba,
 html[data-lang-active="ko"] .ge-price-stack,
@@ -957,6 +958,34 @@ body.ws-member .ws-exit{display:none}
     .rcrm-social-row { flex-direction: column !important; }
     .rcrm-social-row .rcrm-btn-line, .rcrm-social-row .rcrm-btn-kakao { flex: 0 0 auto !important; width: 100% !important; height: 48px !important; font-size: 15px !important; padding: 0 14px !important; }
   }
+
+/* [KR-UNIFY-2026-12-18] 한국어 화면 통일 시작 */
+/* ============================================================
+   [한국어(KO) 화면 통일 · 2026-12-18]
+   - 글꼴: Pretendard 단일 (한글·영문·숫자 모두)
+   - 글자색: 본문·제목 #0F1111 · 보조 #565959 / 어두운 배경은 밝은 글자 유지
+   - 굵기: 제목 600 · 소제목 500 · 본문 400
+   브랜드 포인트(마젠타 #E11D74 · 카테고리 파스텔)는 유지합니다.
+   EN·TH 화면은 기존 언어별 설정 그대로 유지합니다.
+   ============================================================ */
+html[lang="ko"]{--ink:#0F1111;--ink-soft:#565959;--price-now:#0F1111;--price-was:#565959;--price-font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif}
+html[lang="ko"],
+html[lang="ko"] body,
+html[lang="ko"] body *,
+html[lang="ko"] body *::before,
+html[lang="ko"] body *::after{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
+html[lang="ko"] .rcrm-root{--rcrm-ink:#0F1111;--rcrm-soft:#565959}
+html[lang="ko"] body{color:#0F1111}
+html[lang="ko"] .foot-zone:hover{color:#0F1111}
+html[lang="ko"] .rcrm-root h2,html[lang="ko"] .rcrm-root h3{font-weight:600}
+html[lang="ko"] strong,html[lang="ko"] b{font-weight:500}
+html[lang="ko"] h1,html[lang="ko"] h2{font-weight:600 !important}
+html[lang="ko"] h3,html[lang="ko"] h4{font-weight:500 !important}
+html[lang="ko"] .rcrm-root .rcrm-map-lbl{font-weight:500 !important}
+html[lang="ko"] .main-nav a,html[lang="ko"] .lang button,html[lang="ko"] .hdr-login,html[lang="ko"] .drawer-login,html[lang="ko"] .btn,html[lang="ko"] .eyebrow,html[lang="ko"] .opening-ribbon,html[lang="ko"] .soon-badge,html[lang="ko"] .ticker-set span,html[lang="ko"] .cat-badge,html[lang="ko"] .cat .tags,html[lang="ko"] .info b,html[lang="ko"] .map-card .pill,html[lang="ko"] .soon,html[lang="ko"] .site-footer h4,html[lang="ko"] .foot-zone,html[lang="ko"] .cp-no,html[lang="ko"] .cp-tag,html[lang="ko"] .cp-btn,html[lang="ko"] .code-box .code,html[lang="ko"] .copy-btn,html[lang="ko"] .modal-sns .circles span,html[lang="ko"] .tab,html[lang="ko"] .price-table thead th,html[lang="ko"] .chip-sample,html[lang="ko"] .pcard-price,html[lang="ko"] .pcard-cat,html[lang="ko"] .prod-group,html[lang="ko"] .arr-week,html[lang="ko"] .arr-tag,html[lang="ko"] .food .price,html[lang="ko"] .prep-no,html[lang="ko"] .mix-no,html[lang="ko"] .mix-cat,html[lang="ko"] .sf-hero figcaption,html[lang="ko"] .sf-price,html[lang="ko"] .sf-cat,html[lang="ko"] .sf-tag,html[lang="ko"] .sf-sug-badge,html[lang="ko"] .sf-sug-btn,html[lang="ko"] .supply-k,html[lang="ko"] .ws-badge,html[lang="ko"] .ws-form button,html[lang="ko"] .ws-exit,html[lang="ko"] .ws-total,html[lang="ko"] .ws-perk-k,html[lang="ko"] .ws-perks b,html[lang="ko"] .ws-code-details summary,html[lang="ko"] .ev-no,html[lang="ko"] .ev-tag,html[lang="ko"] .ev-coupon-badge,html[lang="ko"] .contact-form label,html[lang="ko"] .mobile-cta button,html[lang="ko"] .ge-price-off,html[lang="ko"] .ge-price-now{font-weight:600}
+html[lang="ko"] .btn .arw,html[lang="ko"] .hero h1,html[lang="ko"] .sec-head h2,html[lang="ko"] .cat h3,html[lang="ko"] .why-card h3,html[lang="ko"] .promo-item h3,html[lang="ko"] .promo-item .outlink,html[lang="ko"] .sns-card h3,html[lang="ko"] .site-footer .outlink,html[lang="ko"] .foot-legal .fl-k,html[lang="ko"] .foot-legal strong,html[lang="ko"] .foot-legal a,html[lang="ko"] .modal-card h2,html[lang="ko"] .cp-item h3,html[lang="ko"] .strip-card b,html[lang="ko"] .price-table td.num,html[lang="ko"] .price-table th.num,html[lang="ko"] .pcard-body b,html[lang="ko"] .arr-date,html[lang="ko"] .food-name,html[lang="ko"] .prep-step b,html[lang="ko"] .mix-card b,html[lang="ko"] .sf-body b,html[lang="ko"] .sf-sug-copy h3,html[lang="ko"] .sf-sug-chip,html[lang="ko"] .sf-sug-done,html[lang="ko"] .supply-card b,html[lang="ko"] .ws-err,html[lang="ko"] .ws-note a,html[lang="ko"] .ev-card h3,html[lang="ko"] .ev-coupon-copy h3,html[lang="ko"] .ev-coupon-list .n,html[lang="ko"] .ev-coupon-list b,html[lang="ko"] .ev-coupon-list em,html[lang="ko"] .mail-link,html[lang="ko"] .cf-status{font-weight:500}
+html[lang="ko"] .drawer a,html[lang="ko"] .ws-lock-banner p{font-weight:400}
+/* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
