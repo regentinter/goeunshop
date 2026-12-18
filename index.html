@@ -140,13 +140,8 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
 .brand{display:flex;align-items:center;flex:0 0 auto;gap:9px}
-.brand img{height:48px;width:auto;max-width:100%;display:block}
-.brand-name{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:1;flex:0 0 auto}
-.brand-en{font-family:'AmazonLatin','Plus Jakarta Sans','Baloo 2',sans-serif;font-weight:600;font-size:12px;letter-spacing:-.005em;line-height:1;color:#374151}
-.brand-sep{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:11px;line-height:1;color:#E11D74;transform:translateY(-1px)}
-.brand-ko{font-family:'Pretendard','Pretendard Variable','Noto Sans Thai',sans-serif;font-weight:600;font-size:12px;letter-spacing:-.01em;line-height:1.1;color:#6B7280}
-html[data-lang-active] .brand-en{font-family:'AmazonLatin','Plus Jakarta Sans','Baloo 2','Noto Sans Thai',sans-serif}
-html[data-lang-active] .brand-ko{font-family:'Pretendard','Pretendard Variable','Noto Sans Thai',sans-serif}
+.brand > img:not(.brand-badge){height:48px;width:auto;max-width:100%;display:block}
+.brand-badge{height:24px;width:auto;display:block;flex:0 0 auto}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
@@ -682,7 +677,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
-  .brand img{height:44px}
+  .brand > img:not(.brand-badge){height:44px}
   .main-nav{gap:16px}
   .main-nav a{font-size:14px}
 }
@@ -690,7 +685,9 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .main-nav{gap:13px}
   .main-nav a{font-size:13.5px}
   .hero-grid{gap:36px}
-  .brand img{height:40px}
+  .brand{gap:7px}
+  .brand > img:not(.brand-badge){height:40px}
+  .brand-badge{height:20px}
   .brand .bt small{display:none}
 }
 @media (min-width:961px) and (max-width:1180px){
@@ -738,8 +735,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .prep h2{font-size:clamp(21px,6.5vw,28px)}
   .hdr{gap:10px}
   .brand{gap:8px}
-  .brand img{height:36px}
-  .brand-name{display:none}
+  .brand > img:not(.brand-badge){height:36px}
+  .brand-badge{display:none}
   .brand .bt b{font-size:18px}
   .lang{padding:2px;gap:1px}
   .lang button{padding:6px 8px;font-size:12px}
@@ -948,7 +945,7 @@ body.ws-member .ws-exit{display:none}
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png" alt="고은이네 Goeunshop" width="1159" height="293">
-      <span class="brand-name"><span class="brand-en">Goeunshop</span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-ko">고은이네</span></span>
+      <img class="brand-badge" src="assets/goeunshop-name-badge.png" alt="Goeunshop · 고은이네" width="1540" height="251">
     </a>
 
     <nav class="main-nav" aria-label="Main">
