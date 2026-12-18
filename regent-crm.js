@@ -1416,7 +1416,7 @@
   function setCustomer(c) {
     customer = c || null;
     if (customer) lsSet(KEY.customer, customer); else lsSet(KEY.customer, null);
-    if (!CONNECTED) lsSet(KEY.demoMe, customer ? customer.id : null);
+    if (!CONNECTED || !session) lsSet(KEY.demoMe, customer ? customer.id : null);
   }
   function restoreDemo() {
     var meId = lsGet(KEY.demoMe);
@@ -2396,6 +2396,9 @@
         return checkOAuthCallback();
       }).then(function () {
         return restoreConnected();
+      }).then(function (has) {
+        if (!has && !customer) { restoreDemo(); return !!customer; }
+        return has;
       });
     } else {
       restoreDemo();
