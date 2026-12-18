@@ -934,6 +934,15 @@ html[data-lang-active="en"] .ws-card p.ws-member-welcome,
 html[data-lang-active="th"] .ws-card p.ws-member-welcome,
 html[data-lang-active="ko"] .ws-card p.ws-member-welcome{color:rgba(255,249,244,.88)}
 body.ws-member .ws-exit{display:none}
+
+  /* ============================================================
+     [MOBILE-POLISH-2026-12-18 · goeunshop] 390×844 · 360×780 모바일 실측 점검 후속
+     - 한국어 제목·굵은 문구도 단어 단위 줄바꿈(쿠폰 모달 제목 '골/라' 끊김 방지)
+     ============================================================ */
+  @media (max-width: 720px) {
+    html[data-lang-active="ko"] h1, html[data-lang-active="ko"] h2, html[data-lang-active="ko"] h3, html[data-lang-active="ko"] h4,
+    html[data-lang-active="ko"] b, html[data-lang-active="ko"] strong { word-break: keep-all; overflow-wrap: break-word; }
+  }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
