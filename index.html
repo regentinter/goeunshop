@@ -70,6 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5.2.5/700.css">
@@ -92,6 +93,12 @@
   --hdr:70px;
   --radius:22px;
   --wrap:1200px;
+  /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
+  --price-font:'Prompt','Noto Sans Thai',Pretendard,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --thb-red:#EE4D2D;
+  --thb-red-soft:#FFF1F0;
+  --price-was:#9CA3AF;
+  --price-now:#111827;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -441,7 +448,7 @@ body.locked{overflow:hidden}
 .pcard-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--butter)}
 .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pcard:hover .pcard-img img{transform:scale(1.04)}
-.pcard-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:17px;line-height:1;padding:10px 16px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
+.pcard-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;font-weight:700;font-size:16px;line-height:1;padding:10px 15px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
 .pcard-body{padding:16px 18px 18px}
 .pcard-cat{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--magenta)}
 .pcard-body b{display:block;font-size:17px;font-weight:800;margin:5px 0 4px;line-height:1.35}
@@ -499,7 +506,7 @@ body.locked{overflow:hidden}
 .sf-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--butter)}
 .sf-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .sf-card:hover .sf-img img{transform:scale(1.05)}
-.sf-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:16px;line-height:1;padding:9px 15px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
+.sf-price{position:absolute;right:12px;bottom:12px;background:var(--magenta);color:#fff;font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;font-weight:700;font-size:15px;line-height:1;padding:9px 14px;border-radius:999px;border:3px solid #fff;box-shadow:0 8px 18px rgba(46,42,42,.24);white-space:nowrap}
 .sf-body{padding:15px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .sf-cat{font-family:'Baloo 2',Pretendard,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.16em;color:var(--magenta)}
 .sf-body b{font-size:16.5px;font-weight:800;line-height:1.35}
@@ -705,6 +712,46 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .modal-card{padding:30px 22px 24px}
   .foot-bottom{flex-direction:column;align-items:flex-start}
 }
+
+/* ============================================================
+   [태국 바트 ฿ 가격 시스템] Prompt · Noto Sans Thai — iamregent 공용 규칙
+   ① 원래 금액(취소선 #9CA3AF) → ② 할인 배지(#EE4D2D) → ③ 최종 판매가(Prompt 800, #111827)
+   · 이벤트 할인 배지 : .ge-price-off.ge-price-off--event
+       TH โปรฯ ลด {pct}% · EN Event {pct}% OFF · KR 이벤트 {pct}% 할인
+   · 재고 정리 배지   : .ge-price-off.ge-price-off--clearance
+       TH ล้างสต็อก ลด {pct}% · EN Clearance {pct}% OFF · KR 재고 특가 {pct}%
+   · 가격 미공개 상태 : .ge-price-tba (Price TBA · แจ้งราคาเร็วๆ นี้ · 가격 추후 공개)
+   ★ 가격 공개 시 카드/표의 .ge-price-tba 라벨을 아래 구조로 바꾸면 바로 3단 세로 배치가 됩니다.
+   <span class="ge-price-stack">
+     <span class="ge-price-was">฿{was}</span>
+     <span class="ge-price-off ge-price-off--event"><span data-lang="th" lang="th">โปรฯ ลด {pct}%</span><span data-lang="en" lang="en">Event {pct}% OFF</span><span data-lang="ko" lang="ko">이벤트 {pct}% 할인</span></span>
+     <span class="ge-price-now"><span class="ge-baht">฿</span>{now}</span>
+   </span>
+   (재고 정리: .ge-price-off--clearance / ล้างสต็อก ลด {pct}% · Clearance {pct}% OFF · 재고 특가 {pct}%)
+   ============================================================ */
+.ge-num{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.ge-price-stack{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;line-height:1.15;letter-spacing:0;color:var(--price-now);white-space:nowrap}
+.ge-price-was{font-family:var(--price-font);font-size:13px;font-weight:500;line-height:1.15;color:var(--price-was);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+.ge-price-off{display:inline-flex;align-items:center;width:max-content;font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;font-size:11.5px;font-weight:700;line-height:1.1;letter-spacing:0;color:#fff;background:var(--thb-red);padding:3px 8px 4px;border-radius:6px;white-space:nowrap}
+.ge-price-off--event{background:var(--thb-red);color:#fff}
+.ge-price-off--clearance{background:var(--thb-red-soft);color:var(--thb-red);box-shadow:inset 0 0 0 1.2px rgba(238,77,45,.42)}
+.ge-price-now{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;font-size:21px;font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--price-now)}
+.ge-price-now .ge-baht{font-weight:600;font-size:.84em;margin-right:1px}
+.ge-price-tba{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0}
+/* 소매가 표 숫자 칸 */
+.price-table td.num{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0}
+/* 가격 공개 시: 카드 사진 위 3단 스택 */
+.pcard-price.ge-price-stack,.sf-price.ge-price-stack{position:absolute;right:12px;bottom:12px;align-items:flex-end;text-align:right;background:#fff;color:var(--price-now);border:2.5px solid #fff;border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 18px rgba(46,42,42,.24)}
+.pcard-price.ge-price-stack .ge-price-now{font-size:22px}
+.sf-price.ge-price-stack .ge-price-now{font-size:20px}
+.pcard-price.ge-price-stack .ge-price-was,.sf-price.ge-price-stack .ge-price-was{font-size:12.5px}
+/* 가격 공개 시: 소매가 표 */
+.price-table td.num .ge-price-stack{align-items:flex-end;vertical-align:middle}
+.price-table td.num .ge-price-now{font-size:19px}
+/* 혜택 숫자 (10% 쿠폰 · ฿50 웰컴 포인트 등) */
+.ticker-set .ge-num{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.rcrm-root .rcrm-perk b,.rcrm-root .rcrm-stat b,.rcrm-root .rcrm-ledger .plus,.rcrm-root .rcrm-ledger .minus{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.rcrm-root .rcrm-benefits li{font-variant-numeric:tabular-nums}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -739,7 +786,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </button>
 
     <button class="hdr-cta" type="button" onclick="openCoupon()">
-      <span data-lang="en" lang="en">10% coupon</span><span data-lang="th" lang="th">คูปอง 10%</span><span data-lang="ko" lang="ko">10% 쿠폰</span>
+      <span class="ge-num" data-lang="en" lang="en">10% coupon</span><span class="ge-num" data-lang="th" lang="th">คูปอง 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 쿠폰</span>
     </button>
 
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
@@ -758,7 +805,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       <span data-rcrm-trigger-label>Log in / Join</span>
     </button>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
-      <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+      <span class="ge-num" data-lang="en" lang="en">Get my 10% coupon</span><span class="ge-num" data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
     </button>
   </div>
 </header>
@@ -812,7 +859,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
         <div class="hero-cta">
           <button class="btn btn-primary" type="button" onclick="openCoupon()">
-            <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+            <span class="ge-num" data-lang="en" lang="en">Get my 10% coupon</span><span class="ge-num" data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
             <span class="arw" aria-hidden="true">&rarr;</span>
           </button>
           <a class="btn btn-ghost" href="#products">
@@ -841,26 +888,26 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" data-lang="en">
       <div class="ticker-set">
-        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>PRICES ANNOUNCED AT OPENING</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>PRICES ANNOUNCED AT OPENING</span><span class="star">★</span><span><span class="ge-num">10%</span> OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>PRICES ANNOUNCED AT OPENING</span><span class="star">★</span><span>10% OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
+        <span>GRAND OPENING 2027.03</span><span class="star">★</span><span>PRICES ANNOUNCED AT OPENING</span><span class="star">★</span><span><span class="ge-num">10%</span> OPENING COUPON</span><span class="star">★</span><span>KOREAN GENUINE</span><span class="star">★</span><span>THAI FDA COSMETICS</span><span class="star">★</span><span>WOMEN · KIDS · MEN</span><span class="star">★</span><span>K-STREET FOOD</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="th" lang="th">
       <div class="ticker-set">
-        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ แจ้งราคาเร็วๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ แจ้งราคาเร็วๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน <span class="ge-num">10%</span></span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ แจ้งราคาเร็วๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน 10%</span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
+        <span>เปิดยิ่งใหญ่ มี.ค. 2027</span><span class="star">★</span><span>เสื้อผ้าส่วนใหญ่ แจ้งราคาเร็วๆ นี้</span><span class="star">★</span><span>คูปองเปิดร้าน <span class="ge-num">10%</span></span><span class="star">★</span><span>สินค้าเกาหลีของแท้</span><span class="star">★</span><span>เครื่องสำอาง อย. ไทย</span><span class="star">★</span><span>ผู้หญิง · เด็ก · ผู้ชาย</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="ko" lang="ko">
       <div class="ticker-set">
-        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 가격 추후 공개</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 가격 추후 공개</span><span class="star">★</span><span>오픈 기념 <span class="ge-num">10%</span> 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 가격 추후 공개</span><span class="star">★</span><span>오픈 기념 10% 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
+        <span>그랜드 오픈 2027.03</span><span class="star">★</span><span>의류 대부분 가격 추후 공개</span><span class="star">★</span><span>오픈 기념 <span class="ge-num">10%</span> 쿠폰</span><span class="star">★</span><span>한국 정품</span><span class="star">★</span><span>태국 FDA 허가 화장품</span><span class="star">★</span><span>여성 · 아동 · 남성</span><span class="star">★</span><span>K-스트리트 푸드</span><span class="star">★</span>
       </div>
     </div>
   </div>
@@ -1272,6 +1319,22 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     </div>
   </section>
 
+  <!-- 태국 바트(฿) 3단 가격 템플릿 (iamregent 공용 규칙) — 판매가 공개 시 .ge-price-tba 라벨을 이 구조로 교체 -->
+  <template id="gePriceTpl">
+    <span class="ge-price-stack">
+      <span class="ge-price-was">฿{was}</span>
+      <span class="ge-price-off ge-price-off--event"><span data-lang="th" lang="th">โปรฯ ลด {pct}%</span><span data-lang="en" lang="en">Event {pct}% OFF</span><span data-lang="ko" lang="ko">이벤트 {pct}% 할인</span></span>
+      <span class="ge-price-now"><span class="ge-baht">฿</span>{now}</span>
+    </span>
+  </template>
+  <template id="gePriceClearanceTpl">
+    <span class="ge-price-stack">
+      <span class="ge-price-was">฿{was}</span>
+      <span class="ge-price-off ge-price-off--clearance"><span data-lang="th" lang="th">ล้างสต็อก ลด {pct}%</span><span data-lang="en" lang="en">Clearance {pct}% OFF</span><span data-lang="ko" lang="ko">재고 특가 {pct}%</span></span>
+      <span class="ge-price-now"><span class="ge-baht">฿</span>{now}</span>
+    </span>
+  </template>
+
   <!-- PRODUCTS -->
   <section class="sec" id="products">
     <div class="wrap">
@@ -1279,14 +1342,14 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span class="eyebrow"><span data-lang="en" lang="en">Products &amp; retail prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품 리스트 · 소매가격</span></span>
         <h2><span data-lang="en" lang="en">What we sell</span><span data-lang="th" lang="th">เราขายอะไรบ้าง</span><span data-lang="ko" lang="ko">무엇을 파는지</span></h2>
         <p><span data-lang="en" lang="en">Prices are being finalised for the opening and will be shown here and in store. What you see on the racks above is what is listed here.</span><span data-lang="th" lang="th">ราคาจะแจ้งให้ทราบก่อนเปิดร้าน ที่นี่และที่หน้าร้าน สิ่งที่เห็นบนราวด้านบนคือรายการด้านล่างนี้</span><span data-lang="ko" lang="ko">오픈 가격은 확정되는 대로 이곳과 매장에서 안내합니다. 위 매대 사진의 옷이 아래 리스트 그대로입니다.</span></p>
-        <span class="chip-sample"><span data-lang="en" lang="en">Opening price list</span><span data-lang="th" lang="th">ราคาเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 판매가 (추후 공개)</span></span>
+        <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Opening price list</span><span data-lang="th" lang="th">ราคาเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 판매가 (추후 공개)</span></span>
       </div>
       <p class="prod-group">CLOTHING</p>
       <div class="prod-cards">
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/women-dresses.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Women's wear">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">WOMEN</span>
@@ -1297,7 +1360,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/kids-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' wear">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">KIDS</span>
@@ -1308,7 +1371,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/men-shirts-stack.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Men's wear">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">MEN</span>
@@ -1343,7 +1406,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/shoes-shelf.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shoes &amp; bags">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">SHOES</span>
@@ -1354,7 +1417,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/handbags-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Handbags, totes and crossbody bags on outlet shelves">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">BAGS</span>
@@ -1365,7 +1428,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/accessories-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sunglasses, caps, belts and small accessories on an outlet table">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">ACCESSORIES</span>
@@ -1379,7 +1442,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/toys.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' toys">
-            <span class="pcard-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
+            <span class="pcard-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาเร็วๆ นี้</span><span data-lang="ko" lang="ko">가격 추후 공개</span></span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">TOYS</span>
@@ -1401,7 +1464,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span class="eyebrow"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></span>
         <h2><span data-lang="en" lang="en">When new stock lands</span><span data-lang="th" lang="th">สินค้าใหม่เข้าเมื่อไหร่</span><span data-lang="ko" lang="ko">신상품이 들어오는 날</span></h2>
         <p><span data-lang="en" lang="en">After the opening, every new arrival and its date is posted here first. Below is the sample schedule for the opening month.</span><span data-lang="th" lang="th">หลังเปิดร้าน สินค้าใหม่และวันที่เข้าจะลงที่นี่ก่อนใคร ด้านล่างคือตัวอย่างกำหนดการของเดือนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 후 매주 들어오는 신상품과 입고 날짜를 이곳에 가장 먼저 올립니다. 아래는 오픈 첫 달의 예시 일정입니다.</span></p>
-        <span class="chip-sample"><span data-lang="en" lang="en">Sample schedule</span><span data-lang="th" lang="th">กำหนดการตัวอย่าง</span><span data-lang="ko" lang="ko">예시 일정</span></span>
+        <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Sample schedule</span><span data-lang="th" lang="th">กำหนดการตัวอย่าง</span><span data-lang="ko" lang="ko">예시 일정</span></span>
       </div>
       <div class="arr-grid">
         <div class="arr-card reveal">
@@ -1436,7 +1499,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span class="eyebrow"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">K-스트리트 푸드</span></span>
         <h2><span data-lang="en" lang="en">Five things we cook at the front door</span><span data-lang="th" lang="th">ห้าเมนูที่เราทำสดที่หน้าร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 바로 만드는 다섯 가지</span></h2>
         <p><span data-lang="en" lang="en">Street food, not a restaurant: tteokbokki with eomuk skewers, a crispy cheese corn dog, a chunky potato corn dog, butter-grilled squid and dalgona candy — the things people actually buy standing up at a Korean night market. Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for.</span><span data-lang="th" lang="th">สตรีทฟู้ดจริง ๆ ไม่ใช่ร้านอาหาร: ต็อกบกกีกับออมุกเสียบไม้ คอร์นด็อกชีสกรอบ คอร์นด็อกมันฝรั่ง หมึกย่างเนย และดัลโกนา ของกินที่คนซื้อกินแบบยืน ๆ ที่ตลาดกลางคืนเกาหลี ทำสดใหม่ที่หน้าร้าน การมาช้อปจึงจบด้วยของกินที่เด็ก ๆ ขอเอง</span><span data-lang="ko" lang="ko">식당이 아니라 길거리 음식입니다. 떡볶이와 어묵 꼬치, 크리스피 치즈 핫도그, 감자핫도그, 버터구이 오징어, 그리고 달고나 뽑기. 한국 야시장에서 서서 사 먹는 그 다섯 가지입니다. 매장 앞에서 바로 만들어 드립니다.</span></p>
-        <span class="chip-sample"><span data-lang="en" lang="en">Sample menu</span><span data-lang="th" lang="th">เมนูตัวอย่าง</span><span data-lang="ko" lang="ko">예시 메뉴</span></span>
+        <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Sample menu</span><span data-lang="th" lang="th">เมนูตัวอย่าง</span><span data-lang="ko" lang="ko">예시 메뉴</span></span>
       </div>
 
       <figure class="sf-hero reveal">
@@ -1452,7 +1515,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/tteokbokki-eomuk.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Spicy tteokbokki rice cakes in red sauce with a fish cake skewer in broth">
-            <span class="sf-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
+            <span class="sf-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">01 · TTEOKBOKKI</span>
@@ -1465,7 +1528,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/corn-dog-cheese.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Crispy Korean cheese corn dogs with stretched mozzarella, ketchup and mustard">
-            <span class="sf-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
+            <span class="sf-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">02 · CORN DOG</span>
@@ -1478,7 +1541,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/butter-grilled-squid.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Butter-grilled dried squid strips sizzling on a flat grill">
-            <span class="sf-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
+            <span class="sf-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">03 · SQUID</span>
@@ -1491,7 +1554,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/dalgona-candy.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Dalgona sugar candy discs with a pressed star and umbrella shape and a needle">
-            <span class="sf-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
+            <span class="sf-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">04 · DALGONA</span>
@@ -1504,7 +1567,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/potato-corn-dog.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Crispy Korean potato corn dogs coated with diced potato cubes, sugar, ketchup and mustard">
-            <span class="sf-price"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
+            <span class="sf-price ge-price-tba"><span data-lang="en" lang="en">Price TBA</span><span data-lang="th" lang="th">แจ้งราคาที่ร้าน</span><span data-lang="ko" lang="ko">현장 판매 (가격 추후 공개)</span></span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">05 · POTATO CORN DOG</span>
@@ -1549,7 +1612,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
         <span class="eyebrow"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></span>
         <h2><span data-lang="en" lang="en">Come for the shopping, stay for the challenge</span><span data-lang="th" lang="th">มาเดินช้อป แล้วอยู่ต่อเพื่อเล่นชาเลนจ์</span><span data-lang="ko" lang="ko">장 보러 왔다가, 챌린지하러 다시 옵니다</span></h2>
         <p><span data-lang="en" lang="en">From the opening in March 2027 we run events in the store every week — the kind worth filming. YouTubers and TikTokers are welcome to shoot here.</span><span data-lang="th" lang="th">ตั้งแต่เปิดร้านมีนาคม 2027 เรามีอีเวนต์ในร้านทุกสัปดาห์ แบบที่ถ่ายคลิปได้สนุก ยินดีต้อนรับยูทูบเบอร์และ TikToker มาถ่ายทำ</span><span data-lang="ko" lang="ko">2027년 3월 오픈과 함께 매주 매장에서 이벤트를 엽니다. 촬영하고 싶은 유튜버·틱톡커 모두 환영합니다.</span></p>
-        <span class="chip-sample"><span data-lang="en" lang="en">Planned for opening</span><span data-lang="th" lang="th">แผนงานเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 예정 이벤트</span></span>
+        <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Planned for opening</span><span data-lang="th" lang="th">แผนงานเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 예정 이벤트</span></span>
       </div>
 
       <div class="ev-grid">
@@ -1794,7 +1857,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
       <div class="promo-grid">
         <div class="promo-item reveal">
-          <h3><span data-lang="en" lang="en">10% welcome coupon</span><span data-lang="th" lang="th">คูปองต้อนรับ 10%</span><span data-lang="ko" lang="ko">10% 웰컴 쿠폰</span></h3>
+          <h3><span class="ge-num" data-lang="en" lang="en">10% welcome coupon</span><span class="ge-num" data-lang="th" lang="th">คูปองต้อนรับ 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 웰컴 쿠폰</span></h3>
           <p>
             <span data-lang="en" lang="en">Get your opening coupon here at goeunshop.com and show the code at the checkout.</span>
             <span data-lang="th" lang="th">รับคูปองเปิดร้านได้ที่นี่ที่ goeunshop.com แล้วแสดงรหัสที่แคชเชียร์</span>
@@ -1960,7 +2023,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 
 <div class="mobile-cta">
   <button type="button" onclick="openCoupon()">
-    <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
+    <span class="ge-num" data-lang="en" lang="en">Get my 10% coupon</span><span class="ge-num" data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span class="ge-num" data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
   </button>
 </div>
 
@@ -1974,9 +2037,9 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       <span data-lang="ko" lang="ko">고은이네 오픈 기념 쿠폰</span>
     </span>
     <h2 id="couponTitle">
-      <span data-lang="en" lang="en">Your 10% welcome coupon</span>
-      <span data-lang="th" lang="th">คูปองต้อนรับ 10% ของคุณ</span>
-      <span data-lang="ko" lang="ko">10% 웰컴 쿠폰</span>
+      <span class="ge-num" data-lang="en" lang="en">Your 10% welcome coupon</span>
+      <span class="ge-num" data-lang="th" lang="th">คูปองต้อนรับ 10% ของคุณ</span>
+      <span class="ge-num" data-lang="ko" lang="ko">10% 웰컴 쿠폰</span>
     </h2>
     <p class="sub">
       <span data-lang="en" lang="en">Show this code at the checkout when the store opens. It works at the Goeunshop warehouse store in Bangkok.</span>
