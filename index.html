@@ -150,6 +150,21 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
   box-shadow:0 6px 16px rgba(225,29,116,.28);transition:transform .18s,box-shadow .18s;
 }
 .hdr-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(225,29,116,.34)}
+.hdr-login{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  border:1.6px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
+  font-weight:800;font-size:14px;padding:10px 15px;white-space:nowrap;
+  transition:background .18s,color .18s,transform .18s;
+}
+.hdr-login:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.hdr-login svg{flex:0 0 auto}
+.hdr-login [data-rcrm-trigger-label]{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.drawer-login{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  border:0;background:none;padding:13px 0;font-weight:800;font-size:16px;color:var(--magenta);
+  border-bottom:1px solid var(--line);
+}
+.drawer-login svg{flex:0 0 auto}
 .nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:1.6px solid var(--line-strong);background:transparent;border-radius:12px;align-items:center;justify-content:center}
 .nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
 .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
@@ -615,6 +630,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   .brand .bt small{display:none}
   .hdr-cta{display:none}
 }
+@media (min-width:961px) and (max-width:1180px){
+  .hdr-login{padding:10px 11px}
+  .hdr-login [data-rcrm-trigger-label]{display:none}
+}
 @media (max-width:960px){
   :root{--hdr:64px}
   .main-nav,.hdr-cta{display:none}
@@ -647,6 +666,8 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 }
 @media (max-width:720px){
   .wrap{padding:0 16px}
+  .hdr-login{width:40px;height:40px;padding:0;justify-content:center}
+  .hdr-login [data-rcrm-trigger-label]{display:none}
   .prep h2{font-size:clamp(21px,6.5vw,28px)}
   .hdr{gap:10px}
   .brand{gap:8px}
@@ -712,6 +733,11 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
       <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false">KR</button>
     </div>
 
+    <button class="hdr-login" type="button" data-rcrm-open aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span data-rcrm-trigger-label>Log in / Join</span>
+    </button>
+
     <button class="hdr-cta" type="button" onclick="openCoupon()">
       <span data-lang="en" lang="en">10% coupon</span><span data-lang="th" lang="th">คูปอง 10%</span><span data-lang="ko" lang="ko">10% 쿠폰</span>
     </button>
@@ -727,6 +753,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
     <a href="#events" onclick="closeNav()"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></a>
     <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">K-Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ด</span><span data-lang="ko" lang="ko">K-스트리트 푸드 메뉴</span></a>
     <a href="#wholesale" onclick="closeNav()"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">พาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용</span></a>
+    <button class="drawer-login" type="button" data-rcrm-open onclick="closeNav()">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span data-rcrm-trigger-label>Log in / Join</span>
+    </button>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
       <span data-lang="en" lang="en">Get my 10% coupon</span><span data-lang="th" lang="th">รับคูปองส่วนลด 10%</span><span data-lang="ko" lang="ko">10% 할인 쿠폰 받기</span>
     </button>
@@ -2348,5 +2378,15 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
   window.setLang(detectLang(), false);
 })();
 </script>
+
+<!-- Regent CRM — 회원가입·로그인·포인트/쿠폰·알림설정·행동수집 (work/crm-auth/regent-crm.js) -->
+<script>
+  window.REGENT_CRM = {
+    brand: 'goeunshop',
+    supabaseUrl: '',      /* Supabase 프로젝트 URL — SETUP_GUIDE.md 참고 (비워 두면 브라우저 저장 폴백 모드) */
+    supabaseAnonKey: ''   /* Supabase anon public key */
+  };
+</script>
+<script src="regent-crm.js" defer></script>
 </body>
 </html>
