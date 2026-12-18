@@ -461,8 +461,6 @@ body.locked{overflow:hidden}
 .gal-tile{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--butter)}
 .gal-tile img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
 .gal-tile:hover img{transform:scale(1.035)}
-.gal-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,rgba(26,20,20,0) 0%,rgba(26,20,20,.74) 100%);color:#fff;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.01em}
-.gal-tile figcaption em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.86);margin-top:3px;line-height:1.45}
 .gal-big{grid-column:span 2;grid-row:span 2}
 .gal-wide{grid-column:span 2}
 .gal-note{margin-top:20px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:none}
@@ -764,8 +762,6 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .sf-hero figcaption{padding:30px 14px 12px;font-size:12.5px}
   .supply-card{padding:18px 18px}
   .gal-grid{grid-auto-rows:158px;gap:10px}
-  .gal-tile figcaption{padding:28px 11px 10px;font-size:12px}
-  .gal-tile figcaption em{font-size:10.5px}
   .prod-cards{grid-template-columns:1fr}
   .prod-cards.cols-2{grid-template-columns:1fr}
   .ws-card{padding:22px;border-radius:20px}
@@ -1298,131 +1294,51 @@ body.ws-member .ws-exit{display:none}
       <div class="gal-grid">
         <figure class="gal-tile gal-big">
           <img src="assets/products/store-wide.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Rows of clothing racks inside the Goeunshop warehouse outlet">
-          <figcaption>
-            <span data-lang="en" lang="en">A full warehouse store floor<em>Racks in long rows, carts welcome</em></span>
-            <span data-lang="th" lang="th">โกดังร้านเอาต์เล็ตเต็มชั้น<em>ราวเรียงเป็นแถว เข็นรถเข็นได้</em></span>
-            <span data-lang="ko" lang="ko">창고 매장 전체 진열<em>매대가 줄지어, 카트로 한 바퀴</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile gal-wide">
           <img src="assets/products/store-aisle.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Aisle between clothing racks">
-          <figcaption>
-            <span data-lang="en" lang="en">The aisle between the racks<em>One loop takes in the whole floor</em></span>
-            <span data-lang="th" lang="th">ทางเดินระหว่างราว<em>เดินรอบเดียวเห็นครบทั้งชั้น</em></span>
-            <span data-lang="ko" lang="ko">매대 사이 통로<em>한 바퀴로 매장 전체를</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/women-dresses.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Women's dresses and sleeveless tops on white hangers">
-          <figcaption>
-            <span data-lang="en" lang="en">Women's wear<em>Dresses, blouses · Price TBA</em></span>
-            <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง<em>เดรส เบลาส์ · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">여성복<em>원피스·블라우스 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/men-shirts.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Men's shirts hanging in colour order">
-          <figcaption>
-            <span data-lang="en" lang="en">Men's shirts<em>Everyday shirts · Price TBA</em></span>
-            <span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย<em>เชิ้ตใส่ได้ทุกวัน · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">남성 셔츠<em>데일리 셔츠 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/kids-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' shorts and tees in bright colours">
-          <figcaption>
-            <span data-lang="en" lang="en">Kids' wear<em>Shorts, tees · Price TBA</em></span>
-            <span data-lang="th" lang="th">เสื้อผ้าเด็ก<em>กางเกงขาสั้น เสื้อยืด · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">아동복<em>반바지·티셔츠 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/folded-shirts.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Long table stacked with folded shirts">
-          <figcaption>
-            <span data-lang="en" lang="en">Bulk stock<em>Shirts stacked by size and colour</em></span>
-            <span data-lang="th" lang="th">สต็อกล็อตใหญ่<em>เชิ้ตพับแยกไซซ์และสี</em></span>
-            <span data-lang="ko" lang="ko">대량 입고<em>사이즈·컬러별로 쌓아 둔 셔츠</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/women-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Colourful women's and kids' trousers on a rack">
-          <figcaption>
-            <span data-lang="en" lang="en">Colour pants<em>Women's and kids' summer colours</em></span>
-            <span data-lang="th" lang="th">กางเกงหลากสี<em>สีซัมเมอร์ของผู้หญิงและเด็ก</em></span>
-            <span data-lang="ko" lang="ko">컬러 팬츠<em>여성·아동 여름 컬러</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile ">
           <img src="assets/products/polo-detail.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Blue pique polo shirt on a hanger">
-          <figcaption>
-            <span data-lang="en" lang="en">Pique polo<em>Collar tees · Price TBA</em></span>
-            <span data-lang="th" lang="th">เสื้อโปโล่<em>เสื้อคอปก · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">피케 티셔츠<em>카라 티셔츠 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoes-shelf.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shelf of women's flats, heels and sneakers">
-          <figcaption>
-            <span data-lang="en" lang="en">Shoes<em>Flats, heels, sneakers · Price TBA</em></span>
-            <span data-lang="th" lang="th">รองเท้า<em>ส้นแบน ส้นสูง ผ้าใบ · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">구두<em>플랫·힐·스니커즈 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoes-warehouse.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Warehouse store stacked with boxes of shoes">
-          <figcaption>
-            <span data-lang="en" lang="en">Shoe stock<em>Boxes in, shelves filled</em></span>
-            <span data-lang="th" lang="th">สต็อกรองเท้า<em>กล่องเข้า ชั้นเต็ม</em></span>
-            <span data-lang="ko" lang="ko">구두 재고<em>박스로 들어와 매대로</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoe-detail.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Pair of black suede flats on a shelf">
-          <figcaption>
-            <span data-lang="en" lang="en">A closer look<em>Suede flats, one pair at a time</em></span>
-            <span data-lang="th" lang="th">ระยะใกล้<em>รองเท้าส้นแบนผ้าซัมเมต ทีละคู่</em></span>
-            <span data-lang="ko" lang="ko">가까이 보기<em>스웨이드 플랫, 한 켤레씩</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/toys.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Blue robot action figure on a table">
-          <figcaption>
-            <span data-lang="en" lang="en">Kids' toys<em>Robots and figures · price in store</em></span>
-            <span data-lang="th" lang="th">ของเล่นเด็ก<em>หุ่นยนต์และฟิกเกอร์ · ราคาที่ร้าน</em></span>
-            <span data-lang="ko" lang="ko">어린이 장난감<em>로봇·피규어 · 매장 문의</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoes-wall.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shoe wall in the Goeunshop warehouse store: heels, flats, sandals and sneakers">
-          <figcaption>
-            <span data-lang="en" lang="en">The shoe wall<em>Heels, flats, sandals · Price TBA</em></span>
-            <span data-lang="th" lang="th">ผนังรองเท้า<em>ส้นสูง ส้นแบน รองเท้าแตะ · แจ้งราคาเร็วๆ นี้</em></span>
-            <span data-lang="ko" lang="ko">구두 진열 벽<em>힐·플랫·샌들 · 가격 추후 공개</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoe-silver-boots.webp" width="1080" height="1180" loading="lazy" decoding="async" alt="Silver ankle boots with buckle straps on the outlet floor">
-          <figcaption>
-            <span data-lang="en" lang="en">Silver ankle boots<em>Buckle straps · in store</em></span>
-            <span data-lang="th" lang="th">บูทสีเงิน<em>สายรัดหัวเข็มขัด · ที่ร้าน</em></span>
-            <span data-lang="ko" lang="ko">실버 앵클 부츠<em>버클 스트랩 · 매장 문의</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoe-patent-heel.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Red patent peep-toe heel held up in the warehouse store">
-          <figcaption>
-            <span data-lang="en" lang="en">Patent heels<em>Colour heels · in store</em></span>
-            <span data-lang="th" lang="th">รองเท้าส้นสูงหนังเงา<em>ส้นสูงหลากสี · ที่ร้าน</em></span>
-            <span data-lang="ko" lang="ko">에나멜 힐<em>컬러 힐 · 매장 문의</em></span>
-          </figcaption>
         </figure>
         <figure class="gal-tile">
           <img src="assets/products/shoe-blue-sandal.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Blue lace-up wedge sandal with a cork sole held in front of a shoe shelf">
-          <figcaption>
-            <span data-lang="en" lang="en">Blue wedge sandals<em>Cork wedge · in store</em></span>
-            <span data-lang="th" lang="th">รองเท้าแตะส้นลิ่มสีน้ำเงิน<em>ส้นไม้คอร์ก · ที่ร้าน</em></span>
-            <span data-lang="ko" lang="ko">블루 웨지 샌들<em>코르크 웨지 · 매장 문의</em></span>
-          </figcaption>
         </figure>
       </div>
       <p class="gal-note"><span data-lang="en" lang="en">Actual goods we bought and inspected — even ton-bag clothes are fully checked, steam-ironed and hung. Rack layout and stock vary by delivery.</span><span data-lang="th" lang="th">สินค้าจริงที่เราคัดและตรวจแล้ว เสื้อผ้ายกกระสอบก็ตรวจและรีดไอน้ำก่อนแขวนทุกชิ้น การจัดวางและสต็อกต่างกันในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">매입·검수한 실제 상품이며, 톤백 옷도 전량 검수·스팀 다림질해 옷걸이로 진열합니다. 진열·재고는 입고 회차마다 다릅니다.</span></p>
@@ -2466,6 +2382,6 @@ body.ws-member .ws-exit{display:none}
     supabaseAnonKey: ''   /* Supabase anon public key */
   };
 </script>
-<script src="regent-crm.js?v=20261218-ws4" defer></script>
+<script src="regent-crm.js?v=20261218-noheart" defer></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
  *
  *   - [data-rcrm-open] 요소를 누르면 로그인/가입 모달(로그인 상태면 마이페이지)이 열린다.
  *   - [data-rcrm-trigger-label] 요소의 글자는 로그인 상태/언어에 맞춰 자동으로 바뀐다.
- *   - 상품 카드(.pcard, [data-crm-product])에는 찜(하트) 버튼이 자동 주입되고 클릭이 product_view 로 기록된다.
+ *   - 상품 카드(.pcard, [data-crm-product])에는 iamregent에서만 찜(하트) 버튼이 자동 주입되고 클릭이 product_view 로 기록된다. (고은이네는 매장 안내 사진이라 하트 버튼을 주입하지 않음)
  *   - 공개 API: window.RegentCRM.track('add_to_cart', {...}) 등 (아래 파일 끝부분 참고)
  */
 (function () {
@@ -1806,6 +1806,8 @@
       card.setAttribute('data-crm-id', info.id);
       if (info.name) card.setAttribute('data-rcrm-pname', info.name);
       if (info.category) card.setAttribute('data-rcrm-pcat', info.category);
+      /* 고은이네(IS_WS)는 온라인 판매 상품이 아니라 매장 안내 사진이므로 찜(하트 ♥) 버튼을 주입하지 않는다. */
+      if (IS_WS) continue;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rcrm-like-btn';
@@ -1830,6 +1832,7 @@
   }
 
   function handleLike(btn) {
+    if (IS_WS) return; /* 고은이네는 찜(하트) 기능 미사용 */
     var card = btn.closest ? btn.closest(PRODUCT_SEL) : null;
     var info = card ? cardInfo(card) : { id: btn.getAttribute('data-rcrm-pid') || 'item', name: '', category: null };
     if (!customer) {
