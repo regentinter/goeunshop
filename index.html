@@ -721,7 +721,7 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
    · 재고 정리 배지   : .ge-price-off.ge-price-off--clearance
        TH ล้างสต็อก ลด {pct}% · EN Clearance {pct}% OFF · KR 재고 특가 {pct}%
    · 가격 미공개 상태 : .ge-price-tba (Price TBA · แจ้งราคาเร็วๆ นี้ · 가격 추후 공개)
-   ★ 가격 공개 시 카드/표의 .ge-price-tba 라벨을 아래 구조로 바꾸면 바로 3단 세로 배치가 됩니다.
+   ★ 가격 공개 시 .pcard-img / .sf-img 안의 .ge-price-tba 라벨을 아래 .ge-price-stack 구조로 바꾸면(또는 표 td.num 안에 넣으면) 바로 3단 세로 배치가 됩니다.
    <span class="ge-price-stack">
      <span class="ge-price-was">฿{was}</span>
      <span class="ge-price-off ge-price-off--event"><span data-lang="th" lang="th">โปรฯ ลด {pct}%</span><span data-lang="en" lang="en">Event {pct}% OFF</span><span data-lang="ko" lang="ko">이벤트 {pct}% 할인</span></span>
@@ -741,10 +741,10 @@ html[data-lang-active="th"] .hero-chips li,html[data-lang-active="th"] .soon,htm
 /* 소매가 표 숫자 칸 */
 .price-table td.num{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:0}
 /* 가격 공개 시: 카드 사진 위 3단 스택 */
-.pcard-price.ge-price-stack,.sf-price.ge-price-stack{position:absolute;right:12px;bottom:12px;align-items:flex-end;text-align:right;background:#fff;color:var(--price-now);border:2.5px solid #fff;border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 18px rgba(46,42,42,.24)}
-.pcard-price.ge-price-stack .ge-price-now{font-size:22px}
-.sf-price.ge-price-stack .ge-price-now{font-size:20px}
-.pcard-price.ge-price-stack .ge-price-was,.sf-price.ge-price-stack .ge-price-was{font-size:12.5px}
+.pcard-img > .ge-price-stack,.sf-img > .ge-price-stack,.pcard-price.ge-price-stack,.sf-price.ge-price-stack{position:absolute;right:12px;bottom:12px;align-items:flex-end;text-align:right;background:#fff;color:var(--price-now);border:2.5px solid #fff;border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 18px rgba(46,42,42,.24)}
+.pcard-img > .ge-price-stack .ge-price-now,.pcard-price.ge-price-stack .ge-price-now{font-size:22px}
+.sf-img > .ge-price-stack .ge-price-now,.sf-price.ge-price-stack .ge-price-now{font-size:20px}
+.pcard-img > .ge-price-stack .ge-price-was,.sf-img > .ge-price-stack .ge-price-was,.pcard-price.ge-price-stack .ge-price-was,.sf-price.ge-price-stack .ge-price-was{font-size:12.5px}
 /* 가격 공개 시: 소매가 표 */
 .price-table td.num .ge-price-stack{align-items:flex-end;vertical-align:middle}
 .price-table td.num .ge-price-now{font-size:19px}
