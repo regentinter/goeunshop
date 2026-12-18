@@ -2778,6 +2778,12 @@
       if (customer && !opts.signup) openMyPage();
       else openModal('auth', { mode: opts.signup ? 'signup' : 'login' });
     },
+    /* 도매 로그인 / 등록 버튼 연결용 — 로그인 상태면 마이페이지, 아니면 도매 모달 */
+    openAuth: function (opts) {
+      opts = opts || {};
+      if (customer) { openMyPage(); return; }
+      openModal('auth', { mode: opts.mode === 'signup' || opts.signup ? 'signup' : 'login' });
+    },
     openSignup: function () { state.mode = 'signup'; openModal('auth'); },
     openLogin: function () { state.mode = 'login'; openModal('auth'); },
     openMyPage: openMyPage,
