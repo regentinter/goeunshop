@@ -938,10 +938,15 @@ body.ws-member .ws-exit{display:none}
   /* ============================================================
      [MOBILE-POLISH-2026-12-18 · goeunshop] 390×844 · 360×780 모바일 실측 점검 후속
      - 한국어 제목·굵은 문구도 단어 단위 줄바꿈(쿠폰 모달 제목 '골/라' 끊김 방지)
+     - 회원가입·도매 파트너 모달의 카카오/LINE 가입 버튼: 두 칸 나열이라 '가입·로/그인' 으로 끊기던 것 → 모바일에서 한 줄씩 세로로 쌓음
      ============================================================ */
   @media (max-width: 720px) {
     html[data-lang-active="ko"] h1, html[data-lang-active="ko"] h2, html[data-lang-active="ko"] h3, html[data-lang-active="ko"] h4,
     html[data-lang-active="ko"] b, html[data-lang-active="ko"] strong { word-break: keep-all; overflow-wrap: break-word; }
+  }
+  @media (max-width: 560px) {
+    .rcrm-social-row { flex-direction: column !important; }
+    .rcrm-social-row .rcrm-btn-line, .rcrm-social-row .rcrm-btn-kakao { flex: 0 0 auto !important; width: 100% !important; height: 48px !important; font-size: 15px !important; padding: 0 14px !important; }
   }
 </style>
 <script>document.documentElement.classList.add('js');</script>
