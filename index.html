@@ -812,6 +812,9 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 .rcrm-root .rcrm-perk b,.rcrm-root .rcrm-stat b,.rcrm-root .rcrm-ledger .plus,.rcrm-root .rcrm-ledger .minus{font-family:var(--price-font);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
 .rcrm-root .rcrm-benefits li{font-variant-numeric:tabular-nums}
 
+  /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Plus Jakarta Sans로,
+     한글(Pretendard)·태국어/숫자(Noto Sans Thai·Prompt)는 각 언어 폰트 그대로 유지 */
+@font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 /* ============================================================
    [언어별 타이포그래피 기준 · 2026-12-18] — 고은이네 / 리젠트 / iamregent 공통
    KR : 한국 웹·쇼핑몰 표준 — Pretendard · 본문 14~15px · 제목 600~700 · 자간 -0.01~-0.02em
@@ -823,8 +826,9 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
    ============================================================ */
 
 /* ---------- KR · Pretendard ---------- */
-html[data-lang-active="ko"] body *{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif}
-html[data-lang-active="ko"] body{font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em;font-weight:400}
+html[data-lang-active="ko"] body *{font-family:'AmazonLatin','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif}
+html[data-lang-active="ko"] body{font-family:'AmazonLatin','Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em;font-weight:400}
+html[data-lang-active="ko"]{--price-font:'AmazonLatin','Prompt','Noto Sans Thai',Pretendard,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 html[data-lang-active="ko"] .ge-num,
 html[data-lang-active="ko"] .ge-price-tba,
 html[data-lang-active="ko"] .ge-price-stack,
@@ -889,7 +893,7 @@ html[data-lang-active="en"] .sf-img > .ge-price-stack .ge-price-now,html[data-la
 html[data-lang-active="en"] .pcard-img > .ge-price-stack .ge-price-was,html[data-lang-active="en"] .sf-img > .ge-price-stack .ge-price-was,html[data-lang-active="en"] .pcard-price.ge-price-stack .ge-price-was,html[data-lang-active="en"] .sf-price.ge-price-stack .ge-price-was{font-size:12.5px}
 
 /* ---------- TH · Shopee TH style ---------- */
-html[data-lang-active="th"]{--th-body:'Noto Sans Thai','Prompt',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--th-head:'Prompt','Noto Sans Thai',system-ui,sans-serif}
+html[data-lang-active="th"]{--th-body:'AmazonLatin','Noto Sans Thai','Prompt',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--th-head:'AmazonLatin','Prompt','Noto Sans Thai',system-ui,sans-serif;--price-font:'AmazonLatin','Prompt','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 html[data-lang-active="th"] body *{font-family:var(--th-body)}
 html[data-lang-active="th"] body{font-family:var(--th-body);font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400}
 html[data-lang-active="th"] .ge-num,
@@ -1435,7 +1439,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/women-dresses.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Women's wear">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">WOMEN</span>
@@ -1446,7 +1449,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/kids-color.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' wear">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">KIDS</span>
@@ -1457,7 +1459,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/men-shirts-stack.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Men's wear">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">MEN</span>
@@ -1492,7 +1493,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/shoes-shelf.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Shoes &amp; bags">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">SHOES</span>
@@ -1503,7 +1503,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/handbags-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Handbags, totes and crossbody bags on outlet shelves">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">BAGS</span>
@@ -1514,7 +1513,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/accessories-display.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sunglasses, caps, belts and small accessories on an outlet table">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">ACCESSORIES</span>
@@ -1528,7 +1526,6 @@ body.ws-member .ws-exit{display:none}
         <div class="pcard reveal">
           <div class="pcard-img">
             <img src="assets/products/toys.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Kids' toys">
-            <span class="pcard-price ge-price-tba">--</span>
           </div>
           <div class="pcard-body">
             <span class="pcard-cat">TOYS</span>
@@ -1607,7 +1604,6 @@ body.ws-member .ws-exit{display:none}
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/tteokbokki-eomuk.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Spicy tteokbokki rice cakes in red sauce with a fish cake skewer in broth">
-            <span class="sf-price ge-price-tba">--</span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">01 · TTEOKBOKKI</span>
@@ -1620,7 +1616,6 @@ body.ws-member .ws-exit{display:none}
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/corn-dog-cheese.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Crispy Korean cheese corn dogs with stretched mozzarella, ketchup and mustard">
-            <span class="sf-price ge-price-tba">--</span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">02 · CORN DOG</span>
@@ -1633,7 +1628,6 @@ body.ws-member .ws-exit{display:none}
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/butter-grilled-squid.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Butter-grilled dried squid strips sizzling on a flat grill">
-            <span class="sf-price ge-price-tba">--</span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">03 · SQUID</span>
@@ -1646,7 +1640,6 @@ body.ws-member .ws-exit{display:none}
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/dalgona-candy.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Dalgona sugar candy discs with a pressed star and umbrella shape and a needle">
-            <span class="sf-price ge-price-tba">--</span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">04 · DALGONA</span>
@@ -1659,7 +1652,6 @@ body.ws-member .ws-exit{display:none}
         <article class="sf-card reveal">
           <div class="sf-img">
             <img src="assets/products/potato-corn-dog.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Crispy Korean potato corn dogs coated with diced potato cubes, sugar, ketchup and mustard">
-            <span class="sf-price ge-price-tba">--</span>
           </div>
           <div class="sf-body">
             <span class="sf-cat">05 · POTATO CORN DOG</span>
