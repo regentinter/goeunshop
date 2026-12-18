@@ -455,6 +455,20 @@
       ws_type_label: '주요 취급 품목',
       ws_chip_partner: '도매 파트너',
       ws_sec_status: '도매 파트너 정보',
+      ws_sec_perks: '도매 회원 전용 혜택',
+      ws_perk1: '도매 회원 전용가 열람',
+      ws_perk2: '대량(톤백/박스) 입고 우선 알림',
+      ws_perk3: '수량별 추가 할인 · 우선 배정',
+      ws_price_guide_label: '도매가 안내',
+      ws_label_region: '희망 담당 지역',
+      ws_ph_region: '아래 지도에서 권역·주를 선택하세요',
+      ws_map_aria: '태국 6대 권역 지도 — 권역을 눌러 희망 담당 지역을 선택하세요',
+      ws_map_title: '희망 담당 지역 — 태국 권역 지도',
+      ws_map_hint: '권역을 누르면 세부 주가 보이고, 주를 고르면 "희망 담당 지역"에 자동 입력됩니다.',
+      ws_map_status: '파트너 사전 모집 중',
+      ws_map_base: '방콕 직영 창고 거점 · 2027.03 그랜드 오픈 — 전 지역 파트너 사전 모집 중',
+      ws_map_prov_label: '주요 주 (Province)',
+      ws_map_clear: '선택 해제',
       ws_sec_notify: '입고 알림 설정',
       ws_notify_hint: '관심 품목의 대량 입고 소식을 먼저 보내드립니다.',
       ws_toggle_tonbag: '톤백 의류',
@@ -503,6 +517,20 @@
       ws_type_label: 'Main product lines',
       ws_chip_partner: 'Wholesale partner',
       ws_sec_status: 'Wholesale partner details',
+      ws_sec_perks: 'Wholesale member benefits',
+      ws_perk1: 'Member-only wholesale prices',
+      ws_perk2: 'Priority alerts on bulk (ton bag / box) arrivals',
+      ws_perk3: 'Volume discounts · priority allocation',
+      ws_price_guide_label: 'Wholesale price guide',
+      ws_label_region: 'Preferred territory',
+      ws_ph_region: 'Pick a region or province on the map below',
+      ws_map_aria: 'Thailand map of six regions — tap a region to choose your preferred territory',
+      ws_map_title: 'Preferred territory — Thailand region map',
+      ws_map_hint: 'Tap a region to see its provinces; choosing one fills in "Preferred territory" automatically.',
+      ws_map_status: 'Pre-recruiting partners',
+      ws_map_base: 'Bangkok direct warehouse base · Grand opening March 2027 — partners pre-recruiting in every region',
+      ws_map_prov_label: 'Provinces',
+      ws_map_clear: 'Clear selection',
       ws_sec_notify: 'Arrival alert settings',
       ws_notify_hint: 'Be first to hear when bulk stock in your lines arrives.',
       ws_toggle_tonbag: 'Ton bag clothing',
@@ -551,6 +579,20 @@
       ws_type_label: 'สินค้าหลักที่ค้าขาย',
       ws_chip_partner: 'พาร์ทเนอร์ค้าส่ง',
       ws_sec_status: 'ข้อมูลพาร์ทเนอร์ค้าส่ง',
+      ws_sec_perks: 'สิทธิประโยชน์สมาชิกค้าส่ง',
+      ws_perk1: 'ดูราคาส่งเฉพาะสมาชิก',
+      ws_perk2: 'แจ้งล่วงหน้าสินค้าเข้าล็อตใหญ่ (กระสอบ/กล่อง)',
+      ws_perk3: 'ส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน',
+      ws_price_guide_label: 'คำแนะนำราคาส่ง',
+      ws_label_region: 'พื้นที่ที่ต้องการดูแล',
+      ws_ph_region: 'เลือกภาคหรือจังหวัดจากแผนที่ด้านล่าง',
+      ws_map_aria: 'แผนที่ 6 ภาคของไทย — แตะภาคเพื่อเลือกพื้นที่ที่ต้องการดูแล',
+      ws_map_title: 'พื้นที่ที่ต้องการดูแล — แผนที่ภาคของไทย',
+      ws_map_hint: 'แตะภาคเพื่อดูจังหวัด เมื่อเลือกแล้วจะกรอกในช่อง "พื้นที่ที่ต้องการดูแล" โดยอัตโนมัติ',
+      ws_map_status: 'กำลังรับสมัครพาร์ทเนอร์ล่วงหน้า',
+      ws_map_base: 'ฐานโกดังตรงกรุงเทพฯ · เปิดอย่างยิ่งใหญ่ มีนาคม 2027 — รับสมัครพาร์ทเนอร์ล่วงหน้าทุกภาค',
+      ws_map_prov_label: 'จังหวัดสำคัญ',
+      ws_map_clear: 'ล้างการเลือก',
       ws_sec_notify: 'ตั้งค่าการแจ้งเตือนสินค้าเข้า',
       ws_notify_hint: 'แจ้งล่วงหน้าเมื่อสินค้าเข้าล็อตใหญ่ในหมวดที่คุณสนใจ',
       ws_toggle_tonbag: 'เสื้อผ้ายกกระสอบ',
@@ -571,6 +613,146 @@
     var k = 'ws_type_' + String(v || 'clothing');
     var tbl = WS_I18N[LANG] || WS_I18N.EN;
     return tbl[k] || WS_I18N.EN[k] || WS_I18N.KR[k] || WS_I18N.KR.ws_type_clothing;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  고은이네 도매 파트너 전용 — 태국 6대 권역 인터랙티브 지도
+   *  (아직 오픈 전이므로 모든 권역은 "파트너 사전 모집 중" 상태만 표시)
+   * ------------------------------------------------------------------ */
+  var TH_REGIONS = [
+    { id: 'metro', short: { ko: '수도권', en: 'Metro', th: 'ปริมณฑล' }, name: { ko: '방콕 · 수도권', en: 'Bangkok & Vicinity', th: 'กรุงเทพฯ และปริมณฑล' },
+      points: '116,252 144,258 166,246 170,262 166,282 140,288 120,282 110,268', lx: 132, ly: 280, dark: false,
+      provinces: [
+        { ko: '방콕', en: 'Bangkok', th: 'กรุงเทพฯ' },
+        { ko: '논타부리', en: 'Nonthaburi', th: 'นนทบุรี' },
+        { ko: '파툼타니', en: 'Pathum Thani', th: 'ปทุมธานี' },
+        { ko: '사뭇프라칸', en: 'Samut Prakan', th: 'สมุทรปราการ' },
+        { ko: '사뭇사콘', en: 'Samut Sakhon', th: 'สมุทรสาคร' },
+        { ko: '나콘빠톰', en: 'Nakhon Pathom', th: 'นครปฐม' }
+      ] },
+    { id: 'central', short: { ko: '중부', en: 'Central', th: 'กลาง' }, name: { ko: '중부', en: 'Central', th: 'ภาคกลาง' },
+      points: '92,152 126,164 166,150 166,190 176,214 172,246 144,258 116,252 100,228 86,196', lx: 126, ly: 210, dark: true,
+      provinces: [
+        { ko: '아유타야', en: 'Ayutthaya', th: 'พระนครศรีอยุธยา' },
+        { ko: '사라부리', en: 'Saraburi', th: 'สระบุรี' },
+        { ko: '롭부리', en: 'Lopburi', th: 'ลพบุรี' },
+        { ko: '수판부리', en: 'Suphan Buri', th: 'สุพรรณบุรี' },
+        { ko: '깐차나부리', en: 'Kanchanaburi', th: 'กาญจนบุรี' },
+        { ko: '랏차부리', en: 'Ratchaburi', th: 'ราชบุรี' },
+        { ko: '나콘사완', en: 'Nakhon Sawan', th: 'นครสวรรค์' }
+      ] },
+    { id: 'east', short: { ko: '동부', en: 'East', th: 'ตะวันออก' }, name: { ko: '동부', en: 'Eastern', th: 'ภาคตะวันออก' },
+      points: '176,214 198,204 226,212 244,222 232,246 222,272 200,292 176,288 168,270 166,246', lx: 198, ly: 250, dark: true,
+      provinces: [
+        { ko: '촌부리 · 파타야', en: 'Chonburi · Pattaya', th: 'ชลบุรี · พัทยา' },
+        { ko: '라용', en: 'Rayong', th: 'ระยอง' },
+        { ko: '차층사오', en: 'Chachoengsao', th: 'ฉะเชิงเทรา' },
+        { ko: '찬타부리', en: 'Chanthaburi', th: 'จันทบุรี' },
+        { ko: '쁘라찐부리', en: 'Prachinburi', th: 'ปราจีนบุรี' },
+        { ko: '뜨랏', en: 'Trat', th: 'ตราด' }
+      ] },
+    { id: 'north', short: { ko: '북부', en: 'North', th: 'เหนือ' }, name: { ko: '북부', en: 'Northern', th: 'ภาคเหนือ' },
+      points: '92,18 138,12 170,30 178,64 190,92 170,112 166,150 126,164 92,152 68,120 70,78 78,44', lx: 126, ly: 90, dark: false,
+      provinces: [
+        { ko: '치앙마이', en: 'Chiang Mai', th: 'เชียงใหม่' },
+        { ko: '치앙라이', en: 'Chiang Rai', th: 'เชียงราย' },
+        { ko: '람빵', en: 'Lampang', th: 'ลำปาง' },
+        { ko: '핏사눌록', en: 'Phitsanulok', th: 'พิษณุโลก' },
+        { ko: '난', en: 'Nan', th: 'น่าน' },
+        { ko: '파야오', en: 'Phayao', th: 'พะเยา' }
+      ] },
+    { id: 'isan', short: { ko: '이산', en: 'Isan', th: 'อีสาน' }, name: { ko: '동북부 (이산)', en: 'Northeastern (Isan)', th: 'ภาคตะวันออกเฉียงเหนือ (อีสาน)' },
+      points: '190,92 204,100 236,106 268,112 288,136 280,172 258,202 226,212 198,204 176,214 166,190 166,150 170,112', lx: 228, ly: 160, dark: false,
+      provinces: [
+        { ko: '나콘랏차시마 · 코랏', en: 'Nakhon Ratchasima · Korat', th: 'นครราชสีมา · โคราช' },
+        { ko: '콘깬', en: 'Khon Kaen', th: 'ขอนแก่น' },
+        { ko: '우돈타니', en: 'Udon Thani', th: 'อุดรธานี' },
+        { ko: '우본랏차타니', en: 'Ubon Ratchathani', th: 'อุบลราชธานี' },
+        { ko: '부리람', en: 'Buri Ram', th: 'บุรีรัมย์' },
+        { ko: '농카이', en: 'Nong Khai', th: 'หนองคาย' }
+      ] },
+    { id: 'south', short: { ko: '남부', en: 'South', th: 'ใต้' }, name: { ko: '남부', en: 'Southern', th: 'ภาคใต้' },
+      points: '120,282 140,288 166,282 176,288 178,316 168,356 158,398 148,444 136,488 122,506 106,490 106,448 116,404 110,360 104,320 110,284', lx: 140, ly: 392, dark: false,
+      provinces: [
+        { ko: '푸껫', en: 'Phuket', th: 'ภูเก็ต' },
+        { ko: '수랏타니 · 코사무이', en: 'Surat Thani · Koh Samui', th: 'สุราษฎร์ธานี · เกาะสมุย' },
+        { ko: '송클라 · 핫야이', en: 'Songkhla · Hat Yai', th: 'สงขลา · หาดใหญ่' },
+        { ko: '끄라비', en: 'Krabi', th: 'กระบี่' },
+        { ko: '나콘시탐마랏', en: 'Nakhon Si Thammarat', th: 'นครศรีธรรมราช' },
+        { ko: '뜨랑', en: 'Trang', th: 'ตรัง' }
+      ] }
+  ];
+  function wsLangKey() { return LANG === 'KR' ? 'ko' : (LANG === 'TH' ? 'th' : 'en'); }
+  function wsFindRegion(id) {
+    for (var i = 0; i < TH_REGIONS.length; i++) if (TH_REGIONS[i].id === id) return TH_REGIONS[i];
+    return null;
+  }
+  function wsRegionName(reg) { var k = wsLangKey(); return reg.name[k] || reg.name.en; }
+  function wsProvName(pv) { var k = wsLangKey(); return pv[k] || pv.en; }
+  function wsRegionText() {
+    var sel = state.wsRegion || {};
+    if (!sel.region) return state.form.wsRegion || '';
+    var reg = wsFindRegion(sel.region);
+    if (!reg) return state.form.wsRegion || '';
+    var out = wsRegionName(reg);
+    if (sel.province !== '' && sel.province !== null && sel.province !== undefined) {
+      var pv = reg.provinces[Number(sel.province)];
+      if (pv) out += ' — ' + wsProvName(pv);
+    }
+    return out;
+  }
+  function wsMapSvg(activeId) {
+    var k = wsLangKey();
+    var out = '<svg class="rcrm-map-svg" viewBox="0 0 300 520" role="img" aria-label="' + esc(t('ws_map_aria')) + '">';
+    for (var i = 0; i < TH_REGIONS.length; i++) {
+      var r = TH_REGIONS[i];
+      out += '<polygon class="rcrm-map-region' + (r.id === activeId ? ' is-active' : '') + '" data-rcrm-action="ws-region" data-ws-region="' + r.id + '" points="' + r.points + '"><title>' + esc(wsRegionName(r)) + ' · ' + esc(t('ws_map_status')) + '</title></polygon>';
+    }
+    for (var j = 0; j < TH_REGIONS.length; j++) {
+      var q = TH_REGIONS[j];
+      out += '<text class="rcrm-map-lbl' + (q.dark ? ' dark' : '') + '" x="' + q.lx + '" y="' + q.ly + '" pointer-events="none">' + esc(q.short[k] || q.short.en) + '</text>';
+    }
+    out += '<text class="rcrm-map-lbl dark" x="155" y="263" font-size="10" pointer-events="none">★</text>';
+    out += '</svg>';
+    return out;
+  }
+  function wsMapInfoHtml(rid) {
+    var reg = wsFindRegion(rid) || TH_REGIONS[0];
+    var sel = state.wsRegion || {};
+    var selProv = (sel.region === reg.id && sel.province !== '' && sel.province !== null && sel.province !== undefined) ? Number(sel.province) : -1;
+    var h = '<p class="rcrm-map-rname">' + esc(wsRegionName(reg)) + '</p>';
+    h += '<span class="rcrm-map-status">' + esc(t('ws_map_status')) + '</span>';
+    h += '<p class="rcrm-map-plbl">' + esc(t('ws_map_prov_label')) + '</p>';
+    h += '<div class="rcrm-map-provs">';
+    for (var i = 0; i < reg.provinces.length; i++) {
+      h += '<button type="button" class="rcrm-prov-ch' + (i === selProv ? ' is-on' : '') + '" data-rcrm-action="ws-province" data-region="' + reg.id + '" data-prov="' + i + '" aria-pressed="' + (i === selProv ? 'true' : 'false') + '">' + esc(wsProvName(reg.provinces[i])) + '</button>';
+    }
+    h += '</div>';
+    if (sel.region) h += '<button type="button" class="rcrm-map-clear" data-rcrm-action="ws-clear">' + esc(t('ws_map_clear')) + '</button>';
+    return h;
+  }
+  function wsMapHtml() {
+    var active = state.wsMapShow || state.wsRegion.region || 'metro';
+    var h = '<div class="rcrm-map" data-rcrm-map>';
+    h += '<div class="rcrm-map-head"><span class="rcrm-map-title">' + esc(t('ws_map_title')) + '</span></div>';
+    h += '<p class="rcrm-map-hint">' + esc(t('ws_map_hint')) + '</p>';
+    h += '<div class="rcrm-map-grid">' + wsMapSvg(active);
+    h += '<div class="rcrm-map-info" data-rcrm-map-info>' + wsMapInfoHtml(active) + '</div></div>';
+    h += '<p class="rcrm-map-base">★ ' + esc(t('ws_map_base')) + '</p>';
+    h += '</div>';
+    return h;
+  }
+  function wsMapPaint(rid, noHover) {
+    if (!ROOT) return;
+    var box = ROOT.querySelector('[data-rcrm-map-info]');
+    if (box) box.innerHTML = wsMapInfoHtml(rid);
+    var polys = ROOT.querySelectorAll('polygon.rcrm-map-region');
+    var selId = state.wsRegion.region;
+    for (var i = 0; i < polys.length; i++) {
+      var pid = polys[i].getAttribute('data-ws-region');
+      if (pid === rid && !noHover) polys[i].classList.add('is-hover'); else polys[i].classList.remove('is-hover');
+      if (pid === selId) polys[i].classList.add('is-active'); else polys[i].classList.remove('is-active');
+    }
   }
 
   function t(key, vars) {
@@ -733,7 +915,8 @@
     view: 'auth',       // 'auth' | 'success' | 'mypage'
     mode: 'signup',     // 'signup' | 'login'
     method: 'password', // 'password' | 'otp'
-    form: { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing' },
+    form: { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing', wsRegion: '' },
+    wsRegion: { region: '', province: '' }, wsMapShow: '',
     busy: false,
     error: '',
     info: '',
@@ -928,6 +1111,40 @@
     '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-chlabel{margin:12px 0 6px}',
     '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-contact{background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:14px;padding:13px 14px;text-align:left;font-size:12.5px;line-height:1.6;color:var(--rcrm-soft)}',
     '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-contact a{display:inline-block;margin-top:6px;font-weight:800;color:var(--rcrm-primary);text-decoration:underline;text-underline-offset:3px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-perks{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-perks li{display:flex;align-items:flex-start;gap:7px;background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.45}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-perks li span{color:var(--rcrm-primary);font-size:11px;line-height:1.6}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-price{background:var(--rcrm-chip-bg);border:1px solid var(--rcrm-line);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.6;color:var(--rcrm-ink);margin:0}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-ws-price b{display:block;font-size:12px;color:var(--rcrm-primary);margin-bottom:2px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-sheet{width:min(560px,100%)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map{margin:14px 0 4px;background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:16px;padding:12px 12px 10px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-title{font-size:12.5px;font-weight:800;color:var(--rcrm-ink)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-hint{font-size:10.5px;color:var(--rcrm-soft);line-height:1.45;margin:0 0 8px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-grid{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-svg{width:100%;height:auto;display:block;overflow:visible}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region{stroke:rgba(46,42,42,.35);stroke-width:1;cursor:pointer;opacity:.86;transition:opacity .15s,stroke .15s,stroke-width .15s}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region:hover,.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region.is-hover{opacity:1;stroke:#2E2A2A;stroke-width:1.8}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region.is-active{opacity:1;stroke:#2E2A2A;stroke-width:2.4}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="metro"]{fill:#F27D7D}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="central"]{fill:#F7DF67}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="east"]{fill:#7FC6EE}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="north"]{fill:#A382BD}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="isan"]{fill:#D9822B}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-region[data-ws-region="south"]{fill:#E11D74}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-lbl{font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(46,42,42,.5);stroke-width:2.4px;pointer-events:none;font-family:var(--rcrm-display)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-lbl.dark{fill:#2E2A2A;stroke:rgba(255,255,255,.75)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-info{min-width:0}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-rname{font-family:var(--rcrm-display);font-size:15.5px;font-weight:800;line-height:1.3;color:var(--rcrm-ink);margin:0 0 5px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-status{display:inline-block;font-size:10.5px;font-weight:800;color:#B0125A;background:#FDE7F0;border-radius:999px;padding:3px 8px;margin-bottom:8px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-plbl{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--rcrm-soft);margin:0 0 5px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-provs{display:flex;flex-wrap:wrap;gap:5px}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-prov-ch{border:1px solid var(--rcrm-line);background:var(--rcrm-card);border-radius:999px;padding:5px 9px;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--rcrm-ink);line-height:1.25;cursor:pointer;transition:background .15s,border-color .15s,color .15s}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-prov-ch:hover{background:#FFF1F6;border-color:var(--rcrm-primary);color:var(--rcrm-primary)}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-prov-ch.is-on{background:var(--rcrm-primary);border-color:var(--rcrm-primary);color:#fff}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-clear{margin-top:8px;border:0;background:transparent;color:var(--rcrm-soft);font-family:inherit;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:2px;padding:0;cursor:pointer}',
+    '.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-base{margin:8px 0 0;font-size:10.5px;line-height:1.45;color:var(--rcrm-soft)}',
+    '@media (max-width:420px){.rcrm-root[data-rcrm-brand="goeunshop"] .rcrm-map-grid{grid-template-columns:124px 1fr;gap:9px}}',
     '@media (max-width:560px){.rcrm-overlay{align-items:flex-end;padding:0}.rcrm-sheet{width:100%;max-height:92vh;border-radius:22px 22px 0 0}.rcrm-body{--rcrm-pad-x:20px;--rcrm-pad-b:calc(20px + env(safe-area-inset-bottom));padding:24px var(--rcrm-pad-x) var(--rcrm-pad-b)}.rcrm-btn-line,.rcrm-btn-kakao{height:50px}.rcrm-toasts{bottom:84px}}',
     '@media (prefers-reduced-motion:reduce){.rcrm-overlay,.rcrm-sheet,.rcrm-toast,.rcrm-submit,.rcrm-btn-line,.rcrm-btn-kakao,.rcrm-like-btn{transition:none !important}}'
   ].join('\n');
@@ -1018,6 +1235,8 @@
     }
     h += '</div>';
 
+    if (IS_WS) h += wsMapHtml();
+
     h += '<div class="rcrm-social">';
     var lineBtn = '<button type="button" class="rcrm-btn-line' + (LANG === 'KR' ? '' : ' rcrm-primary') + '" data-rcrm-action="oauth" data-provider="line"' + dis + '>' + SVG.line + '<span>' + esc(t('btn_line')) + '</span></button>';
     var kakaoBtn = '<button type="button" class="rcrm-btn-kakao" data-rcrm-action="oauth" data-provider="kakao"' + dis + '>' + SVG.kakao + '<span>' + esc(t('btn_kakao')) + '</span></button>';
@@ -1056,6 +1275,8 @@
           ['beauty', t('ws_type_beauty')],
           ['mixed', t('ws_type_mixed')]
         ], state.form.wsType || 'clothing');
+        f += '<div class="rcrm-field"><label for="rcrm-f-wsRegion">' + esc(t('ws_label_region')) + '</label>' +
+          '<input id="rcrm-f-wsRegion" data-rcrm-field="wsRegion" type="text" value="' + esc(state.form.wsRegion || '') + '" placeholder="' + esc(t('ws_ph_region')) + '" autocomplete="off" spellcheck="false"></div>';
       } else {
         f += fieldHtml('nickname', t('label_nickname'), 'text', state.form.nickname, t('ph_nickname'), 'nickname');
       }
@@ -1168,6 +1389,7 @@
     h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_access_label')) + '</span><b>' + esc(t('ws_access_value')) + '</b></div>';
     if (c.shop_name) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_shop_label')) + '</span><b>' + esc(c.shop_name) + '</b></div>';
     if (c.ws_type) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_type_label')) + '</span><b>' + esc(wsTypeLabel(c.ws_type)) + '</b></div>';
+    if (c.ws_region) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_label_region')) + '</span><b>' + esc(c.ws_region) + '</b></div>';
     h += '</div>';
     h += '<button type="button" class="rcrm-submit" data-rcrm-action="continue">' + esc(t('ws_btn_continue')) + '</button>';
     h += '<button type="button" class="rcrm-link rcrm-center" data-rcrm-action="mypage">' + esc(t('ws_btn_mypage')) + '</button>';
@@ -1201,8 +1423,19 @@
     h += '<div class="rcrm-ws-rows">';
     if (c.shop_name) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_shop_label')) + '</span><b>' + esc(c.shop_name) + '</b></div>';
     h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_type_label')) + '</span><b>' + esc(wsTypeLabel(c.ws_type)) + '</b></div>';
+    if (c.ws_region) h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_label_region')) + '</span><b>' + esc(c.ws_region) + '</b></div>';
     h += '<div class="rcrm-ws-row"><span>' + esc(t('label_identifier')) + '</span><b>' + esc(c.email || c.phone || '—') + '</b></div>';
     h += '</div></section>';
+
+    /* 도매 회원 전용 혜택 · 도매가 안내 */
+    h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_perks')) + '</h3>';
+    h += '<ul class="rcrm-ws-perks">';
+    h += '<li><span aria-hidden="true">✦</span>' + esc(t('ws_perk1')) + '</li>';
+    h += '<li><span aria-hidden="true">✦</span>' + esc(t('ws_perk2')) + '</li>';
+    h += '<li><span aria-hidden="true">✦</span>' + esc(t('ws_perk3')) + '</li>';
+    h += '</ul>';
+    h += '<p class="rcrm-ws-price"><b>' + esc(t('ws_price_guide_label')) + '</b>' + esc(t('ws_contact_hint')) + '</p>';
+    h += '</section>';
 
     /* 입고 알림 설정 — 품목(도매 전용) + 받는 방법 */
     h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_notify')) + '</h3>';
@@ -1349,6 +1582,7 @@
 
   function render(resetScroll) {
     if (!ROOT) return;
+    state.wsMapShow = '';
     var body = qBody();
     if (!body) return;
     if (state.view === 'success') body.innerHTML = renderSuccess();
@@ -1708,6 +1942,9 @@
       locale: LANG,
       shop_name: opts.shopName || null,
       ws_type: opts.wsType || null,
+      ws_region: opts.wsRegion || null,
+      ws_region_code: opts.territoryRegion || null,
+      ws_province_index: (opts.territoryProvince === undefined ? null : opts.territoryProvince),
       partner_status: IS_WS ? 'pending' : null,
       ws_notify_tonbag: !!opts.marketing, ws_notify_brand: !!opts.marketing,
       ws_notify_beauty: !!opts.marketing, ws_notify_shoes: !!opts.marketing,
@@ -1764,6 +2001,7 @@
       var c = demoNewCustomer(db, {
         channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.name || info.nickname,
         shopName: info.shopName, wsType: info.wsType,
+        wsRegion: info.territory, territoryRegion: info.territoryRegion, territoryProvince: info.territoryProvince,
         email: info.email, phone: info.phone, marketing: info.marketing
       });
       db.passwords[c.id] = h;
@@ -1970,6 +2208,9 @@
     if (IS_WS) {
       payload.data.shop_name = info.shopName || null;
       payload.data.ws_type = info.wsType || null;
+      payload.data.ws_region = info.territory || null;
+      payload.data.ws_region_code = info.territoryRegion || null;
+      payload.data.ws_province_index = (info.territoryProvince === undefined ? null : info.territoryProvince);
       payload.data.partner_status = 'pending';
       payload.data.role = 'wholesale';
     }
@@ -2012,6 +2253,9 @@
     if (IS_WS) {
       payload.data.shop_name = info.shopName || null;
       payload.data.ws_type = info.wsType || null;
+      payload.data.ws_region = info.territory || null;
+      payload.data.ws_region_code = info.territoryRegion || null;
+      payload.data.ws_province_index = (info.territoryProvince === undefined ? null : info.territoryProvince);
       payload.data.partner_status = 'pending';
       payload.data.role = 'wholesale';
     }
@@ -2188,7 +2432,9 @@
     state.otpDemoCode = null;
     state.info = '';
     state.error = '';
-    state.form = { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing' };
+    state.form = { nickname: '', identifier: '', password: '', code: '', privacy: false, marketing: false, shopname: '', wsType: 'clothing', wsRegion: '' };
+    state.wsRegion = { region: '', province: '' };
+    state.wsMapShow = '';
     updateTriggers();
     emit('rcrm:logout', {});
     closeModal();
@@ -2297,6 +2543,9 @@
       name: (IS_WS && shop) ? shop : dispNick,
       shopName: IS_WS ? (shop || null) : null,
       wsType: wsType,
+      territory: IS_WS ? (String(f.wsRegion || '').trim() || null) : null,
+      territoryRegion: IS_WS ? (state.wsRegion.region || null) : null,
+      territoryProvince: IS_WS && state.wsRegion.province !== '' && state.wsRegion.province !== null && state.wsRegion.province !== undefined ? Number(state.wsRegion.province) : null,
       password: f.password,
       marketing: !!f.marketing,
       privacy: !!f.privacy,
@@ -2373,6 +2622,7 @@
       c = demoNewCustomer(db, {
         channel: info.email ? 'email' : 'phone', nickname: info.nickname, name: info.name || info.nickname,
         shopName: info.shopName, wsType: info.wsType,
+        wsRegion: info.territory, territoryRegion: info.territoryRegion, territoryProvince: info.territoryProvince,
         email: info.email, phone: info.phone, marketing: info.marketing
       });
       demoSave(db);
@@ -2398,6 +2648,9 @@
       phone: id.type === 'phone' ? id.value : null,
       nickname: nick, name: (IS_WS && shop) ? shop : nick, identifier: id.value,
       shopName: IS_WS ? (shop || null) : null, wsType: IS_WS ? (f.wsType || 'clothing') : null,
+      territory: IS_WS ? (String(f.wsRegion || '').trim() || null) : null,
+      territoryRegion: IS_WS ? (state.wsRegion.region || null) : null,
+      territoryProvince: IS_WS && state.wsRegion.province !== '' && state.wsRegion.province !== null && state.wsRegion.province !== undefined ? Number(state.wsRegion.province) : null,
       marketing: !!f.marketing, privacy: !!f.privacy
     };
     state.busy = true;
@@ -2533,6 +2786,33 @@
       var act = el.getAttribute('data-rcrm-action');
 
       if (act === 'close') { closeModal(); return; }
+      if (act === 'ws-region') {
+        var wr = el.getAttribute('data-ws-region');
+        if (wr) {
+          state.wsRegion = { region: wr, province: '' };
+          state.wsMapShow = '';
+          state.form.wsRegion = wsRegionText();
+          render();
+        }
+        return;
+      }
+      if (act === 'ws-province') {
+        var wr2 = el.getAttribute('data-region');
+        if (wr2) {
+          state.wsRegion = { region: wr2, province: Number(el.getAttribute('data-prov') || 0) };
+          state.wsMapShow = '';
+          state.form.wsRegion = wsRegionText();
+          render();
+        }
+        return;
+      }
+      if (act === 'ws-clear') {
+        state.wsRegion = { region: '', province: '' };
+        state.wsMapShow = '';
+        state.form.wsRegion = '';
+        render();
+        return;
+      }
       if (act === 'lang') {
         var codeMap = { TH: 'th', EN: 'en', KR: 'ko' };
         var want = el.getAttribute('data-rcrm-langcode');
@@ -2541,6 +2821,7 @@
             try { window.setLang(codeMap[want], true); } catch (e1) {}
           }
           LANG = want;
+          if (IS_WS && state.wsRegion.region) state.form.wsRegion = wsRegionText();
           applyLang();
         }
         return;
@@ -2633,6 +2914,28 @@
       var tg = el.getAttribute('data-rcrm-toggle');
       if (tg) { updatePrefs(tg, el.checked); return; }
       onField(e);
+    });
+    ROOT.addEventListener('mouseover', function (e) {
+      if (!IS_WS) return;
+      var tgt = e.target;
+      if (!tgt || !tgt.closest) return;
+      var poly = tgt.closest('polygon.rcrm-map-region');
+      if (!poly) return;
+      var rid = poly.getAttribute('data-ws-region');
+      if (!rid || state.wsMapShow === rid) return;
+      state.wsMapShow = rid;
+      wsMapPaint(rid);
+    });
+    ROOT.addEventListener('mouseout', function (e) {
+      if (!IS_WS) return;
+      var tgt = e.target;
+      if (!tgt || !tgt.closest) return;
+      var poly = tgt.closest('polygon.rcrm-map-region');
+      if (!poly) return;
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest('polygon.rcrm-map-region')) return;
+      state.wsMapShow = '';
+      wsMapPaint(state.wsRegion.region || 'metro', true);
     });
   }
 

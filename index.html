@@ -462,7 +462,7 @@ body.locked{overflow:hidden}
 .gal-tile figcaption em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.86);margin-top:3px;line-height:1.45}
 .gal-big{grid-column:span 2;grid-row:span 2}
 .gal-wide{grid-column:span 2}
-.gal-note{margin-top:20px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:70ch}
+.gal-note{margin-top:20px;font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:none}
 
 /* product photo cards */
 .prod-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
@@ -1432,7 +1432,7 @@ body.ws-member .ws-exit{display:none}
           </figcaption>
         </figure>
       </div>
-      <p class="gal-note"><span data-lang="en" lang="en">These are the actual goods we selected and inspected — clothes, shoes and toys. Every sack that arrives is opened piece by piece, checked and steam-ironed before it goes on a hanger, so you try on clothes the way you would in any shop. Rack layout and stock change with each delivery.</span><span data-lang="th" lang="th">ภาพเหล่านี้คือสินค้าจริงที่เราคัดและตรวจแล้ว ทั้งเสื้อผ้า รองเท้า และของเล่น ทุกถุงที่เข้ามาเราจะเปิดทีละชิ้น ตรวจสอบ และรีดด้วยไอน้ำก่อนแขวนเข้าพร้อม เพื่อให้ลองเสื้อผ้าได้เหมือนร้านทั่วไป การจัดวางและสต็อกอาจเปลี่ยนไปในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">사진은 매입·검수한 실제 상품입니다. 의류·구두·장난감이 함께 들어옵니다. 톤백으로 들어온 옷이라도 전량 하나씩 꺼내 검수하고 스팀 다림질해 옷걸이에 걸어 두니, 어느 매장에서처럼 입어 보고 고르실 수 있습니다. 진열 위치와 재고는 입고 회차에 따라 달라질 수 있습니다.</span></p>
+      <p class="gal-note"><span data-lang="en" lang="en">Actual goods we bought and inspected — even ton-bag clothes are fully checked, steam-ironed and hung. Rack layout and stock vary by delivery.</span><span data-lang="th" lang="th">สินค้าจริงที่เราคัดและตรวจแล้ว เสื้อผ้ายกกระสอบก็ตรวจและรีดไอน้ำก่อนแขวนทุกชิ้น การจัดวางและสต็อกต่างกันในแต่ละรอบสินค้าเข้า</span><span data-lang="ko" lang="ko">매입·검수한 실제 상품이며, 톤백 옷도 전량 검수·스팀 다림질해 옷걸이로 진열합니다. 진열·재고는 입고 회차마다 다릅니다.</span></p>
     </div>
   </section>
 
@@ -2060,139 +2060,6 @@ body.ws-member .ws-exit{display:none}
     </div>
   </section>
 
-  <!-- WHOLESALE -->
-  <section class="sec wholesale" id="wholesale">
-    <div class="wrap">
-      <div class="ws-card">
-        <div id="wsLock">
-          <span class="ws-badge">WHOLESALE · PARTNERS ONLY</span>
-          <h2><span data-lang="en" lang="en">Wholesale partner zone</span><span data-lang="th" lang="th">โซนพาร์ทเนอร์ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너 전용 존</span></h2>
-          <div class="ws-lock-banner">
-            <span class="ws-lock-ico" aria-hidden="true">🔒</span>
-            <p><span data-lang="en" lang="en">Log in as a wholesale member to see wholesale prices and bulk order terms.</span><span data-lang="th" lang="th">เข้าสู่ระบบสมาชิกค้าส่งเพื่อดูราคาส่งและเงื่อนไขการสั่งซื้อจำนวนมาก</span><span data-lang="ko" lang="ko">도매 회원 로그인 시 도매가 및 대량 발주 조건을 확인하실 수 있습니다.</span></p>
-            <button class="btn btn-primary ws-cta" type="button" onclick="openWholesaleAuth('login')">
-              <span data-lang="en" lang="en">Wholesale Login / Join</span><span data-lang="th" lang="th">เข้าสู่ระบบ / สมัครค้าส่ง</span><span data-lang="ko" lang="ko">도매 로그인 / 등록</span>
-            </button>
-          </div>
-          <ul class="ws-perks">
-            <li><span class="ws-perk-k">01</span><b><span data-lang="en" lang="en">Member-only wholesale prices</span><span data-lang="th" lang="th">ราคาส่งเฉพาะสมาชิก</span><span data-lang="ko" lang="ko">도매 회원 전용가 열람</span></b></li>
-            <li><span class="ws-perk-k">02</span><b><span data-lang="en" lang="en">Priority alerts on bulk (ton bag / box) arrivals</span><span data-lang="th" lang="th">แจ้งล่วงหน้าสินค้าเข้าล็อตใหญ่ (กระสอบ/กล่อง)</span><span data-lang="ko" lang="ko">대량(톤백/박스) 입고 우선 알림</span></b></li>
-            <li><span class="ws-perk-k">03</span><b><span data-lang="en" lang="en">Volume discounts · priority allocation</span><span data-lang="th" lang="th">ส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน</span><span data-lang="ko" lang="ko">수량별 추가 할인 · 우선 배정</span></b></li>
-          </ul>
-          <div class="ws-apply-row">
-            <p><span data-lang="en" lang="en">Wholesale &amp; bulk buyers only — register your shop or business name and main product lines to apply.</span><span data-lang="th" lang="th">สำหรับผู้ค้าส่งและผู้ซื้อจำนวนมากเท่านั้น — กรอกชื่อร้านและสินค้าหลักเพื่อสมัคร</span><span data-lang="ko" lang="ko">도매업자·대량구매 사업자 전용입니다. 상호/매장명과 주요 취급 품목을 적어 도매 회원으로 등록해 주세요.</span></p>
-            <button class="btn btn-primary ws-cta" type="button" onclick="openWholesaleAuth('signup')">
-              <span data-lang="en" lang="en">Apply as wholesale partner</span><span data-lang="th" lang="th">สมัครพาร์ทเนอร์ค้าส่ง</span><span data-lang="ko" lang="ko">도매 회원 신청 / 로그인</span>
-            </button>
-          </div>
-          <details class="ws-code-details">
-            <summary><span data-lang="en" lang="en">Have a partner code?</span><span data-lang="th" lang="th">มีรหัสพาร์ทเนอร์?</span><span data-lang="ko" lang="ko">파트너 코드가 있으신가요?</span></summary>
-            <p><span data-lang="en" lang="en">Wholesale prices and the wholesale list are not shown to regular customers. Enter your partner code to see wholesale prices, minimum order quantities and the order list.</span><span data-lang="th" lang="th">ราคาขายส่งและรายการขายส่งไม่แสดงต่อลูกค้าทั่วไป กรอกรหัสพาร์ทเนอร์เพื่อดูราคาขายส่ง จำนวนขั้นต่ำ และรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">도매가와 도매 리스트는 일반 고객에게 공개되지 않습니다. 파트너 코드를 입력하시면 도매가·최소 주문 수량·오더 리스트가 열립니다.</span></p>
-            <form class="ws-form" onsubmit="unlockWholesale(event)">
-              <input id="wsCode" type="text" autocomplete="off" spellcheck="false" placeholder="PARTNER CODE" aria-label="Partner code">
-              <button type="submit"><span data-lang="en" lang="en">Open</span><span data-lang="th" lang="th">เปิด</span><span data-lang="ko" lang="ko">열기</span></button>
-            </form>
-            <p class="ws-err" id="wsErr" hidden><span data-lang="en" lang="en">That code is not right. Please check with us.</span><span data-lang="th" lang="th">รหัสไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span><span data-lang="ko" lang="ko">코드가 맞지 않습니다. 다시 확인해 주세요.</span></p>
-          </details>
-          <p class="ws-note"><span data-lang="en" lang="en">No partner code yet? Wholesale and order enquiries: </span><span data-lang="th" lang="th">ยังไม่มีรหัสพาร์ทเนอร์? สอบถามขายส่งและสั่งซื้อ: </span><span data-lang="ko" lang="ko">아직 파트너 코드가 없으신가요? 도매·오더 문의: </span><a href="mailto:info@regentinter.com">info@regentinter.com</a></p>
-        </div>
-
-        <div id="wsBody" hidden>
-          <div class="ws-member-bar">
-            <span class="ws-badge">WHOLESALE MEMBER · 도매 파트너</span>
-            <p class="ws-member-welcome"><span data-lang="en" lang="en">Wholesale member zone — member-only wholesale prices, bulk (ton bag / box) arrival alerts first and volume discounts · priority allocation.</span><span data-lang="th" lang="th">โซนสมาชิกค้าส่ง — ราคาส่งเฉพาะสมาชิก แจ้งเตือนสินค้าเข้าล็อตใหญ่ก่อนใคร และส่วนลดตามจำนวน · สิทธิ์จัดสรรก่อน</span><span data-lang="ko" lang="ko">도매 회원 전용 구역 — 도매 회원 전용가 열람 · 대량(톤백/박스) 입고 우선 알림 · 수량별 추가 할인 · 우선 배정</span></p>
-          </div>
-          <div class="ws-head">
-            <h2><span data-lang="en" lang="en">Wholesale list</span><span data-lang="th" lang="th">รายการขายส่ง</span><span data-lang="ko" lang="ko">도매 리스트</span></h2>
-            <button class="ws-exit" type="button" onclick="lockWholesale()"><span data-lang="en" lang="en">Close</span><span data-lang="th" lang="th">ปิด</span><span data-lang="ko" lang="ko">닫기</span></button>
-          </div>
-          <p class="ws-note"><span data-lang="en" lang="en">Partner list. Wholesale Price on Inquiry — clothing, cosmetics &amp; supplements, shoes, bags and toys are quoted per item and per quantity. MOQ is the minimum order per line. Both clothing lines are available to partners: bulk sack (ton bag) stock, and individually packed brand apparel ordered by piece.</span><span data-lang="th" lang="th">รายการสำหรับพาร์ทเนอร์ ราคาส่งสอบถามเพิ่มเติม เสื้อผ้า เครื่องสำอางและอาหารเสริม รองเท้า กระเป๋า และของเล่น คิดราคาตามรายการและจำนวน MOQ คือจำนวนสั่งขั้นต่ำต่อรายการ เสื้อผ้ามีสองไลน์ให้พาร์ทเนอร์เลือก คือแบบเหมาถุงใหญ่ และแบบแบรนด์แพ็กแยกชิ้นตามจำนวน</span><span data-lang="ko" lang="ko">파트너 전용 도매 리스트입니다. 파트너 전용 도매가 (별도 문의) — 의류·화장품·건강기능식품·구두·가방·완구 모두 품목과 수량에 맞춰 견적합니다. MOQ는 품목별 최소 주문 수량입니다. 의류는 톤백 대량과 개별 포장 브랜드 의류 두 라인 모두 공급 가능합니다.</span></p>
-          <div class="ws-scroll">
-            <table class="ws-table">
-              <thead><tr>
-                <th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th>
-                <th class="num">MOQ</th>
-                <th class="num"><span data-lang="en" lang="en">Wholesale price</span><span data-lang="th" lang="th">ราคาส่ง</span><span data-lang="ko" lang="ko">도매가</span></th>
-                <th class="num"><span data-lang="en" lang="en">Case pack</span><span data-lang="th" lang="th">บรรจุต่อกล่อง</span><span data-lang="ko" lang="ko">박스 구성</span></th>
-                <th class="num"><span data-lang="en" lang="en">Qty</span><span data-lang="th" lang="th">จำนวน</span><span data-lang="ko" lang="ko">수량</span></th>
-              </tr></thead>
-              <tbody>
-          <tr data-ws-row data-name="Dress" data-moq="30">
-            <td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td>
-            <td class="num">30</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">60 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Blouse" data-moq="30">
-            <td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td>
-            <td class="num">30</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">60 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Shirt" data-moq="40">
-            <td><span data-lang="en" lang="en">Shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ต</span><span data-lang="ko" lang="ko">셔츠</span></td>
-            <td class="num">40</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">60 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="40" step="1" value="40" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Pants (incl. denim)" data-moq="30">
-            <td><span data-lang="en" lang="en">Pants (incl. denim)</span><span data-lang="th" lang="th">กางเกง (รวมยีนส์)</span><span data-lang="ko" lang="ko">팬츠 (데님 포함)</span></td>
-            <td class="num">30</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">40 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Knit / cardigan" data-moq="30">
-            <td><span data-lang="en" lang="en">Knit / cardigan</span><span data-lang="th" lang="th">เสื้อถัก / คาร์ดิแกน</span><span data-lang="ko" lang="ko">니트·가디건</span></td>
-            <td class="num">30</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">60 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="30" step="1" value="30" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Kids tee" data-moq="50">
-            <td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td>
-            <td class="num">50</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">100 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="50" step="1" value="50" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Moisture cream" data-moq="60">
-            <td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td>
-            <td class="num">60</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">120 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="60" step="1" value="60" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-          <tr data-ws-row data-name="Lip tint" data-moq="120">
-            <td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td>
-            <td class="num">120</td>
-            <td class="num"><span data-lang="en" lang="en">On inquiry</span><span data-lang="th" lang="th">สอบถามเพิ่มเติม</span><span data-lang="ko" lang="ko">별도 문의</span></td>
-            <td class="num">240 pcs</td>
-            <td class="ord"><input type="checkbox" aria-label="Order" onchange="wsRefresh()"><input type="number" min="120" step="1" value="120" onchange="wsRefresh()" oninput="wsRefresh()"></td>
-          </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="ws-total">
-            <span><span data-lang="en" lang="en">Selected lines</span><span data-lang="th" lang="th">จำนวนรายการที่เลือก</span><span data-lang="ko" lang="ko">선택 품목</span></span>
-            <strong id="wsTotal">0</strong>
-          </div>
-          <div class="ws-actions">
-            <button class="btn btn-cream ws-copy" type="button" onclick="copyOrder()">
-              <span data-lang="en" lang="en">Copy order list</span><span data-lang="th" lang="th">คัดลอกรายการสั่งซื้อ</span><span data-lang="ko" lang="ko">오더 리스트 복사</span>
-            </button>
-            <a class="btn ws-mail" href="mailto:info@regentinter.com" onclick="emailOrder();return false;">
-              <span data-lang="en" lang="en">Send order to info@regentinter.com</span><span data-lang="th" lang="th">ส่งออเดอร์ไปที่ info@regentinter.com</span><span data-lang="ko" lang="ko">info@regentinter.com으로 오더 보내기</span>
-            </a>
-          </div>
-          <p class="ws-note" id="wsCopyNote" hidden><span data-lang="en" lang="en">Copied. Paste it in a message to us.</span><span data-lang="th" lang="th">คัดลอกแล้ว วางในข้อความถึงเราได้เลย</span><span data-lang="ko" lang="ko">복사했어요. 문의 메시지에 붙여 넣어 주세요.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -2215,7 +2082,7 @@ body.ws-member .ws-exit{display:none}
         <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
         <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">อีเวนต์</span><span data-lang="ko" lang="ko">이벤트</span></a>
         <a href="#streetfood"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
-        <a href="#wholesale"><span data-lang="en" lang="en">Wholesale partners</span><span data-lang="th" lang="th">ขายส่ง</span><span data-lang="ko" lang="ko">도매 파트너</span></a>
+        <a href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partners · Login/Join</span><span data-lang="th" lang="th">พันธมิตรค้าส่ง · เข้าสู่ระบบ/สมัคร</span><span data-lang="ko" lang="ko">도매 파트너 · 로그인/등록</span></a>
         <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
         <a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a>
         <a href="#sns"><span data-lang="en" lang="en">SNS</span><span data-lang="th" lang="th">SNS</span><span data-lang="ko" lang="ko">SNS</span></a>
@@ -2563,16 +2430,8 @@ body.ws-member .ws-exit{display:none}
     if (el) el.click();
   };
   window.syncWholesaleGate = function(){
-    var lock = document.getElementById('wsLock'), body = document.getElementById('wsBody');
-    if (!lock || !body) return;
-    var member = wsMember();
-    var byCode = false;
-    try { byCode = sessionStorage.getItem('gs_ws') === '1'; } catch (e) {}
-    var open = member || byCode;
-    lock.hidden = open;
-    body.hidden = !open;
-    document.body.classList.toggle('ws-member', member);
-    if (open) wsRefresh();
+    /* 본문 도매 섹션은 제거됨 — 로그인한 도매 회원일 때만 상단 마이페이지 칩/드로어 버튼을 보여준다 */
+    document.body.classList.toggle('ws-member', wsMember());
   };
   document.addEventListener('rcrm:ready', window.syncWholesaleGate);
   document.addEventListener('rcrm:login', window.syncWholesaleGate);
@@ -2714,6 +2573,6 @@ body.ws-member .ws-exit{display:none}
     supabaseAnonKey: ''   /* Supabase anon public key */
   };
 </script>
-<script src="regent-crm.js?v=20261218-ws2" defer></script>
+<script src="regent-crm.js?v=20261218-ws4" defer></script>
 </body>
 </html>
