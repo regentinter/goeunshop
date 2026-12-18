@@ -365,6 +365,14 @@ body.nav-open .drawer{transform:translateY(0)}
 .foot-zone:hover{background:var(--yellow);color:#2A2526;transform:translateY(-1px)}
 .foot-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,249,244,.55)}
 .foot-bottom span{letter-spacing:.02em}
+.foot-legal{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 18px;padding-bottom:20px;font-size:12.5px;line-height:1.65;color:rgba(255,249,244,.72)}
+.foot-legal .fl-k{color:rgba(247,223,103,.85);font-weight:700;font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
+.foot-legal .fl-v{min-width:0;overflow-wrap:anywhere}
+.foot-legal strong{color:#fff9f4;font-weight:700;letter-spacing:.01em}
+.foot-legal a{color:var(--yellow);font-weight:700}
+.foot-legal a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-legal .fl-note{display:block;font-size:11.5px;line-height:1.55;color:rgba(255,249,244,.48);margin-top:1px}
+@media (max-width:720px){.foot-legal{grid-template-columns:1fr;gap:2px;padding-bottom:20px}.foot-legal .fl-k{white-space:normal;margin-top:9px}.foot-legal .fl-v{margin-bottom:2px}}
 
 /* mobile CTA */
 .mobile-cta{display:none}
@@ -2011,6 +2019,18 @@ body.ws-member .ws-exit{display:none}
       <p style="margin-top:6px"><a class="outlink" href="https://www.regentinter.com" target="_blank" rel="noopener">www.regentinter.com</a></p>
       <p style="margin-top:16px"><a class="foot-zone" href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></a></p>
     </div>
+  </div>
+  <div class="wrap foot-legal" aria-label="Operating company information">
+    <div class="fl-k"><span data-lang="en" lang="en">Operator</span><span data-lang="th" lang="th">ผู้ประกอบการ</span><span data-lang="ko" lang="ko">운영 법인</span></div>
+    <div class="fl-v"><strong>REGENT INTERNATIONAL COMPANY LIMITED</strong></div>
+    <div class="fl-k"><span data-lang="en" lang="en">Managing Director</span><span data-lang="th" lang="th">กรรมการผู้จัดการ</span><span data-lang="ko" lang="ko">대표이사</span></div>
+    <div class="fl-v">Gornrawan Khemkaw</div>
+    <div class="fl-k"><span data-lang="en" lang="en">Registration No.</span><span data-lang="th" lang="th">เลขทะเบียนนิติบุคคล</span><span data-lang="ko" lang="ko">사업자등록번호</span></div>
+    <div class="fl-v">0105566099580</div>
+    <div class="fl-k"><span data-lang="en" lang="en">Registered office</span><span data-lang="th" lang="th">ที่ตั้งสำนักงานใหญ่</span><span data-lang="ko" lang="ko">본점 주소</span></div>
+    <div class="fl-v">382 Nice 1 Building 4F (4C), Ratchadaphisek Rd., Sam Sen Nok, Huai Khwang, Bangkok<span class="fl-note"><span data-lang="en" lang="en">Registered address of the operating company — not the Goeunshop store location.</span><span data-lang="th" lang="th">ที่อยู่จดทะเบียนของนิติบุคคลผู้ประกอบการ ไม่ใช่ที่ตั้งร้านโกอึนช้อป</span><span data-lang="ko" lang="ko">운영 법인 등록 주소이며, 고은이네 매장 위치가 아닙니다.</span></span></div>
+    <div class="fl-k"><span data-lang="en" lang="en">Email</span><span data-lang="th" lang="th">อีเมล</span><span data-lang="ko" lang="ko">이메일</span></div>
+    <div class="fl-v"><a href="mailto:info@regentinter.com">info@regentinter.com</a></div>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 Goeunshop</span>
