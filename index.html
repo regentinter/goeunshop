@@ -145,7 +145,7 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
 .main-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:3px;background:var(--magenta);transition:right .25s ease}
 .main-nav a:hover::after,.main-nav a:focus-visible::after{right:0}
-.lang{display:flex;align-items:center;border:1.6px solid var(--magenta);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
+.lang{display:flex;align-items:center;height:32px;border:1.6px solid var(--magenta);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
 .lang button{
   border:0;background:transparent;border-radius:999px;
   font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;letter-spacing:.03em;
@@ -154,11 +154,12 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .lang button:hover{background:rgba(225,29,116,.10);color:var(--magenta)}
 .lang button.active,.lang button.active:hover{background:var(--magenta);color:#fff}
 .hdr-cta{
-  border:0;border-radius:999px;background:var(--magenta);color:#fff;
-  font-weight:800;font-size:14px;padding:11px 18px;white-space:nowrap;
-  box-shadow:0 6px 16px rgba(225,29,116,.28);transition:transform .18s,box-shadow .18s;
+  display:inline-flex;align-items:center;justify-content:center;height:32px;
+  border:0;border-radius:999px;background:#7C3AED;color:#fff;
+  font-weight:800;font-size:14px;line-height:1;padding:0 16px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(124,58,237,.28);transition:transform .18s,box-shadow .18s,background .18s;
 }
-.hdr-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(225,29,116,.34)}
+.hdr-cta:hover{background:#6D28D9;transform:translateY(-2px);box-shadow:0 10px 22px rgba(124,58,237,.34)}
 .hdr-login{
   display:none;align-items:center;gap:6px;flex:0 0 auto;
   border:1.6px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
