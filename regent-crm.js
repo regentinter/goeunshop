@@ -96,6 +96,7 @@
       benefit_notify: '신상품·이벤트 알림',
       btn_line: 'LINE으로 바로 가입·로그인',
       btn_kakao: '카카오로 바로 가입·로그인',
+      btn_kakao_alt: '카카오로 계속하기',
       social_consent_note: 'LINE·카카오로 계속하면 개인정보 수집·이용에 동의하는 것으로 봅니다.',
       or_continue: '또는 이메일·전화번호로 계속하기',
       tab_signup: '회원가입',
@@ -105,7 +106,7 @@
       label_nickname: '닉네임',
       ph_nickname: '불러드릴 이름',
       label_identifier: '이메일 또는 전화번호',
-      ph_identifier: 'name@email.com 또는 08x-xxx-xxxx',
+      ph_identifier: 'name@email.com 또는 010-1234-5678',
       label_password: '비밀번호',
       ph_password_signup: '6자 이상',
       ph_password_login: '비밀번호 입력',
@@ -205,6 +206,7 @@
       benefit_notify: 'New arrival & event alerts',
       btn_line: 'Continue with LINE',
       btn_kakao: 'Continue with Kakao',
+      btn_kakao_alt: 'Continue with Kakao',
       social_consent_note: 'By continuing with LINE or Kakao, you agree to the collection and use of your personal information.',
       or_continue: 'or continue with email / phone',
       tab_signup: 'Sign up',
@@ -214,7 +216,7 @@
       label_nickname: 'Nickname',
       ph_nickname: 'What should we call you?',
       label_identifier: 'Email or phone number',
-      ph_identifier: 'name@email.com or 08x-xxx-xxxx',
+      ph_identifier: 'name@email.com or +66 / +82 phone',
       label_password: 'Password',
       ph_password_signup: 'At least 6 characters',
       ph_password_login: 'Enter your password',
@@ -314,6 +316,7 @@
       benefit_notify: 'แจ้งเตือนสินค้าใหม่·อีเวนต์',
       btn_line: 'ดำเนินการต่อด้วย LINE',
       btn_kakao: 'ดำเนินการต่อด้วย Kakao',
+      btn_kakao_alt: 'หรือดำเนินการต่อด้วย Kakao',
       social_consent_note: 'การดำเนินการต่อด้วย LINE หรือ Kakao ถือว่ายินยอมให้เก็บและใช้ข้อมูลส่วนบุคคล',
       or_continue: 'หรือดำเนินการต่อด้วยอีเมล / เบอร์โทร',
       tab_signup: 'สมัครสมาชิก',
@@ -598,8 +601,8 @@
    * ------------------------------------------------------------------ */
   var CSS_TEXT = [
     'html.rcrm-root-html{scroll-behavior:smooth}',
-    '.rcrm-root{--rcrm-primary:#E11D74;--rcrm-accent:#F7DF67;--rcrm-chip-bg:#FFF6DA;--rcrm-ink:#2E2A2A;--rcrm-soft:#6B605E;--rcrm-bg:#FFF9F4;--rcrm-card:#ffffff;--rcrm-line:rgba(46,42,42,.14);--rcrm-radius:22px;--rcrm-font:Pretendard,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rcrm-display:"Baloo 2",Pretendard,"Noto Sans Thai",system-ui,sans-serif;color:var(--rcrm-ink);font-family:var(--rcrm-font);line-height:1.5;text-align:left}',
-    '.rcrm-root[data-rcrm-brand="iamregent"]{--rcrm-primary:#3b6dfc;--rcrm-accent:#fdc121;--rcrm-chip-bg:#EEF3FF;--rcrm-ink:#1f2328;--rcrm-soft:#5a6069;--rcrm-bg:#ffffff;--rcrm-line:rgba(31,35,40,.14);--rcrm-radius:18px}',
+    '.rcrm-root{--rcrm-primary:#E11D74;--rcrm-primary-soft:rgba(225,29,116,.10);--rcrm-accent:#F7DF67;--rcrm-chip-bg:#FFF6DA;--rcrm-ink:#2E2A2A;--rcrm-soft:#6B605E;--rcrm-bg:#FFF9F4;--rcrm-card:#ffffff;--rcrm-line:rgba(46,42,42,.14);--rcrm-radius:22px;--rcrm-font:Pretendard,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rcrm-display:"Baloo 2",Pretendard,"Noto Sans Thai",system-ui,sans-serif;color:var(--rcrm-ink);font-family:var(--rcrm-font);line-height:1.5;text-align:left}',
+    '.rcrm-root[data-rcrm-brand="iamregent"]{--rcrm-primary:#3b6dfc;--rcrm-primary-soft:#EEF3FF;--rcrm-accent:#fdc121;--rcrm-chip-bg:#EEF3FF;--rcrm-ink:#1f2328;--rcrm-soft:#5a6069;--rcrm-bg:#ffffff;--rcrm-line:rgba(31,35,40,.14);--rcrm-radius:18px}',
     '.rcrm-root *,.rcrm-root *::before,.rcrm-root *::after{box-sizing:border-box}',
     '.rcrm-root button{font-family:inherit;cursor:pointer}',
     'body.rcrm-locked{overflow:hidden}',
@@ -623,8 +626,9 @@
     '.rcrm-details[open] summary::after{content:" \\25B4"}',
     '.rcrm-details .rcrm-fine{margin:2px 0 4px}',
     '.rcrm-langs{display:flex;justify-content:flex-end;gap:4px;margin:-8px 44px 4px 0}',
-    '.rcrm-langs button{border:1px solid var(--rcrm-line);background:var(--rcrm-card);border-radius:999px;font-family:var(--rcrm-display);font-weight:800;font-size:11.5px;padding:4px 10px;color:var(--rcrm-soft);line-height:1.2}',
-    '.rcrm-langs button.active{background:var(--rcrm-ink);border-color:var(--rcrm-ink);color:#fff}',
+    '.rcrm-langs button{border:1px solid var(--rcrm-line);background:var(--rcrm-card);border-radius:999px;font-family:var(--rcrm-display);font-weight:800;font-size:11.5px;padding:4px 10px;color:var(--rcrm-soft);line-height:1.2;transition:background .15s ease,color .15s ease,border-color .15s ease}',
+    '.rcrm-langs button:hover{background:var(--rcrm-primary-soft);border-color:var(--rcrm-primary);color:var(--rcrm-primary)}',
+    '.rcrm-langs button.active,.rcrm-langs button.active:hover{background:var(--rcrm-primary);border-color:var(--rcrm-primary);color:#fff}',
     '.rcrm-eyebrow{display:inline-block;font-family:var(--rcrm-display);font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--rcrm-primary);background:var(--rcrm-chip-bg);border-radius:999px;padding:5px 11px;line-height:1.2}',
     '.rcrm-root h2{font-family:var(--rcrm-display);font-size:clamp(21px,4.6vw,25px);font-weight:800;line-height:1.32;letter-spacing:-.01em;margin:10px 40px 14px 0;text-wrap:balance;color:var(--rcrm-ink)}',
     '.rcrm-root[data-rcrm-lang="TH"] h2{line-height:1.5;letter-spacing:0}',
@@ -632,6 +636,12 @@
     '.rcrm-benefits li{display:inline-flex;align-items:center;gap:5px;background:var(--rcrm-card);border:1px solid var(--rcrm-line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.35}',
     '.rcrm-benefits .rcrm-dot{color:var(--rcrm-primary);font-size:11px;line-height:1}',
     '.rcrm-social{display:flex;flex-direction:column;gap:9px;margin-top:18px}',
+    '.rcrm-social-row{display:flex;gap:8px}',
+    '.rcrm-social-row .rcrm-btn-line,.rcrm-social-row .rcrm-btn-kakao{flex:1 1 0;min-width:0;font-size:14px;padding:0 8px}',
+    '.rcrm-btn-line.rcrm-primary{height:56px;font-size:16.5px;box-shadow:0 12px 26px -16px rgba(6,199,85,.95)}',
+    '.rcrm-alt{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;border:1px solid var(--rcrm-line);border-radius:13px;background:var(--rcrm-card);color:var(--rcrm-ink);font-size:13.5px;font-weight:800;padding:0 12px;cursor:pointer}',
+    '.rcrm-alt:hover{background:var(--rcrm-chip-bg)}',
+    '.rcrm-alt svg{width:17px;height:17px;flex:0 0 auto}',
     '.rcrm-btn-line,.rcrm-btn-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:14px;font-size:15.5px;font-weight:800;padding:0 14px;transition:transform .15s,filter .15s}',
     '.rcrm-btn-line{background:#06C755;color:#fff}',
     '.rcrm-btn-kakao{background:#FEE500;color:#191600}',
@@ -811,8 +821,16 @@
     h += '</div>';
 
     h += '<div class="rcrm-social">';
-    h += '<button type="button" class="rcrm-btn-line" data-rcrm-action="oauth" data-provider="line"' + dis + '>' + SVG.line + '<span>' + esc(t('btn_line')) + '</span></button>';
-    h += '<button type="button" class="rcrm-btn-kakao" data-rcrm-action="oauth" data-provider="kakao"' + dis + '>' + SVG.kakao + '<span>' + esc(t('btn_kakao')) + '</span></button>';
+    var lineBtn = '<button type="button" class="rcrm-btn-line' + (LANG === 'KR' ? '' : ' rcrm-primary') + '" data-rcrm-action="oauth" data-provider="line"' + dis + '>' + SVG.line + '<span>' + esc(t('btn_line')) + '</span></button>';
+    var kakaoBtn = '<button type="button" class="rcrm-btn-kakao" data-rcrm-action="oauth" data-provider="kakao"' + dis + '>' + SVG.kakao + '<span>' + esc(t('btn_kakao')) + '</span></button>';
+    if (LANG === 'KR') {
+      /* 한국: 카카오·LINE 나란히 1순위 */
+      h += '<div class="rcrm-social-row">' + kakaoBtn + lineBtn + '</div>';
+    } else {
+      /* 태국·영어: LINE 이 1순위, 카카오는 보조 */
+      h += lineBtn;
+      h += '<button type="button" class="rcrm-alt" data-rcrm-action="oauth" data-provider="kakao"' + dis + '>' + SVG.kakao + '<span>' + esc(t('btn_kakao_alt')) + '</span></button>';
+    }
     h += '<p class="rcrm-social-note">' + esc(t('social_consent_note')) + '</p>';
     h += '</div>';
 
@@ -1329,7 +1347,7 @@
       return { raw: s, ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e), type: 'email', value: e };
     }
     var digits = s.replace(/[^\d+]/g, '');
-    if (digits.charAt(0) === '0') digits = '+66' + digits.slice(1);
+    if (digits.charAt(0) === '0') digits = (LANG === 'KR' ? '+82' : '+66') + digits.slice(1);
     else if (digits.charAt(0) !== '+' && digits.length >= 9) digits = '+' + digits;
     return { raw: s, ok: /^\+?\d{8,15}$/.test(digits), type: 'phone', value: digits };
   }
