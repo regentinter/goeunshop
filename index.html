@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027</title>
-<meta name="description" content="Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics &amp; Korean street food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com.">
-<meta name="keywords" content="Goeunshop, 고은이네, Bangkok warehouse outlet, Bangkok outlet store, Korean clothing Bangkok, K-beauty cosmetics, Korean street food, 창고형 아웃렛, 방콕 창고 매장">
+<meta name="description" content="Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics &amp; K-Street Food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com.">
+<meta name="keywords" content="Goeunshop, 고은이네, Bangkok warehouse outlet, Bangkok outlet store, Korean clothing Bangkok, K-beauty cosmetics, K-Street Food, 창고형 아웃렛, 방콕 창고 매장">
 <link rel="canonical" href="https://www.goeunshop.com/">
 <meta name="theme-color" content="#E11D74">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고은이네 Goeunshop">
 <meta property="og:title" content="고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027">
-<meta property="og:description" content="Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics and Korean street food under one roof in Bangkok. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
+<meta property="og:description" content="Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics and K-Street Food under one roof in Bangkok. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
 <meta property="og:url" content="https://www.goeunshop.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="th_TH">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="고은이네 Goeunshop — Bangkok warehouse outlet store for the whole family">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027">
-<meta name="twitter:description" content="One warehouse outlet store for the whole family in Bangkok. Korean-brand clothing, shoes, bags, cosmetics &amp; street food. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
+<meta name="twitter:description" content="One warehouse outlet store for the whole family in Bangkok. Korean-brand clothing, shoes, bags, cosmetics &amp; K-Street Food. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
 <meta name="twitter:image" content="https://www.goeunshop.com/og-image.jpg">
 
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -139,8 +139,14 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 }
 .site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
-.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand{display:flex;align-items:center;flex:0 0 auto;gap:13px}
 .brand img{height:48px;width:auto;max-width:100%;display:block}
+.brand-name{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1;flex:0 0 auto}
+.brand-en{font-family:'AmazonLatin','Plus Jakarta Sans','Baloo 2',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.brand-sep{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;line-height:1;color:var(--magenta);transform:translateY(-1px)}
+.brand-ko{font-family:'Pretendard','Pretendard Variable','Noto Sans Thai',sans-serif;font-weight:600;font-size:18.5px;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+html[data-lang-active] .brand-en{font-family:'AmazonLatin','Plus Jakarta Sans','Baloo 2','Noto Sans Thai',sans-serif}
+html[data-lang-active] .brand-ko{font-family:'Pretendard','Pretendard Variable','Noto Sans Thai',sans-serif}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
 .main-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:3px;background:var(--magenta);transition:right .25s ease}
@@ -675,7 +681,11 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
+  .brand{gap:10px}
   .brand img{height:44px}
+  .brand-en{font-size:18.5px}
+  .brand-sep{font-size:17px}
+  .brand-ko{font-size:16.5px}
   .main-nav{gap:16px}
   .main-nav a{font-size:14px}
 }
@@ -683,12 +693,24 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .main-nav{gap:13px}
   .main-nav a{font-size:13.5px}
   .hero-grid{gap:36px}
+  .brand{gap:7px}
   .brand img{height:40px}
+  .brand-name{gap:4px}
+  .brand-en{font-size:15.5px}
+  .brand-sep{font-size:14px}
+  .brand-ko{font-size:13.5px}
   .brand .bt small{display:none}
 }
 @media (min-width:961px) and (max-width:1180px){
   .hdr-login{padding:10px 11px}
   .hdr-login [data-rcrm-trigger-label]{display:none}
+}
+@media (max-width:1024px){
+  .hdr{gap:16px}
+  .brand-name{gap:3px}
+  .brand-en{font-size:14px}
+  .brand-sep{font-size:12.5px}
+  .brand-ko{font-size:12.5px}
 }
 @media (max-width:960px){
   :root{--hdr:64px}
@@ -730,8 +752,12 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .hdr-login [data-rcrm-trigger-label]{display:none}
   .prep h2{font-size:clamp(21px,6.5vw,28px)}
   .hdr{gap:10px}
-  .brand{gap:8px}
-  .brand img{height:36px}
+  .brand{gap:6px}
+  .brand img{height:30px}
+  .brand-name{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+  .brand-en{font-size:12px;letter-spacing:-.01em}
+  .brand-sep{display:none}
+  .brand-ko{font-size:10.5px;letter-spacing:-.01em;line-height:1.1}
   .brand .bt b{font-size:18px}
   .lang{padding:2px;gap:1px}
   .lang button{padding:6px 8px;font-size:12px}
@@ -762,6 +788,15 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .code-box{padding:16px}
   .modal-card{padding:30px 22px 24px}
   .foot-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:400px){
+  .hdr{gap:7px}
+  .brand{gap:5px}
+  .brand img{height:27px}
+  .brand-en{font-size:11px}
+  .brand-ko{font-size:10px}
+  .lang button{padding:6px 7px}
+  .nav-toggle{width:38px;height:38px}
 }
 
 /* ============================================================
@@ -940,13 +975,14 @@ body.ws-member .ws-exit{display:none}
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png" alt="고은이네 Goeunshop" width="1159" height="293">
+      <span class="brand-name"><span class="brand-en">Goeunshop</span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-ko">고은이네</span></span>
     </a>
 
     <nav class="main-nav" aria-label="Main">
       <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
       <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
       <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">อีเวนต์</span><span data-lang="ko" lang="ko">이벤트</span></a>
-      <a href="#streetfood"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
+      <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
       <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
     </nav>
 
@@ -965,7 +1001,7 @@ body.ws-member .ws-exit{display:none}
     <a href="#gallery" onclick="closeNav()"><span data-lang="en" lang="en">Real store photos</span><span data-lang="th" lang="th">ภาพจริงในร้าน</span><span data-lang="ko" lang="ko">실제 사진</span></a>
     <a href="#arrivals" onclick="closeNav()"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></a>
     <a href="#events" onclick="closeNav()"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></a>
-    <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">Korean Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식 메뉴</span></a>
+    <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">K-Street Food menu</span><span data-lang="th" lang="th">เมนู K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식 메뉴</span></a>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
       <span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
     </button>
@@ -1014,8 +1050,8 @@ body.ws-member .ws-exit{display:none}
         </h1>
 
         <p class="lede">
-          <span data-lang="en" lang="en">Women's, kids' and men's clothing, shoes, bags, kids' toys, cosmetics and Korean street food — all under one roof in Bangkok. Genuine Korean products at warehouse prices, so a family day out fits in one shopping cart.</span>
-          <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง เด็ก และผู้ชาย รองเท้า กระเป๋า ของเล่นเด็ก เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ สินค้าเกาหลีของแท้ในราคาโกดัง ช้อปวันเดียวได้ครบทั้งบ้าน</span>
+          <span data-lang="en" lang="en">Women's, kids' and men's clothing, shoes, bags, kids' toys, cosmetics and K-Street Food — all under one roof in Bangkok. Genuine Korean products at warehouse prices, so a family day out fits in one shopping cart.</span>
+          <span data-lang="th" lang="th">เสื้อผ้าผู้หญิง เด็ก และผู้ชาย รองเท้า กระเป๋า ของเล่นเด็ก เครื่องสำอาง และ K-Street Food รวมไว้ในที่เดียวในกรุงเทพฯ สินค้าเกาหลีของแท้ในราคาโกดัง ช้อปวันเดียวได้ครบทั้งบ้าน</span>
           <span data-lang="ko" lang="ko">의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 어린이 장난감, 한국 길거리 음식까지 방콕에서 한자리에서. 한국 정품을 창고형 가격으로 만나보세요. 온 가족이 나들이하듯 장을 보고 오는 매장입니다.</span>
         </p>
 
@@ -1032,7 +1068,7 @@ body.ws-member .ws-exit{display:none}
           <li><span data-lang="en" lang="en">Apparel (Men, Women, Kids)</span><span data-lang="th" lang="th">เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span data-lang="ko" lang="ko">의류 (남성, 여성, 아동)</span></li>
           <li><span data-lang="en" lang="en">Goods (Bags, Shoes, Accessories)</span><span data-lang="th" lang="th">สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span data-lang="ko" lang="ko">잡화 (가방, 구두, 액세서리)</span></li>
           <li><span data-lang="en" lang="en">Cosmetics · Supplements</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span data-lang="ko" lang="ko">화장품 · 건강기능식품</span></li>
-          <li><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></li>
+          <li><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></li>
           <li><span data-lang="en" lang="en">Kids' Toys</span><span data-lang="th" lang="th">ของเล่นเด็ก</span><span data-lang="ko" lang="ko">어린이 장난감</span></li>
         </ul>
       </div>
@@ -1050,18 +1086,18 @@ body.ws-member .ws-exit{display:none}
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" data-lang="en">
       <div class="ticker-set">
-        <span>Apparel (Men, Women, Kids)</span><span class="star">★</span><span>Goods (Bags, Shoes, Accessories)</span><span class="star">★</span><span>Cosmetics · Supplements</span><span class="star">★</span><span>Korean Street Food</span><span class="star">★</span><span>Kids' Toys</span><span class="star">★</span><span>Authentic Korean</span><span class="star">★</span><span>Grand Open 2027.03</span><span class="star">★</span>
+        <span>Apparel (Men, Women, Kids)</span><span class="star">★</span><span>Goods (Bags, Shoes, Accessories)</span><span class="star">★</span><span>Cosmetics · Supplements</span><span class="star">★</span><span>K-Street Food</span><span class="star">★</span><span>Kids' Toys</span><span class="star">★</span><span>Authentic Korean</span><span class="star">★</span><span>Grand Open 2027.03</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>Apparel (Men, Women, Kids)</span><span class="star">★</span><span>Goods (Bags, Shoes, Accessories)</span><span class="star">★</span><span>Cosmetics · Supplements</span><span class="star">★</span><span>Korean Street Food</span><span class="star">★</span><span>Kids' Toys</span><span class="star">★</span><span>Authentic Korean</span><span class="star">★</span><span>Grand Open 2027.03</span><span class="star">★</span>
+        <span>Apparel (Men, Women, Kids)</span><span class="star">★</span><span>Goods (Bags, Shoes, Accessories)</span><span class="star">★</span><span>Cosmetics · Supplements</span><span class="star">★</span><span>K-Street Food</span><span class="star">★</span><span>Kids' Toys</span><span class="star">★</span><span>Authentic Korean</span><span class="star">★</span><span>Grand Open 2027.03</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="th" lang="th">
       <div class="ticker-set">
-        <span>เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span class="star">★</span><span>สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span class="star">★</span><span>เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span><span>ของเล่นเด็ก</span><span class="star">★</span><span>ของแท้จากเกาหลี</span><span class="star">★</span><span>แกรนด์โอเพน 2027.03</span><span class="star">★</span>
+        <span>เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span class="star">★</span><span>สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span class="star">★</span><span>เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span class="star">★</span><span>K-Street Food</span><span class="star">★</span><span>ของเล่นเด็ก</span><span class="star">★</span><span>ของแท้จากเกาหลี</span><span class="star">★</span><span>แกรนด์โอเพน 2027.03</span><span class="star">★</span>
       </div>
       <div class="ticker-set">
-        <span>เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span class="star">★</span><span>สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span class="star">★</span><span>เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span class="star">★</span><span>สตรีทฟู้ดเกาหลี</span><span class="star">★</span><span>ของเล่นเด็ก</span><span class="star">★</span><span>ของแท้จากเกาหลี</span><span class="star">★</span><span>แกรนด์โอเพน 2027.03</span><span class="star">★</span>
+        <span>เสื้อผ้า (ชาย, หญิง, เด็ก)</span><span class="star">★</span><span>สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span class="star">★</span><span>เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span class="star">★</span><span>K-Street Food</span><span class="star">★</span><span>ของเล่นเด็ก</span><span class="star">★</span><span>ของแท้จากเกาหลี</span><span class="star">★</span><span>แกรนด์โอเพน 2027.03</span><span class="star">★</span>
       </div>
     </div>
     <div class="ticker-track" data-lang="ko" lang="ko">
@@ -1236,11 +1272,11 @@ body.ws-member .ws-exit{display:none}
             <span class="cat-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5 19.5 4.5"/><circle cx="8" cy="16" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="16" cy="8" r="2.6"/></svg>
             </span>
-            <span class="cat-badge" style="--c:#D9822B"><span data-lang="en" lang="en">KOREAN STREET FOOD</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
+            <span class="cat-badge" style="--c:#D9822B"><span data-lang="en" lang="en">K-STREET FOOD</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
           </div>
           <h3>
-            <span data-lang="en" lang="en">Korean street food</span>
-            <span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span>
+            <span data-lang="en" lang="en">K-Street Food</span>
+            <span data-lang="th" lang="th">K-Street Food</span>
             <span data-lang="ko" lang="ko">한국 길거리 음식</span>
           </h3>
           <p>
@@ -1522,7 +1558,7 @@ body.ws-member .ws-exit{display:none}
           </div>
         </div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Product categories"><button class="tab active" type="button" role="tab" data-tab="women" aria-selected="true" onclick="switchTab('women')"><span data-lang="en" lang="en">Apparel (Women)</span><span data-lang="th" lang="th">เสื้อผ้า (หญิง)</span><span data-lang="ko" lang="ko">의류 (여성)</span></button><button class="tab" type="button" role="tab" data-tab="kidsmen" aria-selected="false" onclick="switchTab('kidsmen')"><span data-lang="en" lang="en">Apparel (Men · Kids)</span><span data-lang="th" lang="th">เสื้อผ้า (ชาย · เด็ก)</span><span data-lang="ko" lang="ko">의류 (남성 · 아동)</span></button><button class="tab" type="button" role="tab" data-tab="goods" aria-selected="false" onclick="switchTab('goods')"><span data-lang="en" lang="en">Goods (Bags · Shoes · Accessories)</span><span data-lang="th" lang="th">สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span data-lang="ko" lang="ko">잡화 (가방 · 구두 · 액세서리)</span></button><button class="tab" type="button" role="tab" data-tab="beauty" aria-selected="false" onclick="switchTab('beauty')"><span data-lang="en" lang="en">Cosmetics · Supplements</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span data-lang="ko" lang="ko">화장품 · 건강기능식품</span></button><button class="tab" type="button" role="tab" data-tab="food" aria-selected="false" onclick="switchTab('food')"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></button><button class="tab" type="button" role="tab" data-tab="toys" aria-selected="false" onclick="switchTab('toys')"><span data-lang="en" lang="en">Kids' Toys</span><span data-lang="th" lang="th">ของเล่นเด็ก</span><span data-lang="ko" lang="ko">어린이 장난감</span></button></div>
+      <div class="tabs" role="tablist" aria-label="Product categories"><button class="tab active" type="button" role="tab" data-tab="women" aria-selected="true" onclick="switchTab('women')"><span data-lang="en" lang="en">Apparel (Women)</span><span data-lang="th" lang="th">เสื้อผ้า (หญิง)</span><span data-lang="ko" lang="ko">의류 (여성)</span></button><button class="tab" type="button" role="tab" data-tab="kidsmen" aria-selected="false" onclick="switchTab('kidsmen')"><span data-lang="en" lang="en">Apparel (Men · Kids)</span><span data-lang="th" lang="th">เสื้อผ้า (ชาย · เด็ก)</span><span data-lang="ko" lang="ko">의류 (남성 · 아동)</span></button><button class="tab" type="button" role="tab" data-tab="goods" aria-selected="false" onclick="switchTab('goods')"><span data-lang="en" lang="en">Goods (Bags · Shoes · Accessories)</span><span data-lang="th" lang="th">สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ)</span><span data-lang="ko" lang="ko">잡화 (가방 · 구두 · 액세서리)</span></button><button class="tab" type="button" role="tab" data-tab="beauty" aria-selected="false" onclick="switchTab('beauty')"><span data-lang="en" lang="en">Cosmetics · Supplements</span><span data-lang="th" lang="th">เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ</span><span data-lang="ko" lang="ko">화장품 · 건강기능식품</span></button><button class="tab" type="button" role="tab" data-tab="food" aria-selected="false" onclick="switchTab('food')"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></button><button class="tab" type="button" role="tab" data-tab="toys" aria-selected="false" onclick="switchTab('toys')"><span data-lang="en" lang="en">Kids' Toys</span><span data-lang="th" lang="th">ของเล่นเด็ก</span><span data-lang="ko" lang="ko">어린이 장난감</span></button></div>
       <div class="price-panel" data-panel="women"><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Price</span><span data-lang="th" lang="th">ราคาขาย</span><span data-lang="ko" lang="ko">판매가</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Dress</span><span data-lang="th" lang="th">เดรส</span><span data-lang="ko" lang="ko">원피스</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Blouse</span><span data-lang="th" lang="th">เสื้อเบลาส์</span><span data-lang="ko" lang="ko">블라우스</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ต</span><span data-lang="ko" lang="ko">셔츠</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Skirt</span><span data-lang="th" lang="th">กระโปรง</span><span data-lang="ko" lang="ko">스커트</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Pants (incl. denim)</span><span data-lang="th" lang="th">กางเกง (รวมยีนส์)</span><span data-lang="ko" lang="ko">팬츠 (데님 포함)</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Knit / cardigan</span><span data-lang="th" lang="th">เสื้อถัก / คาร์ดิแกน</span><span data-lang="ko" lang="ko">니트·가디건</span></td><td class="num">--</td></tr></tbody></table></div></div><div class="price-panel" data-panel="kidsmen" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Price</span><span data-lang="th" lang="th">ราคาขาย</span><span data-lang="ko" lang="ko">판매가</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Kids tee</span><span data-lang="th" lang="th">เสื้อยืดเด็ก</span><span data-lang="ko" lang="ko">아동 티셔츠</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Kids pants / shorts</span><span data-lang="th" lang="th">กางเกงเด็ก</span><span data-lang="ko" lang="ko">아동 팬츠·반바지</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Kids two-piece set</span><span data-lang="th" lang="th">ชุดเด็ก</span><span data-lang="ko" lang="ko">아동 상하세트</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Men's shirt</span><span data-lang="th" lang="th">เสื้อเชิ้ตผู้ชาย</span><span data-lang="ko" lang="ko">남성 셔츠</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Men's tee</span><span data-lang="th" lang="th">เสื้อยืดผู้ชาย</span><span data-lang="ko" lang="ko">남성 티셔츠</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Men's pants</span><span data-lang="th" lang="th">กางเกงผู้ชาย</span><span data-lang="ko" lang="ko">남성 팬츠</span></td><td class="num">--</td></tr></tbody></table></div></div><div class="price-panel" data-panel="beauty" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Price</span><span data-lang="th" lang="th">ราคาขาย</span><span data-lang="ko" lang="ko">판매가</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Moisture cream</span><span data-lang="th" lang="th">ครีมบำรุงผิว</span><span data-lang="ko" lang="ko">수분 크림</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Sunscreen SPF50</span><span data-lang="th" lang="th">กันแดด SPF50</span><span data-lang="ko" lang="ko">선크림 SPF50</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Lip tint</span><span data-lang="th" lang="th">ลิปทินต์</span><span data-lang="ko" lang="ko">립 틴트</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Cleansing foam</span><span data-lang="th" lang="th">โฟมล้างหน้า</span><span data-lang="ko" lang="ko">클렌징 폼</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Sheet mask (5 pcs)</span><span data-lang="th" lang="th">มาส์กหน้า (5 แผ่น)</span><span data-lang="ko" lang="ko">마스크팩 5매</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Hair oil</span><span data-lang="th" lang="th">ฮาร์ออยล์</span><span data-lang="ko" lang="ko">헤어 오일</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Multivitamin</span><span data-lang="th" lang="th">วิตามินรวม</span><span data-lang="ko" lang="ko">종합 비타민</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Collagen</span><span data-lang="th" lang="th">คอลลาเจน</span><span data-lang="ko" lang="ko">콜라겐</span></td><td class="num">--</td></tr></tbody></table></div><p class="price-note"><span data-lang="en" lang="en">Cosmetics and supplements prices are confirmed at the opening.</span><span data-lang="th" lang="th">ราคาเครื่องสำอางและอาหารเสริมจะยืนยันตอนเปิดร้าน</span><span data-lang="ko" lang="ko">화장품·건강기능식품 가격은 오픈 시 확정됩니다.</span></p></div>
       <div class="price-panel" data-panel="goods" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Price</span><span data-lang="th" lang="th">ราคาขาย</span><span data-lang="ko" lang="ko">판매가</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Flats</span><span data-lang="th" lang="th">ส้นแบน</span><span data-lang="ko" lang="ko">플랫</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Heels</span><span data-lang="th" lang="th">ส้นสูง</span><span data-lang="ko" lang="ko">힐</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Sneakers</span><span data-lang="th" lang="th">ผ้าใบ</span><span data-lang="ko" lang="ko">스니커즈</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Silver boots</span><span data-lang="th" lang="th">บูทสีเงิน</span><span data-lang="ko" lang="ko">실버 부츠</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Colour sandals</span><span data-lang="th" lang="th">รองเท้าแตะหลากสี</span><span data-lang="ko" lang="ko">컬러 샌들</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Handbags</span><span data-lang="th" lang="th">กระเป๋าถือ</span><span data-lang="ko" lang="ko">핸드백</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Totes</span><span data-lang="th" lang="th">กระเป๋าโท้ท</span><span data-lang="ko" lang="ko">토트백</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Crossbody bags</span><span data-lang="th" lang="th">กระเป๋าสะพายข้าง</span><span data-lang="ko" lang="ko">크로스백</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Sunglasses</span><span data-lang="th" lang="th">แว่นกันแดด</span><span data-lang="ko" lang="ko">선글라스</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Caps &amp; hats</span><span data-lang="th" lang="th">หมวก</span><span data-lang="ko" lang="ko">모자</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Belts</span><span data-lang="th" lang="th">เข็มขัด</span><span data-lang="ko" lang="ko">벨트</span></td><td class="num">--</td></tr></tbody></table></div></div>
       <div class="price-panel" data-panel="food" hidden><div class="price-wrap"><table class="price-table"><thead><tr><th><span data-lang="en" lang="en">Product</span><span data-lang="th" lang="th">สินค้า</span><span data-lang="ko" lang="ko">제품</span></th><th class="num"><span data-lang="en" lang="en">Price</span><span data-lang="th" lang="th">ราคาขาย</span><span data-lang="ko" lang="ko">판매가</span></th></tr></thead><tbody><tr><td><span data-lang="en" lang="en">Tteokbokki &amp; eomuk skewers</span><span data-lang="th" lang="th">ต็อกบกกี &amp; ออมุกเสียบไม้</span><span data-lang="ko" lang="ko">떡볶이 &amp; 어묵 꼬치</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Crispy cheese corn dog</span><span data-lang="th" lang="th">คอร์นด็อกชีสกรอบ</span><span data-lang="ko" lang="ko">크리스피 치즈 핫도그</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Potato corn dog</span><span data-lang="th" lang="th">คอร์นด็อกมันฝรั่ง</span><span data-lang="ko" lang="ko">감자핫도그</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Butter-grilled squid</span><span data-lang="th" lang="th">หมึกย่างเนย</span><span data-lang="ko" lang="ko">버터구이 오징어</span></td><td class="num">--</td></tr><tr><td><span data-lang="en" lang="en">Dalgona candy</span><span data-lang="th" lang="th">ดัลโกนา</span><span data-lang="ko" lang="ko">달고나 뽑기</span></td><td class="num">--</td></tr></tbody></table></div></div>
@@ -1556,7 +1592,7 @@ body.ws-member .ws-exit{display:none}
           <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
         </div>
         <div class="arr-card reveal">
-          <span class="arr-date"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
+          <span class="arr-date"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
           <span class="arr-tag"><span data-lang="en" lang="en">Schedule TBA</span><span data-lang="th" lang="th">ยังไม่มีกำหนดการ</span><span data-lang="ko" lang="ko">아직 일정 없음</span></span>
           <p><span data-lang="en" lang="en">Updated at opening</span><span data-lang="th" lang="th">อัปเดตเมื่อเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 업데이트</span></p>
         </div>
@@ -1573,14 +1609,14 @@ body.ws-member .ws-exit{display:none}
   <section class="sec streetfood" id="streetfood">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
+        <span class="eyebrow"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></span>
         <h2><span data-lang="en" lang="en">Five things we cook at the front door</span><span data-lang="th" lang="th">ห้าเมนูที่เราทำสดที่หน้าร้าน</span><span data-lang="ko" lang="ko">매장 앞에서 바로 만드는 다섯 가지</span></h2>
-        <p><span data-lang="en" lang="en">Street food, not a restaurant: tteokbokki with eomuk skewers, a crispy cheese corn dog, a chunky potato corn dog, butter-grilled squid and dalgona candy — the things people actually buy standing up at a Korean night market. Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for.</span><span data-lang="th" lang="th">สตรีทฟู้ดจริง ๆ ไม่ใช่ร้านอาหาร: ต็อกบกกีกับออมุกเสียบไม้ คอร์นด็อกชีสกรอบ คอร์นด็อกมันฝรั่ง หมึกย่างเนย และดัลโกนา ของกินที่คนซื้อกินแบบยืน ๆ ที่ตลาดกลางคืนเกาหลี ทำสดใหม่ที่หน้าร้าน การมาช้อปจึงจบด้วยของกินที่เด็ก ๆ ขอเอง</span><span data-lang="ko" lang="ko">식당이 아니라 길거리 음식입니다. 떡볶이와 어묵 꼬치, 크리스피 치즈 핫도그, 감자핫도그, 버터구이 오징어, 그리고 달고나 뽑기. 한국 야시장에서 서서 사 먹는 그 다섯 가지입니다. 매장 앞에서 바로 만들어 드립니다.</span></p>
+        <p><span data-lang="en" lang="en">K-Street Food, not a restaurant: tteokbokki with eomuk skewers, a crispy cheese corn dog, a chunky potato corn dog, butter-grilled squid and dalgona candy — the things people actually buy standing up at a Korean night market. Made fresh at the storefront, so the shopping trip ends with a snack the kids ask for.</span><span data-lang="th" lang="th">K-Street Food จริง ๆ ไม่ใช่ร้านอาหาร: ต็อกบกกีกับออมุกเสียบไม้ คอร์นด็อกชีสกรอบ คอร์นด็อกมันฝรั่ง หมึกย่างเนย และดัลโกนา ของกินที่คนซื้อกินแบบยืน ๆ ที่ตลาดกลางคืนเกาหลี ทำสดใหม่ที่หน้าร้าน การมาช้อปจึงจบด้วยของกินที่เด็ก ๆ ขอเอง</span><span data-lang="ko" lang="ko">식당이 아니라 길거리 음식입니다. 떡볶이와 어묵 꼬치, 크리스피 치즈 핫도그, 감자핫도그, 버터구이 오징어, 그리고 달고나 뽑기. 한국 야시장에서 서서 사 먹는 그 다섯 가지입니다. 매장 앞에서 바로 만들어 드립니다.</span></p>
         <span class="chip-sample ge-price-tba"><span data-lang="en" lang="en">Sample menu</span><span data-lang="th" lang="th">เมนูตัวอย่าง</span><span data-lang="ko" lang="ko">예시 메뉴</span></span>
       </div>
 
       <figure class="sf-hero reveal">
-        <img src="assets/products/k-street-food-table.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Korean street food counter with tteokbokki, butter-grilled squid, corn dogs, eomuk skewers and dalgona candy">
+        <img src="assets/products/k-street-food-table.webp" width="1200" height="675" loading="lazy" decoding="async" alt="K-Street Food counter with tteokbokki, butter-grilled squid, corn dogs, eomuk skewers and dalgona candy">
         <figcaption>
           <span data-lang="en" lang="en">Tteokbokki, eomuk skewers, corn dogs, potato corn dogs, butter-grilled squid and dalgona — the five things we make at the door.</span>
           <span data-lang="th" lang="th">ต็อกบกกี ออมุกเสียบไม้ คอร์นด็อก คอร์นด็อกมันฝรั่ง หมึกย่างเนย และดัลโกนา ห้าอย่างที่เราทำที่หน้าร้าน</span>
@@ -1653,7 +1689,7 @@ body.ws-member .ws-exit{display:none}
       <div class="sf-suggest reveal">
         <div class="sf-sug-copy">
           <span class="sf-sug-badge"><span data-lang="en" lang="en">OPEN SUGGESTION</span><span data-lang="th" lang="th">แนะนำเมนู</span><span data-lang="ko" lang="ko">메뉴 제안</span></span>
-          <h3><span data-lang="en" lang="en">Craving another Korean street food? Tell us!</span><span data-lang="th" lang="th">อยากกินสตรีทฟู้ดเกาหลีเมนูไหนอีก บอกเราได้เลย!</span><span data-lang="ko" lang="ko">원하는 한국 스트리트 푸드 메뉴가 있으시면 제안해 주세요!</span></h3>
+          <h3><span data-lang="en" lang="en">Craving more K-Street Food? Tell us!</span><span data-lang="th" lang="th">อยากกิน K-Street Food เมนูไหนอีก บอกเราได้เลย!</span><span data-lang="ko" lang="ko">원하는 한국 스트리트 푸드 메뉴가 있으시면 제안해 주세요!</span></h3>
           <p><span data-lang="en" lang="en">Drop the snack you want to see at Goeunshop Bangkok — we'll reflect popular picks in our grand opening lineup.</span><span data-lang="th" lang="th">เมนูไหนที่คนอยากกินเยอะ เราจะนำไปจัดไว้ในไลน์อัปเปิดร้านที่กรุงเทพฯ</span><span data-lang="ko" lang="ko">방콕 고은이네 매장에서 꼭 먹고 싶은 길거리 간식을 적어 주시면 오픈 메뉴에 적극 반영할게요.</span></p>
           <div class="sf-sug-chips">
             <button type="button" class="sf-sug-chip" onclick="pickFoodWish(this.textContent)"><span data-lang="en" lang="en">+ Hotteok</span><span data-lang="th" lang="th">+ โฮต็อก</span><span data-lang="ko" lang="ko">+ 호떡</span></button>
@@ -1663,9 +1699,9 @@ body.ws-member .ws-exit{display:none}
           </div>
         </div>
         <form class="sf-sug-form" onsubmit="return submitFoodWish(event)">
-          <input id="sfWishInput" type="text" maxlength="120" placeholder="e.g. Hotteok, Bungeoppang, Tornado potato..." aria-label="Suggest a Korean street food menu">
+          <input id="sfWishInput" type="text" maxlength="120" placeholder="e.g. Hotteok, Bungeoppang, Tornado potato..." aria-label="Suggest a K-Street Food menu">
           <button type="submit" class="sf-sug-btn"><span data-lang="en" lang="en">Suggest menu</span><span data-lang="th" lang="th">ส่งคำแนะนำ</span><span data-lang="ko" lang="ko">메뉴 제안하기</span></button>
-          <p id="sfWishDone" class="sf-sug-done"><span data-lang="en" lang="en">Thank you! Your street food idea has been prepared to send to Goeunshop.</span><span data-lang="th" lang="th">ขอบคุณครับ! เตรียมส่งคำแนะนำเมนูของคุณให้โกอึนช้อปแล้ว</span><span data-lang="ko" lang="ko">감사합니다! 적어 주신 메뉴 제안을 고은이네로 보낼 준비가 되었어요.</span></p>
+          <p id="sfWishDone" class="sf-sug-done"><span data-lang="en" lang="en">Thank you! Your K-Street Food idea has been prepared to send to Goeunshop.</span><span data-lang="th" lang="th">ขอบคุณครับ! เตรียมส่งคำแนะนำเมนูของคุณให้โกอึนช้อปแล้ว</span><span data-lang="ko" lang="ko">감사합니다! 적어 주신 메뉴 제안을 고은이네로 보낼 준비가 되었어요.</span></p>
         </form>
       </div>
 
@@ -1804,8 +1840,8 @@ body.ws-member .ws-exit{display:none}
           <div>
             <h3><span data-lang="en" lang="en">A day out, not a chore</span><span data-lang="th" lang="th">ออกไปเที่ยว ไม่ใช่ไปธุระ</span><span data-lang="ko" lang="ko">볼일이 아니라 나들이</span></h3>
             <p>
-              <span data-lang="en" lang="en">Street food at the entrance turns a shopping trip into something the whole family enjoys.</span>
-              <span data-lang="th" lang="th">สตรีทฟู้ดที่หน้าร้านเปลี่ยนการช้อปให้เป็นการออกไปเที่ยวที่ทั้งครอบครัวชอบ</span>
+              <span data-lang="en" lang="en">K-Street Food at the entrance turns a shopping trip into something the whole family enjoys.</span>
+              <span data-lang="th" lang="th">K-Street Food ที่หน้าร้านเปลี่ยนการช้อปให้เป็นการออกไปเที่ยวที่ทั้งครอบครัวชอบ</span>
               <span data-lang="ko" lang="ko">입구의 스트리트 푸드가 장보기를 온 가족이 즐기는 나들이로 바꿔 줍니다.</span>
             </p>
           </div>
@@ -1972,7 +2008,7 @@ body.ws-member .ws-exit{display:none}
         <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
         <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
         <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">อีเวนต์</span><span data-lang="ko" lang="ko">이벤트</span></a>
-        <a href="#streetfood"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
+        <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
         <a href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></a>
         <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
         <a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a>
@@ -2077,11 +2113,11 @@ body.ws-member .ws-exit{display:none}
   var META = {
     en: {
       title: '고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027',
-      desc: "Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics & Korean street food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com."
+      desc: "Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics & K-Street Food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com."
     },
     th: {
       title: 'โกอึนช้อป (Goeunshop) — โกดังร้านเอาต์เล็ตกรุงเทพฯ เปิดยิ่งใหญ่ มีนาคม 2027',
-      desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และสตรีทฟู้ดเกาหลี รวมไว้ในที่เดียวในกรุงเทพฯ เปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027 รับคูปองอีเวนต์และข่าวเปิดร้านได้ที่ goeunshop.com'
+      desc: 'เสื้อผ้าผู้หญิง เด็ก และผู้ชาย กระเป๋า เครื่องสำอาง และ K-Street Food รวมไว้ในที่เดียวในกรุงเทพฯ เปิดตัวอย่างยิ่งใหญ่ มีนาคม 2027 รับคูปองอีเวนต์และข่าวเปิดร้านได้ที่ goeunshop.com'
     },
     ko: {
       title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛 · 2027년 3월 그랜드 오픈',
@@ -2347,7 +2383,7 @@ body.ws-member .ws-exit{display:none}
     var done = document.getElementById('sfWishDone');
     var val = inp ? inp.value.trim() : '';
     if (!val){ if (inp) inp.focus(); return false; }
-    var url = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] K-Street Food Suggestion: ' + val) + '&body=' + encodeURIComponent('Suggested Korean street food menu:\n' + val + '\n');
+    var url = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] K-Street Food Suggestion: ' + val) + '&body=' + encodeURIComponent('Suggested K-Street Food menu:\n' + val + '\n');
     try { window.location.href = url; } catch (err) {}
     if (done) done.classList.add('show');
     return false;
