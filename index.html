@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027</title>
-<meta name="description" content="Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics &amp; Korean street food. Retail &amp; wholesale partners welcome. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com.">
-<meta name="keywords" content="Goeunshop, 고은이네, Bangkok warehouse outlet, Bangkok outlet store, Korean clothing Bangkok, K-beauty cosmetics, Korean street food, wholesale partner Bangkok, 창고형 아웃렛, 방콕 창고 매장">
+<meta name="description" content="Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics &amp; Korean street food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com.">
+<meta name="keywords" content="Goeunshop, 고은이네, Bangkok warehouse outlet, Bangkok outlet store, Korean clothing Bangkok, K-beauty cosmetics, Korean street food, 창고형 아웃렛, 방콕 창고 매장">
 <link rel="canonical" href="https://www.goeunshop.com/">
 <meta name="theme-color" content="#E11D74">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고은이네 Goeunshop">
 <meta property="og:title" content="고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027">
-<meta property="og:description" content="Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics and Korean street food under one roof in Bangkok. Retail &amp; wholesale partners welcome. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
+<meta property="og:description" content="Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics and Korean street food under one roof in Bangkok. Grand opening March 2027 — event coupons and opening news at goeunshop.com.">
 <meta property="og:url" content="https://www.goeunshop.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="th_TH">
@@ -49,7 +49,7 @@
   "url": "https://www.goeunshop.com/",
   "logo": "https://www.goeunshop.com/favicon-512.png",
   "image": "https://www.goeunshop.com/og-image.jpg",
-  "description": "Goeunshop(고은이네)은 태국 방콕의 창고형 오프라인 K-라이프스타일 아웃렛입니다. 의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 한국 길거리 음식, 어린이 장난감을 한자리에서 만나볼 수 있으며 소매 고객과 도매 파트너를 환영합니다.",
+  "description": "Goeunshop(고은이네)은 태국 방콕의 창고형 오프라인 K-라이프스타일 아웃렛입니다. 의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 한국 길거리 음식, 어린이 장난감을 한자리에서 만나볼 수 있습니다.",
   "parentOrganization": {
     "@type": "Organization",
     "name": "Regent International Thailand",
@@ -366,6 +366,8 @@ body.nav-open .drawer{transform:translateY(0)}
 .site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,249,244,.82)}
 .site-footer nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .site-footer .outlink{color:var(--yellow);font-weight:700}
+.foot-zone{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.6px solid var(--yellow);border-radius:12px;background:rgba(247,223,103,.10);color:var(--yellow);font-weight:800;font-size:14px;line-height:1.2;padding:10px 16px;transition:background .18s,color .18s,transform .18s}
+.foot-zone:hover{background:var(--yellow);color:#2A2526;transform:translateY(-1px)}
 .foot-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,249,244,.55)}
 .foot-bottom span{letter-spacing:.02em}
 
@@ -961,11 +963,6 @@ body.ws-member .ws-exit{display:none}
       <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false">KR</button>
     </div>
 
-    <button class="hdr-login" type="button" data-rcrm-open data-rcrm-mode="signup" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-      <span data-rcrm-trigger-label>Wholesale Login / Join</span>
-    </button>
-
     <button class="hdr-cta" type="button" onclick="openCoupon()">
       <span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
     </button>
@@ -980,10 +977,6 @@ body.ws-member .ws-exit{display:none}
     <a href="#arrivals" onclick="closeNav()"><span data-lang="en" lang="en">New arrival schedule</span><span data-lang="th" lang="th">กำหนดสินค้าใหม่</span><span data-lang="ko" lang="ko">신상품 입고 일정</span></a>
     <a href="#events" onclick="closeNav()"><span data-lang="en" lang="en">Store events &amp; challenges</span><span data-lang="th" lang="th">อีเวนต์และชาเลนจ์</span><span data-lang="ko" lang="ko">매장 이벤트 · 챌린지</span></a>
     <a href="#streetfood" onclick="closeNav()"><span data-lang="en" lang="en">Korean Street Food menu</span><span data-lang="th" lang="th">เมนูสตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식 메뉴</span></a>
-    <button class="drawer-login" type="button" data-rcrm-open data-rcrm-mode="signup" onclick="closeNav()">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-      <span data-rcrm-trigger-label>Wholesale Login / Join</span>
-    </button>
     <button class="btn btn-primary" type="button" onclick="closeNav();openCoupon()">
       <span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
     </button>
@@ -1561,9 +1554,9 @@ body.ws-member .ws-exit{display:none}
           <span class="supply-k">SUPPLY LINE 01 · BULK</span>
           <b><span data-lang="en" lang="en">Bulk sack (ton bag) clothing</span><span data-lang="th" lang="th">เสื้อผ้าเหมาถุง (톤백)</span><span data-lang="ko" lang="ko">톤백 대량 의류</span></b>
           <p>
-            <span data-lang="en" lang="en">Clothing that comes in by the ton bag — dozens of pieces in one sack at the lowest price per piece. The line our clothing racks are built on, and the one we quote to wholesale partners.</span>
-            <span data-lang="th" lang="th">เสื้อผ้าที่เข้ามาเป็นถุงใหญ่ทีละหลายสิบชิ้น ในราคาต่อชิ้นต่ำที่สุด เป็นไลน์ที่ทำให้ราวเสื้อผ้าราคาย่อมเยาของเราเป็นไปได้ และเป็นไลน์ที่เราเสนอให้พาร์ทเนอร์ขายส่ง</span>
-            <span data-lang="ko" lang="ko">톤백(포대) 단위로 대량 입고되는 초저가 의류입니다. 한 포대에 수십 벌이 들어오고 벌당 단가가 가장 낮습니다. 저렴한 매대를 만드는 라인이자 도매 파트너에게 제안하는 라인입니다.</span>
+            <span data-lang="en" lang="en">Clothing that comes in by the ton bag — dozens of pieces in one sack at the lowest price per piece. The line our clothing racks are built on.</span>
+            <span data-lang="th" lang="th">เสื้อผ้าที่เข้ามาเป็นถุงใหญ่ทีละหลายสิบชิ้น ในราคาต่อชิ้นต่ำที่สุด เป็นไลน์ที่ทำให้ราวเสื้อผ้าราคาย่อมเยาของเราเป็นไปได้</span>
+            <span data-lang="ko" lang="ko">톤백(포대) 단위로 대량 입고되는 초저가 의류입니다. 한 포대에 수십 벌이 들어오고 벌당 단가가 가장 낮습니다. 저렴한 매대를 만드는 라인입니다.</span>
           </p>
         </div>
         <div class="supply-card alt reveal">
@@ -1835,7 +1828,6 @@ body.ws-member .ws-exit{display:none}
         <ul class="ev-coupon-list">
           <li><span class="n">01</span><b><span data-lang="en" lang="en">Grand opening coupon</span><span data-lang="th" lang="th">คูปองฉลองเปิดร้าน</span><span data-lang="ko" lang="ko">그랜드 오픈 기념 쿠폰</span></b><em><span data-lang="en" lang="en">Revealed at opening</span><span data-lang="th" lang="th">ประกาศตอนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 공개</span></em></li>
           <li><span class="n">02</span><b><span data-lang="en" lang="en">Store events · time-sale coupons</span><span data-lang="th" lang="th">คูปองอีเวนต์หน้าร้าน · ไทม์เซล</span><span data-lang="ko" lang="ko">매장 이벤트 · 타임세일 쿠폰</span></b><em><span data-lang="en" lang="en">Updated weekly</span><span data-lang="th" lang="th">อัปเดตทุกสัปดาห์</span><span data-lang="ko" lang="ko">매주 업데이트</span></em></li>
-          <li><span class="n">03</span><b><span data-lang="en" lang="en">Bulk purchase · clearance extra benefit</span><span data-lang="th" lang="th">สิทธิประโยชน์เพิ่มเติมสำหรับซื้อจำนวนมาก · สินค้าลดล้างสต็อก</span><span data-lang="ko" lang="ko">대량구매 · 땡처리 추가 혜택</span></b><em><span data-lang="en" lang="en">Wholesale members</span><span data-lang="th" lang="th">เชื่อมกับสมาชิกค้าส่ง</span><span data-lang="ko" lang="ko">도매 회원 연동</span></em></li>
         </ul>
         <button class="btn btn-primary" type="button" onclick="openCoupon()"><span data-lang="en" lang="en">Open coupon box</span><span data-lang="th" lang="th">เปิดกล่องคูปอง</span><span data-lang="ko" lang="ko">쿠폰함 열기</span> <span class="arw" aria-hidden="true">&rarr;</span></button>
       </div>
@@ -1942,9 +1934,9 @@ body.ws-member .ws-exit{display:none}
         <div class="promo-item reveal">
           <h3><span data-lang="en" lang="en">Event coupon box</span><span data-lang="th" lang="th">กล่องคูปองตามอีเวนต์</span><span data-lang="ko" lang="ko">이벤트별 쿠폰함</span></h3>
           <p>
-            <span data-lang="en" lang="en">Grand opening, store events and bulk purchase benefits — coupons open for each event. Pick the ones you want and ask for an alert.</span>
-            <span data-lang="th" lang="th">คูปองฉลองเปิดร้าน คูปองอีเวนต์หน้าร้าน และสิทธิประโยชน์สำหรับซื้อจำนวนมาก — คูปองเปิดตามแต่ละอีเวนต์ เลือกอันที่ต้องการแล้วขอรับการแจ้งเตือนได้</span>
-            <span data-lang="ko" lang="ko">그랜드 오픈 기념, 매장 이벤트·타임세일, 대량구매·땡처리 추가 혜택까지 이벤트별로 쿠폰이 열립니다. 원하는 쿠폰의 알림을 신청해 보세요.</span>
+            <span data-lang="en" lang="en">Grand opening and store events — coupons open for each event. Pick the ones you want and ask for an alert.</span>
+            <span data-lang="th" lang="th">คูปองฉลองเปิดร้าน คูปองอีเวนต์หน้าร้าน — คูปองเปิดตามแต่ละอีเวนต์ เลือกอันที่ต้องการแล้วขอรับการแจ้งเตือนได้</span>
+            <span data-lang="ko" lang="ko">그랜드 오픈 기념, 매장 이벤트·타임세일 쿠폰이 이벤트별로 열립니다. 원하는 쿠폰의 알림을 신청해 보세요.</span>
           </p>
           <button class="btn btn-cream" type="button" onclick="openCoupon()">
             <span data-lang="en" lang="en">Open coupon box</span><span data-lang="th" lang="th">เปิดกล่องคูปอง</span><span data-lang="ko" lang="ko">쿠폰함 열기</span>
@@ -1983,7 +1975,7 @@ body.ws-member .ws-exit{display:none}
       <div class="contact-copy reveal">
         <span class="eyebrow"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></span>
         <h2><span data-lang="en" lang="en">One address for every inquiry</span><span data-lang="th" lang="th">ที่อยู่เดียวสำหรับทุกคำถาม</span><span data-lang="ko" lang="ko">모든 문의는 한 곳으로</span></h2>
-        <p><span data-lang="en" lang="en">Wholesale orders, product and price questions, collaboration or filming, and anything else — send it here and we will check it and reply.</span><span data-lang="th" lang="th">ออเดอร์ขายส่ง คำถามเรื่องสินค้าและราคา ความร่วมมือหรือการถ่ายทำ และเรื่องอื่น ๆ ส่งมาที่นี่ เราจะตรวจสอบและตอบกลับ</span><span data-lang="ko" lang="ko">도매 오더, 제품·가격 문의, 협업·촬영, 그 밖의 어떤 문의든 남겨 주시면 저희가 확인하고 회신드립니다.</span></p>
+        <p><span data-lang="en" lang="en">Product and price questions, collaboration or filming, and anything else — send it here and we will check it and reply.</span><span data-lang="th" lang="th">คำถามเรื่องสินค้าและราคา ความร่วมมือหรือการถ่ายทำ และเรื่องอื่น ๆ ส่งมาที่นี่ เราจะตรวจสอบและตอบกลับ</span><span data-lang="ko" lang="ko">제품·가격 문의, 협업·촬영, 그 밖의 어떤 문의든 남겨 주시면 저희가 확인하고 회신드립니다.</span></p>
         <a class="mail-link" href="mailto:info@regentinter.com">info@regentinter.com</a>
         <p class="contact-note"><span data-lang="en" lang="en">Operated by Regent International Thailand.</span><span data-lang="th" lang="th">ดำเนินการโดยรีเจ้นท์ อินเตอร์เนชั่นแนล ไทยแลนด์</span><span data-lang="ko" lang="ko">리젠트 인터내셔널 태국 운영.</span></p>
       </div>
@@ -2002,7 +1994,6 @@ body.ws-member .ws-exit{display:none}
         </div>
         <label><span><span data-lang="en" lang="en">Type of inquiry</span><span data-lang="th" lang="th">ประเภทคำถาม</span><span data-lang="ko" lang="ko">문의 유형</span></span>
           <select name="type">
-            <option value="Wholesale order" data-en="Wholesale order" data-th="ออเดอร์ขายส่ง" data-ko="도매 오더">Wholesale order</option>
             <option value="Product / price" data-en="Product / price" data-th="สินค้า / ราคา" data-ko="제품·가격">Product / price</option>
             <option value="Collaboration / filming" data-en="Collaboration / filming" data-th="ความร่วมมือ / ถ่ายทำ" data-ko="협업·촬영">Collaboration / filming</option>
             <option value="Other" data-en="Other" data-th="อื่น ๆ" data-ko="기타">Other</option>
@@ -2082,7 +2073,7 @@ body.ws-member .ws-exit{display:none}
         <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
         <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">อีเวนต์</span><span data-lang="ko" lang="ko">이벤트</span></a>
         <a href="#streetfood"><span data-lang="en" lang="en">Korean Street Food</span><span data-lang="th" lang="th">สตรีทฟู้ดเกาหลี</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
-        <a href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partners · Login/Join</span><span data-lang="th" lang="th">พันธมิตรค้าส่ง · เข้าสู่ระบบ/สมัคร</span><span data-lang="ko" lang="ko">도매 파트너 · 로그인/등록</span></a>
+        <a href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></a>
         <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
         <a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a>
         <a href="#sns"><span data-lang="en" lang="en">SNS</span><span data-lang="th" lang="th">SNS</span><span data-lang="ko" lang="ko">SNS</span></a>
@@ -2097,6 +2088,7 @@ body.ws-member .ws-exit{display:none}
       </p>
       <p style="margin-top:10px"><a class="outlink" href="mailto:info@regentinter.com">info@regentinter.com</a></p>
       <p style="margin-top:6px"><a class="outlink" href="https://www.regentinter.com" target="_blank" rel="noopener">www.regentinter.com &nearr;</a></p>
+      <p style="margin-top:16px"><a class="foot-zone" href="#" role="button" onclick="openWholesaleAuth('login');return false;"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></a></p>
     </div>
   </div>
   <div class="wrap foot-bottom">
@@ -2158,17 +2150,6 @@ body.ws-member .ws-exit{display:none}
         </button>
       </div>
 
-      <div class="cp-item">
-        <div class="cp-head">
-          <span class="cp-no">03</span>
-          <span class="cp-tag"><span data-lang="en" lang="en">Wholesale members</span><span data-lang="th" lang="th">เชื่อมกับสมาชิกค้าส่ง</span><span data-lang="ko" lang="ko">도매 회원 연동</span></span>
-        </div>
-        <h3><span data-lang="en" lang="en">Bulk purchase · clearance extra benefit</span><span data-lang="th" lang="th">สิทธิประโยชน์เพิ่มเติมสำหรับซื้อจำนวนมาก · สินค้าลดล้างสต็อก</span><span data-lang="ko" lang="ko">대량구매 · 땡처리 추가 혜택</span></h3>
-        <p><span data-lang="en" lang="en">Wholesale (bulk purchase) members get wholesale price guidance together with volume-based extra benefits. Register as a wholesale member and we will let you know.</span><span data-lang="th" lang="th">สมาชิกค้าส่ง (ซื้อจำนวนมาก) จะได้รับข้อมูลราคาส่งพร้อมสิทธิประโยชน์เพิ่มเติมตามจำนวน สมัครสมาชิกค้าส่งแล้วเราจะแจ้งให้ทราบ</span><span data-lang="ko" lang="ko">도매 회원(대량구매 파트너)에게는 도매가 안내와 함께 수량별 추가 혜택이 열립니다. 도매 회원으로 등록하시면 안내해 드립니다.</span></p>
-        <button class="cp-btn cp-btn-ws" type="button" data-rcrm-open data-rcrm-mode="signup" onclick="closeCoupon()">
-          <span data-lang="en" lang="en">Wholesale sign-up · Log in</span><span data-lang="th" lang="th">สมัครสมาชิกค้าส่ง · เข้าสู่ระบบ</span><span data-lang="ko" lang="ko">도매 회원 신청 · 로그인</span>
-        </button>
-      </div>
     </div>
 
     <p class="fineprint">
@@ -2196,7 +2177,7 @@ body.ws-member .ws-exit{display:none}
   var META = {
     en: {
       title: '고은이네 Goeunshop — Bangkok Warehouse Outlet Store · Grand Opening March 2027',
-      desc: "Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics & Korean street food. Retail & wholesale partners welcome. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com."
+      desc: "Goeunshop (고은이네) — Bangkok warehouse outlet store for the whole family: Korean-brand clothing, shoes, bags, accessories, kids' toys, cosmetics & Korean street food. Grand opening March 2027; prices and event coupons are announced at the opening at goeunshop.com."
     },
     th: {
       title: 'โกอึนช้อป (Goeunshop) — โกดังร้านเอาต์เล็ตกรุงเทพฯ เปิดยิ่งใหญ่ มีนาคม 2027',
@@ -2204,7 +2185,7 @@ body.ws-member .ws-exit{display:none}
     },
     ko: {
       title: '고은이네 (Goeunshop) — 방콕 온 가족 창고형 아웃렛 · 2027년 3월 그랜드 오픈',
-      desc: '의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 한국 길거리 음식, 어린이 장난감까지 방콕에서 한자리에서. 소매 고객과 도매 파트너 환영. 2027년 3월 그랜드 오프닝. goeunshop.com 이벤트 쿠폰함에서 이벤트별 쿠폰 알림을 신청하세요.'
+      desc: '의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 한국 길거리 음식, 어린이 장난감까지 방콕에서 한자리에서. 2027년 3월 그랜드 오프닝. goeunshop.com 이벤트 쿠폰함에서 이벤트별 쿠폰 알림을 신청하세요.'
     }
   };
 
@@ -2386,97 +2367,16 @@ body.ws-member .ws-exit{display:none}
     }
   };
 
-  /* wholesale partner zone */
-  var WS_CODE = 'GOEUN-B2B';
-  var wsRows = null;
-
-  function wsCollect(){
-    if (!wsRows) wsRows = document.querySelectorAll('[data-ws-row]');
-    return wsRows;
-  }
-
-  window.unlockWholesale = function(e){
-    if (e) e.preventDefault();
-    var input = document.getElementById('wsCode');
-    var err = document.getElementById('wsErr');
-    var code = (input && input.value ? input.value : '').trim().toUpperCase().replace(/\s+/g, '');
-    if (code === WS_CODE){
-      try { sessionStorage.setItem('gs_ws', '1'); } catch (e2) {}
-      if (err) err.hidden = true;
-      window.syncWholesaleGate();
-    } else if (err){
-      err.hidden = false;
-      if (input) input.focus();
-    }
-  };
-
-  window.lockWholesale = function(){
-    try { sessionStorage.removeItem('gs_ws'); } catch (e) {}
-    window.syncWholesaleGate();
-  };
-
-  /* 도매 파트너 전용 잠금/열림 — 로그인(CMS 도매회원) 또는 파트너 코드로 열림 */
-  function wsMember(){
-    try { return !!(window.RegentCRM && window.RegentCRM.getCustomer && window.RegentCRM.getCustomer()); } catch (e) { return false; }
-  }
-  /* 도매 로그인 / 등록 버튼 → RegentCRM.openAuth() 연결 */
+  /* 도매 파트너 Zone — 푸터의 두 링크가 여기로 연결된다 (로그인 상태면 마이페이지, 아니면 도매 로그인 모달) */
   window.openWholesaleAuth = function(mode){
     var api = window.RegentCRM;
     if (api && typeof api.openAuth === 'function'){
       api.openAuth({ mode: mode === 'signup' ? 'signup' : 'login' });
       return;
     }
-    var el = document.querySelector('.hdr-login[data-rcrm-open]');
+    var el = document.querySelector('.foot-zone[data-rcrm-open]');
     if (el) el.click();
   };
-  window.syncWholesaleGate = function(){
-    /* 본문 도매 섹션은 제거됨 — 로그인한 도매 회원일 때만 상단 마이페이지 칩/드로어 버튼을 보여준다 */
-    document.body.classList.toggle('ws-member', wsMember());
-  };
-  document.addEventListener('rcrm:ready', window.syncWholesaleGate);
-  document.addEventListener('rcrm:login', window.syncWholesaleGate);
-  document.addEventListener('rcrm:logout', window.syncWholesaleGate);
-  window.syncWholesaleGate();
-
-  window.wsRefresh = function(){
-    var total = 0;
-    var lines = [];
-    var rows = wsCollect();
-    for (var i = 0; i < rows.length; i++){
-      var row = rows[i];
-      var cb = row.querySelector('input[type=checkbox]');
-      var qtyEl = row.querySelector('input[type=number]');
-      if (!cb || !cb.checked) continue;
-      var moq = parseInt(row.getAttribute('data-moq'), 10) || 1;
-      var qty = parseInt(qtyEl && qtyEl.value, 10);
-      if (!qty || qty < moq) qty = moq;
-      total += 1;
-      lines.push('- ' + row.getAttribute('data-name') + ' x ' + qty);
-    }
-    var out = document.getElementById('wsTotal');
-    if (out) out.textContent = total.toLocaleString();
-    window.__wsLines = lines;
-    window.__wsTotal = total;
-  };
-
-  window.copyOrder = function(){
-    var lines = window.__wsLines || [];
-    var note = document.getElementById('wsCopyNote');
-    if (!lines.length){
-      if (note){ note.hidden = false; }
-      return;
-    }
-    var text = 'Goeunshop wholesale order request\n' + lines.join('\n') + '\nPrices: on inquiry (wholesale)';
-    var done = function(){ if (note) note.hidden = false; };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(done);
-    } else {
-      done();
-    }
-  };
-
-  /* 초기 상태 — 로그인/파트너 코드가 없으면 잠금 배너만 보인다 */
-  window.syncWholesaleGate();
 
 
   /* inquiries -> info@regentinter.com */
@@ -2531,13 +2431,6 @@ body.ws-member .ws-exit{display:none}
     }
   };
 
-  window.emailOrder = function(){
-    var lines = window.__wsLines || [];
-    if (!lines.length){ alert('Select items first.'); return; }
-    var body = 'Goeunshop wholesale order request\n' + lines.join('\n') + '\nPrices: on inquiry (wholesale)';
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[Goeunshop] Wholesale order') + '&body=' + encodeURIComponent(body);
-  };
-
   window.pickFoodWish = function(label){
     var inp = document.getElementById('sfWishInput');
     if (!inp) return;
@@ -2565,7 +2458,7 @@ body.ws-member .ws-exit{display:none}
 })();
 </script>
 
-<!-- Regent CRM — 고은이네 도매·대량구매 파트너 전용 로그인·등록·입고 알림 (work/crm-auth/regent-crm.js, brand === 'goeunshop') -->
+<!-- Regent CRM — 고은이네 로그인·등록·입고 알림 (work/crm-auth/regent-crm.js, brand === 'goeunshop') -->
 <script>
   window.REGENT_CRM = {
     brand: 'goeunshop',
