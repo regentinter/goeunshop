@@ -482,6 +482,8 @@
       ws_btn_continue: '매장 둘러보기',
       ws_btn_mypage: '내 도매 파트너 정보 보기',
       ws_pending_note: '도매가는 오픈 전 확정되며, 도매 파트너 승인 후 도매 리스트와 함께 안내드립니다.',
+      ws_offline_title: '{name}님, 도매 파트너 신청 내용을 이 기기에 임시 저장했습니다',
+      ws_offline_note: '지금은 서버로 전송되지 않습니다. 실제 등록·심사·도매가 안내는 info@regentinter.com 또는 Instagram·TikTok DM(@goeunshop.th)으로 문의해 주세요.',
       ws_default_name: '도매 파트너'
     },
     EN: {
@@ -544,6 +546,8 @@
       ws_btn_continue: 'Browse the store',
       ws_btn_mypage: 'View my wholesale account',
       ws_pending_note: 'Wholesale prices are confirmed before opening and shared with approved wholesale partners together with the wholesale list.',
+      ws_offline_title: '{name} — your wholesale partner application is saved on this device for now',
+      ws_offline_note: 'It is not sent to our server yet. For registration, review or wholesale prices, email info@regentinter.com or DM @goeunshop.th on Instagram or TikTok.',
       ws_default_name: 'Wholesale partner'
     },
     TH: {
@@ -606,6 +610,8 @@
       ws_btn_continue: 'เลือกดูร้านค้า',
       ws_btn_mypage: 'ดูข้อมูลพาร์ทเนอร์ค้าส่งของฉัน',
       ws_pending_note: 'ราคาส่งจะยืนยันก่อนเปิดร้าน และแจ้งให้พาร์ทเนอร์ค้าส่งที่อนุมัติแล้วพร้อมรายการขายส่ง',
+      ws_offline_title: '{name} — บันทึกคำสมัครพาร์ทเนอร์ค้าส่งไว้ในอุปกรณ์นี้ชั่วคราวแล้ว',
+      ws_offline_note: 'ขณะนี้ยังไม่ได้ส่งไปยังเซิร์ฟเวอร์ หากต้องการสมัคร ตรวจสอบ หรือสอบถามราคาส่ง กรุณาอีเมล info@regentinter.com หรือ DM @goeunshop.th ทาง Instagram หรือ TikTok',
       ws_default_name: 'พาร์ทเนอร์ค้าส่ง'
     }
   };
@@ -1382,8 +1388,8 @@
     var name = c.shop_name || c.nickname || c.name || t('ws_default_name');
     var h = '<div class="rcrm-success">';
     h += '<div class="rcrm-checkmark">' + SVG.check + '</div>';
-    h += '<h2 id="rcrm-title">' + esc(t('ws_success_title', { name: name })) + '</h2>';
-    h += '<p class="rcrm-sub">' + esc(t('ws_success_sub')) + '</p>';
+    h += '<h2 id="rcrm-title">' + esc(t(CONNECTED ? 'ws_success_title' : 'ws_offline_title', { name: name })) + '</h2>';
+    h += '<p class="rcrm-sub">' + esc(t(CONNECTED ? 'ws_success_sub' : 'ws_offline_note')) + '</p>';
     h += '<div class="rcrm-ws-rows">';
     h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_status_label')) + '</span><b>' + esc(t('ws_status_pending')) + '</b></div>';
     h += '<div class="rcrm-ws-row"><span>' + esc(t('ws_access_label')) + '</span><b>' + esc(t('ws_access_value')) + '</b></div>';
@@ -1417,6 +1423,7 @@
     h += '<div class="rcrm-stat rcrm-ws"><small>' + esc(t('ws_access_label')) + '</small><b>' + esc(t('ws_access_value')) + '</b></div>';
     h += '</div>';
     h += '<p class="rcrm-ws-note">' + esc(t('ws_pending_note')) + '</p>';
+    if (!CONNECTED) h += '<p class="rcrm-ws-note">' + esc(t('ws_offline_note')) + '</p>';
 
     /* 도매 파트너 정보 */
     h += '<section class="rcrm-sec"><h3>' + esc(t('ws_sec_status')) + '</h3>';
