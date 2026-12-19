@@ -309,8 +309,9 @@ body.nav-open .drawer{transform:translateY(0)}
 .promo-item h3{font-size:20px;font-weight:800}
 .promo-item p{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.9);flex:1}
 .promo-item .btn{align-self:flex-start;margin-top:6px;font-size:15px;padding:12px 22px}
-.promo-item .outlink{font-weight:700;font-size:15px;color:#fff;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;align-self:flex-start}
-.promo-item .outlink:hover{border-color:var(--yellow)}
+.promo-item .outlink{position:relative;font-weight:700;font-size:15px;color:#fff;padding-bottom:4px;align-self:flex-start}
+.promo-item .outlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#FFFFFF;transform:scaleX(0);transform-origin:left center;transition:transform .26s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.promo-item .outlink:hover::after,.promo-item .outlink:focus-visible::after{transform:scaleX(1)}
 
 /* visit */
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
