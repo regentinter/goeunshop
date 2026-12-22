@@ -667,6 +667,9 @@ body.locked{overflow:hidden}
 }
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--magenta);outline-offset:1px;border-color:transparent}
 .contact-form textarea{resize:vertical;min-height:120px}
+.contact-form .cf-hint{font-size:12px;font-weight:400;color:var(--ink-soft);line-height:1.55;margin-top:-2px}
+.cf-ref-detail{display:flex;flex-direction:column}
+.cf-ref-detail[hidden]{display:none}
 .contact-form .btn{align-self:flex-start;margin-top:4px}
 .cf-note{font-size:12px;color:var(--ink-soft);margin-top:-4px}
 .cf-status{font-size:13.5px;font-weight:700;border-radius:10px;padding:10px 14px;line-height:1.6}
@@ -2170,6 +2173,26 @@ a.foot-fam:hover{border-color:var(--yellow)}
             <option value="Other" data-en="Other" data-th="อื่น ๆ" data-ko="기타">Other</option>
           </select>
         </label>
+        <label><span><span data-lang="en" lang="en">How did you hear about Goeunshop?</span><span data-lang="th" lang="th">คุณรู้จักโกอึนช้อปได้อย่างไร?</span><span data-lang="ko" lang="ko">고은이네를 어떻게 알게 되셨나요?</span></span>
+          <select name="referral_source" id="cfRef" onchange="onCfRefChange(this)">
+            <option value="" data-en="Please select" data-th="กรุณาเลือก" data-ko="선택해 주세요">Please select</option>
+            <option value="Website (Direct)" data-en="Official Website (Direct Visit)" data-th="เว็บไซต์ทางการ / เข้าชมโดยตรง" data-ko="공식 홈페이지 직접 방문">Official Website (Direct Visit)</option>
+            <option value="Google Search" data-en="Google Search" data-th="ค้นหาผ่าน Google" data-ko="Google 검색">Google Search</option>
+            <option value="Naver Search" data-en="Naver Search" data-th="ค้นหาผ่าน Naver" data-ko="Naver 검색">Naver Search</option>
+            <option value="Facebook" data-en="Social Media · Facebook" data-th="โซเชียลมีเดีย · Facebook" data-ko="SNS · Facebook">Social Media · Facebook</option>
+            <option value="Instagram" data-en="Social Media · Instagram" data-th="โซเชียลมีเดีย · Instagram" data-ko="SNS · Instagram">Social Media · Instagram</option>
+            <option value="TikTok" data-en="Social Media · TikTok" data-th="โซเชียลมีเดีย · TikTok" data-ko="SNS · TikTok">Social Media · TikTok</option>
+            <option value="YouTube / LINE" data-en="Social Media · YouTube / LINE" data-th="โซเชียลมีเดีย · YouTube / LINE" data-ko="SNS · YouTube / LINE">Social Media · YouTube / LINE</option>
+            <option value="Business Partner Referral" data-en="Business Partner / Client Referral" data-th="แนะนำจากคู่ค้า / พันธมิตรทางธุรกิจ" data-ko="거래처·파트너사 추천">Business Partner / Client Referral</option>
+            <option value="Personal Referral" data-en="Personal Referral" data-th="แนะนำจากคนรู้จัก" data-ko="지인 소개">Personal Referral</option>
+            <option value="In-store / Local Referral" data-en="In-store / Local Referral" data-th="แนะนำจากหน้าร้าน / คนในพื้นที่" data-ko="오프라인 매장·주변 소개">In-store / Local Referral</option>
+            <option value="Other" data-en="Other" data-th="อื่น ๆ" data-ko="기타 (직접 입력)">Other</option>
+          </select>
+          <span class="cf-hint"><span data-lang="en" lang="en">Optional — helps us share the right updates with you.</span><span data-lang="th" lang="th">ไม่บังคับ — ช่วยให้เราส่งข่าวสารที่เหมาะกับท่าน</span><span data-lang="ko" lang="ko">선택 사항 — 더 나은 안내를 위해 참고합니다.</span></span>
+        </label>
+        <div class="cf-ref-detail" id="cfRefDetailWrap" hidden>
+          <label><span><span data-lang="en" lang="en">Referral name or details (Optional)</span><span data-lang="th" lang="th">รายละเอียดเพิ่มเติม / ผู้แนะนำ (ไม่บังคับ)</span><span data-lang="ko" lang="ko">상세 경로 / 추천인 (선택)</span></span><input name="referral_detail" id="cfRefDetail" maxlength="120" data-ph-en="e.g., partner name, referrer, or keyword" data-ph-th="เช่น ชื่อผู้แนะนำ บริษัท หรือคำค้นหา" data-ph-ko="예: 추천인 성함·회사명, 검색 키워드 등" placeholder="e.g., partner name, referrer, or keyword"></label>
+        </div>
         <label><span><span data-lang="en" lang="en">Message *</span><span data-lang="th" lang="th">ข้อความ *</span><span data-lang="ko" lang="ko">문의 내용 *</span></span><textarea name="message" rows="5" required></textarea></label>
         <div class="cf-btns">
           <button class="btn btn-primary" type="submit"><span data-lang="en" lang="en">Send message</span><span data-lang="th" lang="th">ส่งคำถาม</span><span data-lang="ko" lang="ko">문의 보내기</span> <span class="arw" aria-hidden="true">&rarr;</span></button>
@@ -2664,10 +2687,12 @@ a.foot-fam:hover{border-color:var(--yellow)}
     var ogd = document.querySelector('meta[property="og:description"]');
     if (ogd) ogd.setAttribute('content', meta.desc);
 
-    var opts = document.querySelectorAll('#contactForm select[name="type"] option[data-en]');
+    var opts = document.querySelectorAll('#contactForm select[name="type"] option[data-en], #contactForm select[name="referral_source"] option[data-en]');
     for (var oi = 0; oi < opts.length; oi++){
       opts[oi].textContent = opts[oi].getAttribute('data-' + code) || opts[oi].getAttribute('data-en');
     }
+    var cfRefDetail = document.getElementById('cfRefDetail');
+    if (cfRefDetail) cfRefDetail.setAttribute('placeholder', cfRefDetail.getAttribute('data-ph-' + code) || cfRefDetail.getAttribute('data-ph-en') || '');
 
     var wishInp = document.getElementById('sfWishInput');
     if (wishInp) wishInp.setAttribute('placeholder', code === 'ko' ? '예: 호떡, 붕어빵, 회오리감자...' : 'e.g. Hotteok, Bungeoppang, Tornado potato...');
@@ -2975,9 +3000,10 @@ a.foot-fam:hover{border-color:var(--yellow)}
   }
   function cfCompose(data){
     var lines = [];
+    var cfLabels = { referral_source: 'Referral Source', referral_detail: 'Referral Detail' };
     for (var k in data){
       if (Object.prototype.hasOwnProperty.call(data, k) && String(data[k]).trim() && k.charAt(0) !== '_' && k !== 'source') {
-        lines.push(k + ': ' + data[k]);
+        lines.push((cfLabels[k] || k) + ': ' + data[k]);
       }
     }
     lines.push('source: goeunshop.com');
@@ -3001,6 +3027,12 @@ a.foot-fam:hover{border-color:var(--yellow)}
     } catch (err) {
       cfSetStatus('err','err');
     }
+  };
+  window.onCfRefChange = function(sel){
+    var show = ['In-store / Local Referral','Business Partner Referral','Personal Referral','Other'].indexOf(sel.value) !== -1;
+    var wrap = document.getElementById('cfRefDetailWrap');
+    if (wrap) wrap.hidden = !show;
+    if (!show){ var inp = document.getElementById('cfRefDetail'); if (inp) inp.value = ''; }
   };
   window.copyInquiry = function(){
     var form = document.getElementById('contactForm');
