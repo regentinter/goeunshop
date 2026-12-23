@@ -1111,6 +1111,13 @@ a.foot-fam:hover{border-color:var(--yellow)}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
+<style id="xmas-logo-css">
+/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
+.brand > img.is-xmas-logo{height:58px;width:auto;aspect-ratio:723/312}
+@media (max-width:1200px){.brand > img.is-xmas-logo{height:53px}}
+@media (max-width:1180px){.brand > img.is-xmas-logo{height:48px}}
+@media (max-width:720px){.brand > img.is-xmas-logo{height:43px}}
+</style>
 </head>
 <body>
 
@@ -1120,6 +1127,7 @@ a.foot-fam:hover{border-color:var(--yellow)}
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=4" alt="고은이네 Goeunshop" width="1025" height="260">
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){var i=document.querySelector('header.site-header .brand > img:not(.brand-badge)');if(i){i.src='logo-horizontal-xmas.png';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
       <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261218b3" alt="Goeunshop · 고은이네" width="1390" height="178">
     </a>
 
