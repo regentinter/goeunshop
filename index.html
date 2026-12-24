@@ -707,6 +707,15 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .brand .bt small{display:none}
 }
 @media (min-width:961px) and (max-width:1180px){
+  /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
+  .hdr{gap:12px}
+  .main-nav{gap:10px}
+  .main-nav a{font-size:13px}
+}
+@media (min-width:961px) and (max-width:1000px){
+  .main-nav{gap:9px}
+}
+@media (min-width:961px) and (max-width:1180px){
   .hdr-login{padding:10px 11px}
   .hdr-login [data-rcrm-trigger-label]{display:none}
 }
@@ -1142,6 +1151,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
 
     <nav class="main-nav" aria-label="Main">
       <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
+      <a href="#gallery"><span data-lang="en" lang="en">Real store photos</span><span data-lang="th" lang="th">ภาพจริงในร้าน</span><span data-lang="ko" lang="ko">실제 사진</span></a>
       <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
       <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">กิจกรรม</span><span data-lang="ko" lang="ko">이벤트</span></a>
       <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
@@ -1206,9 +1216,9 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
         </div>
 
         <h1>
-          <span data-lang="en" lang="en">One warehouse store.<br><em>Everything</em> your family needs.</span>
+          <span data-lang="en" lang="en">One warehouse store.<br><em>Everything</em> for the whole family.</span>
           <span data-lang="th" lang="th">ร้านโกดังสินค้าที่เดียว<br><em>ครบทุกอย่าง</em>สำหรับทั้งครอบครัว</span>
-          <span data-lang="ko" lang="ko"><span class="ksf-nowrap">창고형 매장</span> <span class="ksf-nowrap">한 곳에</span><br>온 가족이 <em>다</em> 있습니다</span>
+          <span data-lang="ko" lang="ko"><span class="ksf-nowrap">창고형 매장</span> <span class="ksf-nowrap">한 곳에</span><br>온 가족을 위한 <em>모든 것</em>이 있습니다</span>
         </h1>
 
         <p class="lede">
@@ -1547,7 +1557,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow"><span data-lang="en" lang="en">From big sack to hanger</span><span data-lang="th" lang="th">จากกระสอบสู่ไม้แขวน</span><span data-lang="ko" lang="ko">톤백에서 옷걸이까지</span></span>
-        <h2><span data-lang="en" lang="en">Even from big bulk sacks,<br>ironed and hung on hangers</span><span data-lang="th" lang="th">มาเป็นกระสอบ เราก็<br>รีดเรียบกริบแล้วแขวนขาย</span><span data-lang="ko" lang="ko">톤백으로 들어와도,<br>싸~악 다려서 옷걸이에 걸어 팔아요</span></h2>
+        <h2><span data-lang="en" lang="en">Even from big bulk sacks,<br>ironed and hung on hangers</span><span data-lang="th" lang="th">มาเป็นกระสอบ เราก็<br>รีดเรียบกริบแล้วแขวนขาย</span><span data-lang="ko" lang="ko">톤백으로 들어와도,<br>깔끔하게 다려 옷걸이에 걸어 판매합니다</span></h2>
         <p><span data-lang="en" lang="en">Nobody wants a pile of wrinkled clothes in a corner. So we do the opposite: we open every big sack, check each piece, steam-iron it and hang it on a rack. You can pick it up, try it on and choose just like in any other shop.</span><span data-lang="th" lang="th">หลายคนคิดว่าเสื้อผ้าราคาถูกต้องเป็นกองเสื้อผ้ายับ ๆ อยู่มุมหนึ่ง แต่เราทำตรงกันข้าม เราเปิดกระสอบใหญ่ทุกใบออกมาทีละชิ้น ตรวจเช็ก รีดด้วยไอน้ำ แล้วแขวนบนราว ให้คุณหยิบขึ้นมาดู ลองใส่ และเลือกได้เหมือนร้านอื่น ๆ</span><span data-lang="ko" lang="ko">싼 재고라고 해서 구겨진 옷더미를 쌓아 두지 않습니다. 톤백으로 들어온 물량도 하나씩 꺼내 검수하고 스팀 다림질해서 옷걸이에 걸어 진열합니다. 들춰 보고, 입어 보고, 고르는 건 다른 옷가게와 다르지 않습니다.</span></p>
       </div>
       <div class="prep-grid">
@@ -2658,6 +2668,19 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     }
   };
 
+  function syncCrossLinks(code){
+    var as = document.querySelectorAll('a[href*="regentinter.com"]');
+    for (var i=0;i<as.length;i++){
+      var raw = as[i].getAttribute('href') || '';
+      try {
+        var u = new URL(raw, location.href);
+        if (!/(^|\.)regentinter\.com$/i.test(u.hostname)) continue;
+        u.searchParams.set('lang', code);
+        as[i].setAttribute('href', u.toString());
+      } catch(e){}
+    }
+  }
+
   function detectLang(){
     var fromQuery = '';
     try { fromQuery = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch(e){}
@@ -2687,6 +2710,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     if (LANGS.indexOf(code) === -1) code = 'en';
     document.documentElement.setAttribute('data-lang-active', code);
     document.documentElement.setAttribute('lang', code);
+    syncCrossLinks(code);
 
     var btns = document.querySelectorAll('[data-lang-btn]');
     for (var i = 0; i < btns.length; i++){
