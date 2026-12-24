@@ -1117,8 +1117,13 @@ a.foot-fam:hover{border-color:var(--yellow)}
 @media (max-width:1200px){.brand > img.is-xmas-logo{height:44px}}
 @media (max-width:1180px){.brand > img.is-xmas-logo{height:40px}}
 @media (max-width:720px){.brand > img.is-xmas-logo{height:40px}}
-.xmas-garland-bar{height:36px;width:100%;background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
-@media (max-width:720px){.xmas-garland-bar{height:26px}}
+/* [2026-12-24] 스크롤해도 가랜드 + 그 아래 색색 라인(rainbow-bar)을 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) */
+html.xmas-season{scroll-padding-top:42px}
+html.xmas-season body{padding-top:42px}
+.xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:36px;width:100%;background-color:var(--cream);background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
+html.xmas-season .rainbow-bar{position:fixed;left:0;right:0;top:36px;z-index:65;height:6px}
+html.xmas-season .site-header{top:42px}
+@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .rainbow-bar{top:26px}html.xmas-season .site-header{top:32px}}
 /* 시즌 가랜드가 헤더 위에 36px를 더하면 sticky 헤더 안 fixed 드로어(translateY(-120%))의 아래 끝이 가랜드 위로 36px 드러나므로, 시즌에만 완전히 숨긴다 */
 html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 60px))}
 </style>
