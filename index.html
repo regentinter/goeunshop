@@ -142,7 +142,7 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
 .brand{display:flex;align-items:flex-end;flex:0 0 auto;gap:9px}
 /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 44px · 태블릿(≤1024) 40px · 모바일(≤768) 32px · 초소형(≤360) 28px (기본·시즌 동일) */
-.brand > img:not(.brand-badge){height:44px;width:auto;max-width:100%;display:block}
+.brand > img:not(.brand-badge){height:56px;width:auto;max-width:100%;display:block}
 .brand-badge{height:17px;width:auto;display:block;flex:0 0 auto;margin-bottom:3px}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -359,9 +359,10 @@ body.nav-open .drawer{transform:translateY(0)}
 .site-footer{background:#2A2526;color:rgba(255,249,244,.78);padding:0 0 26px;margin-top:0}
 .foot-strip{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:52px;padding-bottom:34px}
-.foot-brand{display:inline-block;background:#fff;border-radius:22px;padding:16px 22px;margin-bottom:20px;max-width:100%;box-shadow:0 10px 26px rgba(0,0,0,.22)}
-.foot-brand img{display:block;height:auto;width:auto;max-height:104px;max-width:100%;padding:0;margin:0}
-@media (max-width:720px){.foot-brand{padding:12px 16px;border-radius:18px}.foot-brand img{max-height:84px}}
+/* [2026-12-25] 푸터 로고 — 3사이트 공통 높이 PC 44px · 모바일(≤768) 36px. 거대 흰 카드(396×100) → 흰색 라운드 박스 + 1200×360 통일 캔버스 로고 */
+.foot-brand{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:5px 12px;margin-bottom:20px;max-width:100%;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.foot-brand img{display:block;height:44px;width:auto;max-width:100%;aspect-ratio:1200/360;padding:0;margin:0}
+@media (max-width:768px){.foot-brand{padding:4px 10px}.foot-brand img{height:36px}}
 .site-footer p{font-size:14px;line-height:1.75}
 .site-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 14px}
 .site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,249,244,.82)}
@@ -694,7 +695,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
-  .brand > img:not(.brand-badge){height:44px}
+  .brand > img:not(.brand-badge){height:56px}
   .main-nav{gap:16px}
   .main-nav a{font-size:14px}
 }
@@ -703,12 +704,12 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .main-nav a{font-size:13.5px}
   .hero-grid{gap:36px}
   .brand{gap:7px}
-  .brand > img:not(.brand-badge){height:44px}
+  .brand > img:not(.brand-badge){height:56px}
   .brand-badge{height:14px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ .brand > img:not(.brand-badge){height:40px} }
-@media (max-width:768px){ .brand > img:not(.brand-badge){height:32px} }
+@media (max-width:1024px){ .brand > img:not(.brand-badge){height:48px} }
+@media (max-width:768px){ .brand > img:not(.brand-badge){height:38px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -764,7 +765,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .prep h2{font-size:clamp(21px,6.5vw,28px)}
   .hdr{gap:10px}
   .brand{gap:8px}
-  .brand > img:not(.brand-badge){height:32px}
+  .brand > img:not(.brand-badge){height:38px}
   .brand-badge{display:none}
   .brand .bt b{font-size:18px}
   .lang{padding:2px;gap:1px}
@@ -1121,16 +1122,16 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ .brand > img:not(.brand-badge){height:28px} }
+@media (max-width:360px){ .brand > img:not(.brand-badge){height:32px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
-.brand > img.is-xmas-logo{height:44px;width:auto;aspect-ratio:1200/360}
-@media (max-width:1024px){.brand > img.is-xmas-logo{height:40px}}
-@media (max-width:768px){.brand > img.is-xmas-logo{height:32px}}
-@media (max-width:720px){.brand > img.is-xmas-logo{height:32px}}
-@media (max-width:360px){.brand > img.is-xmas-logo{height:28px}}
+.brand > img.is-xmas-logo{height:56px;width:auto;aspect-ratio:1200/360}
+@media (max-width:1024px){.brand > img.is-xmas-logo{height:48px}}
+@media (max-width:768px){.brand > img.is-xmas-logo{height:38px}}
+@media (max-width:720px){.brand > img.is-xmas-logo{height:38px}}
+@media (max-width:360px){.brand > img.is-xmas-logo{height:32px}}
 /* [2026-12-24] 스크롤해도 가랜드 + 그 아래 색색 라인(rainbow-bar)을 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) */
 html.xmas-season{scroll-padding-top:42px}
 html.xmas-season body{padding-top:42px}
@@ -2288,7 +2289,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop — home">
-        <img src="footer-logo-horizontal.png?v=4" alt="Goeunshop 고은이네" width="1025" height="260" loading="lazy" decoding="async">
+        <img src="footer-logo-horizontal.png?v=5" alt="Goeunshop 고은이네" width="1200" height="360" loading="lazy" decoding="async">
       </a>
       <p>
         <span data-lang="en" lang="en">A warehouse store for the whole family, just outside Bangkok.</span>
@@ -2358,7 +2359,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     <button type="button" class="foot-lawbtn" onclick="openDocModal('privacyModal')"><span data-lang="en" lang="en">Privacy Policy (PDPA)</span><span data-lang="th" lang="th">นโยบายความเป็นส่วนตัว (PDPA)</span><span data-lang="ko" lang="ko">개인정보처리방침 (태국 PDPA)</span></button>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Goeunshop</span>
+    <span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span>
     <span>www.goeunshop.com</span>
   </div>
 </footer>
