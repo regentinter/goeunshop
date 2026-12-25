@@ -92,7 +92,7 @@
   --white:#fff;
   --line:rgba(46,42,42,.12);
   --line-strong:rgba(46,42,42,.22);
-  --hdr:108px; /* [2026-12-25] 로고(64) + 부제 배지(17) + 간격(3) = 84 + 상하 숨통 24 */
+  --hdr:108px; /* [2026-12-25] 로고(64) + 3개국어 부제 배지(20) + 간격(3) = 87 + 상하 숨통 21 */
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -144,8 +144,8 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;gap:3px}
 /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) */
 .brand > img:not(.brand-badge){height:64px;width:auto;max-width:100%;display:block}
-/* [2026-12-25] 부제 배지는 로고 높이에 비례 — 64→17px · 54→14px · 42→11px · 34→9px (1390×178 비율 유지) */
-.brand-badge{height:17px;width:auto;display:block;flex:0 0 auto;margin:0 auto}
+/* [2026-12-25] 부제 배지(고은이네 · Goeunshop · โกอึนช้อป, 2172×209)는 로고 높이에 비례 — 64→20px · 54→16.5px · 42→13px · 34→10.5px. 태국어 윗표시로 PNG가 178→209px 높아져, 같은 글자 크기(40px×20/209=15.3px)를 유지하도록 높이를 보정함 */
+.brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0 auto}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
@@ -709,8 +709,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .brand > img:not(.brand-badge){height:64px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ :root{--hdr:92px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:14px} }
-@media (max-width:768px){ :root{--hdr:74px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:11px} }
+@media (max-width:1024px){ :root{--hdr:92px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} }
+@media (max-width:768px){ :root{--hdr:74px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -1121,7 +1121,7 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ .brand > img:not(.brand-badge){height:34px} .brand-badge{height:9px} }
+@media (max-width:360px){ .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
@@ -1151,7 +1151,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=5" alt="고은이네 Goeunshop" width="1200" height="360">
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.site-header .brand > img:not(.brand-badge)');if(i){i.src='logo-horizontal-xmas.png?v=8';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
-      <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261218b3" alt="Goeunshop · 고은이네" width="1390" height="178">
+      <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261225k" alt="고은이네 · Goeunshop · โกอึนช้อป" width="2172" height="209">
     </a>
 
     <nav class="main-nav" aria-label="Main">
