@@ -92,7 +92,7 @@
   --white:#fff;
   --line:rgba(46,42,42,.12);
   --line-strong:rgba(46,42,42,.22);
-  --hdr:70px;
+  --hdr:84px;
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -141,8 +141,8 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
 .brand{display:flex;align-items:flex-end;flex:0 0 auto;gap:9px}
-/* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 44px · 태블릿(≤1024) 40px · 모바일(≤768) 32px · 초소형(≤360) 28px (기본·시즌 동일) */
-.brand > img:not(.brand-badge){height:56px;width:auto;max-width:100%;display:block}
+/* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) */
+.brand > img:not(.brand-badge){height:64px;width:auto;max-width:100%;display:block}
 .brand-badge{height:17px;width:auto;display:block;flex:0 0 auto;margin-bottom:3px}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -695,7 +695,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
-  .brand > img:not(.brand-badge){height:56px}
+  .brand > img:not(.brand-badge){height:64px}
   .main-nav{gap:16px}
   .main-nav a{font-size:14px}
 }
@@ -704,12 +704,12 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .main-nav a{font-size:13.5px}
   .hero-grid{gap:36px}
   .brand{gap:7px}
-  .brand > img:not(.brand-badge){height:56px}
+  .brand > img:not(.brand-badge){height:64px}
   .brand-badge{height:14px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ .brand > img:not(.brand-badge){height:48px} }
-@media (max-width:768px){ .brand > img:not(.brand-badge){height:38px} }
+@media (max-width:1024px){ :root{--hdr:70px} .brand > img:not(.brand-badge){height:54px} }
+@media (max-width:768px){ .brand > img:not(.brand-badge){height:42px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -724,7 +724,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .hdr-login [data-rcrm-trigger-label]{display:none}
 }
 @media (max-width:960px){
-  :root{--hdr:64px}
+  :root{--hdr:70px}
   .main-nav{display:none}
   .nav-toggle{display:flex;margin-left:0;flex:0 0 auto}
   .lang{margin-left:auto}
@@ -765,7 +765,7 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .prep h2{font-size:clamp(21px,6.5vw,28px)}
   .hdr{gap:10px}
   .brand{gap:8px}
-  .brand > img:not(.brand-badge){height:38px}
+  .brand > img:not(.brand-badge){height:42px}
   .brand-badge{display:none}
   .brand .bt b{font-size:18px}
   .lang{padding:2px;gap:1px}
@@ -1122,16 +1122,16 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ .brand > img:not(.brand-badge){height:32px} }
+@media (max-width:360px){ .brand > img:not(.brand-badge){height:34px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
-.brand > img.is-xmas-logo{height:56px;width:auto;aspect-ratio:1200/360}
-@media (max-width:1024px){.brand > img.is-xmas-logo{height:48px}}
-@media (max-width:768px){.brand > img.is-xmas-logo{height:38px}}
-@media (max-width:720px){.brand > img.is-xmas-logo{height:38px}}
-@media (max-width:360px){.brand > img.is-xmas-logo{height:32px}}
+.brand > img.is-xmas-logo{height:64px;width:auto;aspect-ratio:1200/360}
+@media (max-width:1024px){.brand > img.is-xmas-logo{height:54px}}
+@media (max-width:768px){.brand > img.is-xmas-logo{height:42px}}
+@media (max-width:720px){.brand > img.is-xmas-logo{height:42px}}
+@media (max-width:360px){.brand > img.is-xmas-logo{height:34px}}
 /* [2026-12-24] 스크롤해도 가랜드 + 그 아래 색색 라인(rainbow-bar)을 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) */
 html.xmas-season{scroll-padding-top:42px}
 html.xmas-season body{padding-top:42px}
