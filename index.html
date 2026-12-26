@@ -92,7 +92,8 @@
   --white:#fff;
   --line:rgba(46,42,42,.12);
   --line-strong:rgba(46,42,42,.22);
-  --hdr:108px; /* [2026-12-25] 로고(64) + 3개국어 부제 배지(20) + 간격(3) = 87 + 상하 숨통 21 */
+  /* [2026-12-26] 헤더 2단 재구성 — 1단(--hdr-row: 로고 64 + 상하 12+12 = 88) + 2단(--hdr-sub: 배지 20 + 상하 8+8 + 구분선 1 = 37) = --hdr 125 (section scroll-margin·drawer 오프셋에 쓰임) */
+  --hdr-row:88px;--hdr-sub:37px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -103,9 +104,10 @@
   --price-now:#111827;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:6px}
 body{
   margin:0;
+  padding-top:6px; /* [2026-12-26] 상단 고정 rainbow-bar(6px)만큼 본문을 내려 맨 위 콘텐츠 가림 방지 (xmas-season 규칙이 우선) */
   background:var(--cream);
   color:var(--ink);
   font-family:Pretendard,'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -128,24 +130,29 @@ html[data-lang-active="en"] [data-lang]:not([data-lang="en"]),
 html[data-lang-active="th"] [data-lang]:not([data-lang="th"]),
 html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !important}
 
-.rainbow-bar{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
+/* [2026-12-26] 색색 라인(rainbow-bar)은 스크롤해도 화면 맨 위에 항상 고정 — 평상시 top:0·6px, 크리스마스 시즌은 가랜드 아래(top:36px/26px) 규칙이 우선 */
+.rainbow-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:6px;pointer-events:none;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
 
 /* ---------- header ---------- */
 .site-header{
-  position:sticky;top:0;z-index:60;
+  position:sticky;top:6px;z-index:60; /* [2026-12-26] 고정 rainbow-bar(6px) 바로 아래에 붙도록 — xmas-season은 top:42px/32px 규칙이 우선 */
   background:rgba(255,249,244,.94);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
   transition:box-shadow .25s ease,border-color .25s ease;
 }
 .site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
-.hdr{display:flex;align-items:center;gap:22px;height:var(--hdr)}
+.hdr{display:flex;align-items:center;gap:22px;height:var(--hdr-row)}
 /* [2026-12-25] Goeunshop · 고은이네 배지를 로고 오른쪽 → 로고 바로 아래 가운데로 (iamregent .aka와 같은 세로 스택) */
-.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;gap:3px}
+/* [2026-12-26] 1단 왼쪽 = 로고 이미지 단독 (배지 이미지는 2단 .hdr-sub 왼쪽으로 이동) */
+.brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto}
 /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) */
 .brand > img:not(.brand-badge){height:64px;width:auto;max-width:100%;display:block}
 /* [2026-12-25] 부제 배지(고은이네 · Goeunshop · โกอึนช้อป, 2172×209)는 로고 높이에 비례 — 64→20px · 54→16.5px · 42→13px · 34→10.5px. 태국어 윗표시로 PNG가 178→209px 높아져, 같은 글자 크기(40px×20/209=15.3px)를 유지하도록 높이를 보정함 */
-.brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0 auto}
+.brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0}
+/* [2026-12-26] 헤더 2단 서브 줄 — 1단(로고·메뉴) 아래 연한 구분선, 왼쪽에 3개국어 배지 (iamregent .brand-wrap/.aka와 같은 구조) */
+.hdr-sub{border-top:1px solid var(--line)}
+.hdr-sub .wrap{display:flex;align-items:center;padding-top:8px;padding-bottom:8px}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap;transition:color .18s ease,transform .18s ease}
@@ -720,8 +727,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .brand > img:not(.brand-badge){height:64px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ :root{--hdr:92px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} }
-@media (max-width:768px){ :root{--hdr:74px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} }
+@media (max-width:1024px){ :root{--hdr-row:74px;--hdr-sub:31.5px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} .hdr-sub .wrap{padding-top:7px;padding-bottom:7px} }
+@media (max-width:768px){ :root{--hdr-row:58px;--hdr-sub:26px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} .hdr-sub .wrap{padding-top:6px;padding-bottom:6px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -1132,7 +1139,7 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} }
+@media (max-width:360px){ :root{--hdr-row:50px;--hdr-sub:23.5px} .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
@@ -1162,7 +1169,6 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=5" alt="고은이네 Goeunshop" width="1200" height="360">
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.site-header .brand > img:not(.brand-badge)');if(i){i.src='logo-horizontal-xmas.png?v=8';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
-      <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261225k" alt="고은이네 · Goeunshop · โกอึนช้อป" width="2172" height="209">
     </a>
 
     <nav class="main-nav" aria-label="Main">
@@ -1181,6 +1187,13 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
     </div>
 
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
+  </div>
+
+  <!-- [2026-12-26] 2단 서브 줄 — 1단(로고·메뉴)과 연한 구분선으로 나뉜 배지 줄, 왼쪽에 고은이네 · Goeunshop · โกอึนช้อป -->
+  <div class="hdr-sub">
+    <div class="wrap">
+      <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261225k" alt="고은이네 · Goeunshop · โกอึนช้อป" width="2172" height="209">
+    </div>
   </div>
 
   <div class="drawer" id="drawer">
