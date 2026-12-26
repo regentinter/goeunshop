@@ -181,7 +181,8 @@ body.ws-member .drawer-login{display:flex}
 .nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
 .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
 .nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
-.drawer{position:fixed;inset:calc(var(--hdr) + 6px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(-120%);transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
+/* [2026-12-26] 닫힌 드로어가 화면 위로 삐져나오지 않게(시즌 해제 후 데스크톱 상단에 '쿠폰 받기' 버튼 일부가 보이던 문제) — 헤더 높이와 무관하게 완전히 위로 */
+.drawer{position:fixed;inset:calc(var(--hdr) + 6px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(calc(-100% - var(--hdr) - 20px));transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
 body.nav-open .drawer{transform:translateY(0)}
 .drawer a{display:block;padding:13px 0;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
 .drawer a:last-of-type{border-bottom:0}
@@ -1125,13 +1126,13 @@ a.foot-fam:hover{border-color:var(--yellow)}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
-/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
+/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/25 23:59 (2026-12-26 시즌 종료 변경) (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
 .brand > img.is-xmas-logo{height:64px;width:auto;aspect-ratio:1200/360}
 @media (max-width:1024px){.brand > img.is-xmas-logo{height:54px}}
 @media (max-width:768px){.brand > img.is-xmas-logo{height:42px}}
 @media (max-width:720px){.brand > img.is-xmas-logo{height:42px}}
 @media (max-width:360px){.brand > img.is-xmas-logo{height:34px}}
-/* [2026-12-24] 스크롤해도 가랜드 + 그 아래 색색 라인(rainbow-bar)을 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) */
+/* [2026-12-24] 스크롤해도 가랜드 + 그 아래 색색 라인(rainbow-bar)을 화면 맨 위에 고정 (시즌 12/1~12/25에만 xmas-season/가랜드가 존재) */
 html.xmas-season{scroll-padding-top:42px}
 html.xmas-season body{padding-top:42px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:36px;width:100%;background-color:var(--cream);background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
@@ -1150,7 +1151,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=5" alt="고은이네 Goeunshop" width="1200" height="360">
-      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.site-header .brand > img:not(.brand-badge)');if(i){i.src='logo-horizontal-xmas.png?v=8';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.site-header .brand > img:not(.brand-badge)');if(i){i.src='logo-horizontal-xmas.png?v=8';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
       <img class="brand-badge" src="assets/goeunshop-name-badge.png?v=20261225k" alt="고은이네 · Goeunshop · โกอึนช้อป" width="2172" height="209">
     </a>
 
