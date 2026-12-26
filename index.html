@@ -94,7 +94,7 @@
   --line-strong:rgba(46,42,42,.22);
   /* [2026-12-26] 헤더 2단 재구성 + 간격 바짝 축소 — 1단(--hdr-row: 로고 64 + 상하 6+6 = 76) + 2단(--hdr-sub: 배지 20 + 상하 4.5+4.5 + 구분선 1 = 30) = --hdr 106 (y=0 두 줄 합)
      [2026-12-26] 스크롤 고정은 1단(.hdr-bar)만 — 고정 위치 --hdr-stick-top(6px 무지개 바 아래) + 1단(--hdr-row) + 1px 선 = 고정 높이 (section scroll-margin·drawer 오프셋에 쓰임). xmas-season 은 --hdr-stick-top 42px/32px 규칙이 우선 */
-  --hdr-row:76px;--hdr-sub:30px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));--hdr-stick-top:6px;
+  --hdr-util:32px;--hdr-row:76px;--hdr-sub:30px;--hdr:calc(var(--hdr-util) + var(--hdr-row) + var(--hdr-sub));--hdr-stick-top:6px;
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -125,6 +125,8 @@ p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 /* [2026-12-26] 2단은 스크롤 아웃되므로 앵커 여백은 고정된 1단 높이(html scroll-padding-top 6px + --hdr-row + 1px 선 + 2px 여유)에 맞춤 */
 section{scroll-margin-top:calc(var(--hdr-row) + 3px)}
+/* [2026-12-26] 영업시간(#hours) 앵커 — 이 li 는 .reveal(translateY 20px→0) 안에 있어 첫 클릭 때 20px 만큼 덜 올라오므로 scroll-margin 에 20px 를 더해 보정(이미 reveal 된 뒤엔 20px 여유) */
+#hours{scroll-margin-top:calc(var(--hdr-row) + 23px)}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 26px}
 
 /* language switching: only the active language renders */
@@ -147,6 +149,61 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
   transition:box-shadow .25s ease,border-color .25s ease;
 }
 .site-header.scrolled .hdr-bar{box-shadow:0 10px 30px rgba(46,42,42,.08)}
+
+/* [2026-12-26] 삼성전자 스타일 초슬림 상단 유틸바(.hdr-util) — 우측 정렬 보조/패밀리 이동(↗) + 원형 국기 3개(TH·US·KR).
+   높이 32px · 은은한 #FFFDFB + 얇은 하단선 · 일반 흐름이라 스크롤하면 위로 올라가 사라지고, 1단(.hdr-bar)만 sticky 고정 */
+.hdr-util{background:#FFFDFB;border-bottom:1px solid var(--line)}
+.hdr-util .wrap{display:flex;align-items:center;gap:16px;height:var(--hdr-util)}
+.util-links{display:flex;align-items:center;gap:18px;margin-left:auto;min-width:0}
+.util-links a{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--ink-soft);white-space:nowrap;transition:color .16s ease,transform .16s ease}
+.util-links a .util-ext{width:10px;height:10px;flex:0 0 auto;opacity:.7}
+.util-links a:focus-visible{color:#E11D74}
+@media (hover:hover) and (pointer:fine){ .util-links a:hover{color:#E11D74;transform:translateY(-1px)} }
+/* [2026-12-26] 1단 우측 끝 얇은 라인 🔍 돋보기 버튼 */
+.hdr-search-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:color .18s ease,transform .18s ease,background .18s ease}
+.hdr-search-btn svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hdr-search-btn:focus-visible{outline:2px solid #E11D74;outline-offset:2px;color:#E11D74}
+@media (hover:hover) and (pointer:fine){ .hdr-search-btn:hover{color:#E11D74;transform:translateY(-1px)} }
+.site-header.search-open .hdr-search-btn{color:#E11D74}
+/* [2026-12-26] 헤더 검색 패널 — .hdr-bar 안에서 max-height 0 → 열림 슬라이드 다운(1단 sticky 와 함께 따라온다) */
+.hdr-search{overflow:hidden;max-height:0;opacity:0;visibility:hidden;background:#FFFDFB;border-bottom:0 solid var(--line);transition:max-height .3s cubic-bezier(.4,0,.2,1),opacity .2s ease,visibility 0s linear .3s}
+.hdr-search.open{max-height:84px;opacity:1;visibility:visible;border-bottom:1px solid var(--line);transition:max-height .3s cubic-bezier(.4,0,.2,1),opacity .2s ease,visibility 0s}
+.hdr-search .wrap{padding-top:6px;padding-bottom:14px}
+.gs-search-form{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 18px;background:#fff;border:1.6px solid var(--line-strong);border-radius:999px;transition:border-color .16s,box-shadow .16s}
+.gs-search-form:focus-within{border-color:#E11D74;box-shadow:0 0 0 4px rgba(225,29,116,.12)}
+.gs-search-ico{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:#E11D74;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gs-search-input{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);-webkit-appearance:none;appearance:none}
+.gs-search-input::placeholder{color:#9A918F;font-weight:400;opacity:1}
+.gs-search-input::-webkit-search-cancel-button,.gs-search-input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.gs-search-count{flex:0 0 auto;display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;color:#E11D74;white-space:nowrap}
+.gs-search-count[hidden],.gs-search-count [hidden]{display:none}
+.gs-search-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);cursor:pointer;transition:color .16s,background .16s}
+.gs-search-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gs-search-close:hover{color:#E11D74;background:#FFF1F6}
+/* [2026-12-26] 검색 필터로 숨긴 #products 항목 */
+#products .gs-hide{display:none !important}
+@media (max-width:720px){
+  .hdr-util .wrap{gap:10px}
+  .util-links{gap:12px}
+  .util-links a{font-size:12px}
+  /* 모바일은 좁아서 내부 앵커(오시는 길·영업시간)는 유틸바에서 숨김 — 드로어·본문 #visit 에 그대로 있음. 패밀리 3사(↗) + 국기 3개만 */
+  .util-links a[href^="#"]{display:none}
+  .hdr-search .wrap{padding-top:2px;padding-bottom:10px}
+  .gs-search-form{height:44px;padding-left:14px;gap:8px}
+  .gs-search-input{font-size:14px}
+}
+@media (max-width:390px){
+  .util-links{gap:9px}
+  .util-links a{font-size:11px}
+  .util-links a .util-ext{width:8px;height:8px}
+  .gs-search-count{font-size:11.5px}
+}
+@media (max-width:360px){
+  .util-links{gap:7px}
+  .util-links a{font-size:10.5px}
+  .hdr-search-btn{width:36px;height:36px}
+  .hdr-search-btn svg{width:20px;height:20px}
+}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr-row)}
 /* [2026-12-25] Goeunshop · 고은이네 배지를 로고 오른쪽 → 로고 바로 아래 가운데로 (iamregent .aka와 같은 세로 스택) */
 /* [2026-12-26] 1단 왼쪽 = 로고 이미지 단독 (배지 이미지는 2단 .hdr-sub 왼쪽으로 이동) */
@@ -785,7 +842,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
 @media (max-width:960px){
   .main-nav{display:none}
   .nav-toggle{display:flex;margin-left:0;flex:0 0 auto}
-  .lang{margin-left:auto}
+  /* [2026-12-26] .lang 은 상단 유틸바(.hdr-util)로 이동 — 여기서는 🔍 검색 버튼이 margin-left:auto 로 우측에 붙는다 */
+  .hdr-search-btn{margin-left:auto}
   .hero{padding:40px 0 48px}
   .hero-grid{grid-template-columns:1fr;gap:38px}
   .hero-art{order:-1}
@@ -1202,7 +1260,26 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
 <div class="rainbow-bar" aria-hidden="true"></div>
 
 <header class="site-header" id="top">
-  <!-- [2026-12-26] 1단(로고+메뉴+언어탭)만 sticky 고정 — .hdr-bar 가 맨 위 6px 무지개 바 아래 붙어 페이지 끝까지 따라온다. 2단 .hdr-sub 는 일반 흐름(스크롤 아웃) -->
+  <!-- [2026-12-26] 삼성전자 스타일 초슬림 상단 유틸바 — 우측 정렬 보조·패밀리 이동(↗) + 원형 국기 3개(TH·US·KR). 일반 흐름(스크롤하면 위로 올라감) -->
+  <div class="hdr-util">
+    <div class="wrap">
+      <nav class="util-links" aria-label="Shortcuts">
+        <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
+        <a href="#hours"><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาทำการ</span><span data-lang="ko" lang="ko">영업시간</span></a>
+        <a href="https://regentinter.com/" target="_blank" rel="noopener">Regent<svg class="util-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent<svg class="util-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="https://www.samyanglensmallth.com/" target="_blank" rel="noopener">SAMYANG<svg class="util-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+      <!-- [2026-12-26] 3안 · 초미니멀 원형 국기 3개 — 캐논 SVG(TH·US·KR), #E11D74 마젠타 링, 박스 0개. 클릭 시 기존 setLang(code,true) 그대로 -->
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="th" onclick="setLang('th',true)" aria-pressed="false" aria-label="ภาษาไทย" title="ภาษาไทย"><svg class="lf-ico" focusable="false" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="gsf-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-th)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="16" fill="#F4F5F8"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></button>
+        <button type="button" data-lang-btn="en" onclick="setLang('en',true)" aria-pressed="true" class="active" aria-label="English" title="English"><svg class="lf-ico" focusable="false" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="gsf-us"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-us)"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0.00" width="24" height="1.95" fill="#B22234"/><rect y="3.69" width="24" height="1.95" fill="#B22234"/><rect y="7.38" width="24" height="1.95" fill="#B22234"/><rect y="11.08" width="24" height="1.95" fill="#B22234"/><rect y="14.77" width="24" height="1.95" fill="#B22234"/><rect y="18.46" width="24" height="1.95" fill="#B22234"/><rect y="22.15" width="24" height="1.95" fill="#B22234"/><rect width="12.8" height="12.92" fill="#3C3B6E"/><circle cx="1.40" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></button>
+        <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false" aria-label="한국어" title="한국어"><svg class="lf-ico" focusable="false" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="gsf-kr"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-kr)"><rect width="24" height="24" fill="#FFFFFF"/><g transform="translate(12,12) scale(0.39)"><g transform="rotate(33.69)"><circle r="12" fill="#CD2E3A"/><path d="M-12,0 A12,12 0 0,0 12,0 A6,6 0 0,0 0,0 A6,6 0 0,1 -12,0 Z" fill="#0047A0"/></g><g transform="rotate(123.69)"><rect x="-6" y="18" width="12" height="2" fill="#000"/><rect x="-6" y="21" width="12" height="2" fill="#000"/><rect x="-6" y="24" width="12" height="2" fill="#000"/></g><g transform="rotate(-56.31)"><rect x="-6" y="18" width="5.5" height="2" fill="#000"/><rect x="0.5" y="18" width="5.5" height="2" fill="#000"/><rect x="-6" y="21" width="5.5" height="2" fill="#000"/><rect x="0.5" y="21" width="5.5" height="2" fill="#000"/><rect x="-6" y="24" width="5.5" height="2" fill="#000"/><rect x="0.5" y="24" width="5.5" height="2" fill="#000"/></g><g transform="rotate(-123.69)"><rect x="-6" y="18" width="5.5" height="2" fill="#000"/><rect x="0.5" y="18" width="5.5" height="2" fill="#000"/><rect x="-6" y="21" width="12" height="2" fill="#000"/><rect x="-6" y="24" width="5.5" height="2" fill="#000"/><rect x="0.5" y="24" width="5.5" height="2" fill="#000"/></g><g transform="rotate(56.31)"><rect x="-6" y="18" width="12" height="2" fill="#000"/><rect x="-6" y="21" width="5.5" height="2" fill="#000"/><rect x="0.5" y="21" width="5.5" height="2" fill="#000"/><rect x="-6" y="24" width="12" height="2" fill="#000"/></g></g><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="0.8"/></g></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [2026-12-26] 1단(로고+메뉴+🔍)만 sticky 고정 — .hdr-bar 가 맨 위 6px 무지개 바 아래 붙어 페이지 끝까지 따라온다. 2단 .hdr-sub 는 일반 흐름(스크롤 아웃) -->
   <div class="hdr-bar">
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
@@ -1216,17 +1293,23 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
       <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
       <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">กิจกรรม</span><span data-lang="ko" lang="ko">이벤트</span></a>
       <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
-      <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
     </nav>
 
-    <!-- [2026-12-26] 언어팩 3안 · 작은 원형 국기만(초미니멀) — 순수 인라인 SVG 원형 국기 3개(TH · EN · KR, 이모지 금지). 클릭 시 기존 setLang(code,true) 그대로 -->
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang-btn="th" onclick="setLang('th',true)" aria-pressed="false" aria-label="ภาษาไทย" title="ภาษาไทย"><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><clipPath id="gsf-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-th)"><rect width="24" height="24" fill="#F4F5F8"/><rect width="24" height="4" fill="#A51931"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><rect y="20" width="24" height="4" fill="#A51931"/><circle cx="12" cy="12" r="11.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.2"/></g></svg></button>
-      <button type="button" data-lang-btn="en" onclick="setLang('en',true)" aria-pressed="true" class="active" aria-label="English" title="English"><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><clipPath id="gsf-us"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-us)"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0.00" width="24" height="1.85" fill="#B22234"/><rect y="3.69" width="24" height="1.85" fill="#B22234"/><rect y="7.38" width="24" height="1.85" fill="#B22234"/><rect y="11.08" width="24" height="1.85" fill="#B22234"/><rect y="14.77" width="24" height="1.85" fill="#B22234"/><rect y="18.46" width="24" height="1.85" fill="#B22234"/><rect y="22.15" width="24" height="1.85" fill="#B22234"/><rect x="-4.00" y="0" width="18.24" height="12.93" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="12.00" cy="0.55" r=".5"/><circle cx="7.50" cy="1.85" r=".5"/><circle cx="10.55" cy="1.85" r=".5"/><circle cx="5.95" cy="3.15" r=".5"/><circle cx="9.00" cy="3.15" r=".5"/><circle cx="12.00" cy="3.15" r=".5"/><circle cx="4.45" cy="4.45" r=".5"/><circle cx="7.50" cy="4.45" r=".5"/><circle cx="10.55" cy="4.45" r=".5"/><circle cx="2.90" cy="5.75" r=".5"/><circle cx="5.95" cy="5.75" r=".5"/><circle cx="9.00" cy="5.75" r=".5"/><circle cx="12.00" cy="5.75" r=".5"/><circle cx="4.45" cy="7.05" r=".5"/><circle cx="7.50" cy="7.05" r=".5"/><circle cx="10.55" cy="7.05" r=".5"/><circle cx="2.90" cy="8.30" r=".5"/><circle cx="5.95" cy="8.30" r=".5"/><circle cx="9.00" cy="8.30" r=".5"/><circle cx="12.00" cy="8.30" r=".5"/><circle cx="1.40" cy="9.60" r=".5"/><circle cx="4.45" cy="9.60" r=".5"/><circle cx="7.50" cy="9.60" r=".5"/><circle cx="10.55" cy="9.60" r=".5"/><circle cx="2.90" cy="10.90" r=".5"/><circle cx="5.95" cy="10.90" r=".5"/><circle cx="9.00" cy="10.90" r=".5"/><circle cx="12.00" cy="10.90" r=".5"/></g><circle cx="12" cy="12" r="11.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.2"/></g></svg></button>
-      <button type="button" data-lang-btn="ko" onclick="setLang('ko',true)" aria-pressed="false" aria-label="한국어" title="한국어"><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><clipPath id="gsf-kr"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#gsf-kr)"><rect width="24" height="24" fill="#FFFFFF"/><g transform="rotate(-56.3 12 12)"><path fill="#CD2E3A" d="M12 5.6a6.4 6.4 0 0 1 0 12.8Z"/><path fill="#0047A0" d="M12 5.6a6.4 6.4 0 0 0 0 12.8A3.2 3.2 0 0 0 12 12Z"/><circle cx="12" cy="8.80" r="3.2" fill="#CD2E3A"/><path stroke="#FFFFFF" stroke-width=".55" d="M12 12.00v3.52"/></g><g transform="translate(5.76 5.76) rotate(-45)" fill="#000"><rect x="-3.2" y="-2.14" width="6.4" height="1.07" rx=".12"/><rect x="-3.2" y="-0.54" width="6.4" height="1.07" rx=".12"/><rect x="-3.2" y="1.06" width="6.4" height="1.07" rx=".12"/></g><g transform="translate(18.240000000000002 18.240000000000002) rotate(-45)" fill="#000"><rect x="-3.20" y="-2.14" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="-2.14" width="2.64" height="1.07" rx=".12"/><rect x="-3.20" y="-0.54" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="-0.54" width="2.64" height="1.07" rx=".12"/><rect x="-3.20" y="1.06" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="1.06" width="2.64" height="1.07" rx=".12"/></g><g transform="translate(18.240000000000002 5.76) rotate(45)" fill="#000"><rect x="-3.20" y="-2.14" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="-2.14" width="2.64" height="1.07" rx=".12"/><rect x="-3.2" y="-0.54" width="6.4" height="1.07" rx=".12"/><rect x="-3.20" y="1.06" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="1.06" width="2.64" height="1.07" rx=".12"/></g><g transform="translate(5.76 18.240000000000002) rotate(45)" fill="#000"><rect x="-3.2" y="-2.14" width="6.4" height="1.07" rx=".12"/><rect x="-3.20" y="-0.54" width="2.64" height="1.07" rx=".12"/><rect x="0.56" y="-0.54" width="2.64" height="1.07" rx=".12"/><rect x="-3.2" y="1.06" width="6.4" height="1.07" rx=".12"/></g><circle cx="12" cy="12" r="11.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.2"/></g></svg></button>
-    </div>
+    <!-- [2026-12-26] 우측 끝 얇은 라인 🔍 돋보기 — 클릭 시 검색 패널이 슬라이드 다운 (#products 제품 필터) -->
+    <button class="hdr-search-btn" id="hdrSearchBtn" type="button" aria-label="Search" title="Search" aria-expanded="false" aria-controls="hdrSearch" onclick="gsSearchToggle()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.3-4.3"/></svg></button>
 
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
+  </div>
+  <!-- [2026-12-26] 헤더 검색 패널 — 🔍 클릭 시 슬라이드 다운, 입력하면 #products 제품 카드·가격표를 필터(엔터 시 #products 로 스크롤) -->
+  <div class="hdr-search" id="hdrSearch" aria-hidden="true">
+    <div class="wrap">
+      <form class="gs-search-form" role="search" onsubmit="return gsSearchSubmit(event)">
+        <svg class="gs-search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.3-4.3"/></svg>
+        <input class="gs-search-input" id="gsSearchInput" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search" placeholder="Search products &amp; keywords" data-ph-en="Search products &amp; keywords" data-ph-th="ค้นหาสินค้า / คำค้น" data-ph-ko="제품·키워드 검색" oninput="gsSearchInputHandler()">
+        <span class="gs-search-count" id="gsSearchCount" aria-live="polite" hidden><span class="gs-cn" id="gsSearchNum">0</span><span class="gs-cu" id="gsSearchUnit"><span data-lang="en" lang="en"> results</span><span data-lang="th" lang="th"> รายการ</span><span data-lang="ko" lang="ko">개 결과</span></span><span class="gs-cz" id="gsSearchZero" hidden><span data-lang="en" lang="en">No matches</span><span data-lang="th" lang="th">ไม่พบสินค้า</span><span data-lang="ko" lang="ko">검색 결과 없음</span></span></span>
+        <button class="gs-search-close" type="button" onclick="gsSearchToggle(false)" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </form>
+    </div>
   </div>
   </div><!-- /.hdr-bar -->
 
@@ -1402,7 +1485,7 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
               <span class="val"><span data-lang="en" lang="en">Just outside Bangkok, Thailand — we'll announce the exact address before the March 2027 grand opening.</span><span data-lang="th" lang="th">ชานเมืองกรุงเทพฯ ประเทศไทย — เราจะแจ้งที่อยู่ร้านก่อนวันเปิดร้านครั้งใหญ่ มีนาคม 2027</span><span data-lang="ko" lang="ko">태국 방콕 외곽 — 정확한 주소는 2027년 3월 그랜드 오픈 전에 공개합니다.</span></span>
             </div>
           </li>
-          <li>
+          <li id="hours">
             <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg></span>
             <div>
               <b><span data-lang="en" lang="en">Opening hours</span><span data-lang="th" lang="th">เวลาทำการ</span><span data-lang="ko" lang="ko">영업시간</span></b>
@@ -3188,6 +3271,188 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
 
   /* language */
   window.setLang(detectLang(), false);
+})();
+</script>
+
+<!-- [2026-12-26] 헤더 🔍 검색(슬라이드 다운 + #products 필터) · 드로어를 1단(.hdr-bar) 바로 아래 밀착(유틸바 높이 반영) -->
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var isOpen = false, tmr = null;
+
+  function byId(id){ return document.getElementById(id); }
+  function curLang(){ return root.getAttribute('data-lang-active') || 'en'; }
+  function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  var L10N = {
+    en: { search: 'Search', close: 'Close' },
+    th: { search: 'ค้นหา', close: 'ปิด' },
+    ko: { search: '검색', close: '닫기' }
+  };
+
+  function syncLangBits(){
+    var c = curLang(), L = L10N[c] || L10N.en;
+    var inp = byId('gsSearchInput');
+    if (inp) inp.setAttribute('placeholder', inp.getAttribute('data-ph-' + c) || inp.getAttribute('data-ph-en'));
+    var btn = byId('hdrSearchBtn');
+    if (btn){ btn.setAttribute('aria-label', L.search); btn.setAttribute('title', L.search); }
+    var cl = document.querySelector('.gs-search-close');
+    if (cl){ cl.setAttribute('aria-label', L.close); cl.setAttribute('title', L.close); }
+  }
+
+  /* ---- #products filter ---- */
+  function clearFilter(){
+    var prod = byId('products');
+    if (!prod) return;
+    var hid = prod.querySelectorAll('.gs-hide');
+    for (var i = 0; i < hid.length; i++) hid[i].classList.remove('gs-hide');
+    var pan = prod.querySelectorAll('.price-panel');
+    for (var j = 0; j < pan.length; j++) pan[j].removeAttribute('data-gs-hits');
+  }
+
+  function filter(q){
+    var prod = byId('products');
+    if (!prod) return 0;
+    clearFilter();
+    q = norm(q);
+    if (!q) return 0;
+    function hit(node){ return norm(node.textContent).indexOf(q) !== -1; }
+    function show(node, on){ if (node) node.classList.toggle('gs-hide', !on); }
+    var total = 0, i;
+
+    /* 1) 대표 상품 3카드 */
+    var anchors = prod.querySelectorAll('.anchor-card');
+    var aHit = 0;
+    for (i = 0; i < anchors.length; i++){ var ha = hit(anchors[i]); show(anchors[i], ha); if (ha) aHit++; }
+    show(prod.querySelector('.anchor-block'), aHit > 0);
+    total += aHit;
+
+    /* 2) 제품 카드 + 품목 라벨(prod-group) */
+    var cards = prod.querySelectorAll('.pcard');
+    var pHit = 0;
+    for (i = 0; i < cards.length; i++){ var hc = hit(cards[i]); show(cards[i], hc); if (hc) pHit++; }
+    total += pHit;
+    var groups = prod.querySelectorAll('.prod-group');
+    for (i = 0; i < groups.length; i++){
+      var box = groups[i].nextElementSibling;
+      var any = false;
+      if (box && box.classList.contains('prod-cards')){ any = !!box.querySelector('.pcard:not(.gs-hide)'); show(box, any); }
+      show(groups[i], any);
+    }
+
+    /* 3) 대량·브랜드 공급 카드 */
+    var sup = prod.querySelectorAll('.supply-card');
+    var sHit = 0;
+    for (i = 0; i < sup.length; i++){ var hs = hit(sup[i]); show(sup[i], hs); if (hs) sHit++; }
+    show(prod.querySelector('.supply-grid'), sHit > 0);
+    total += sHit;
+
+    /* 4) 가격표 행 — 모든 탭의 행을 필터, 현재 탭에 없고 다른 탭에 있으면 그 탭으로 전환 */
+    var panels = prod.querySelectorAll('.price-panel');
+    var active = null, firstHit = null;
+    for (i = 0; i < panels.length; i++){
+      var rows = panels[i].querySelectorAll('tbody tr');
+      var rHit = 0;
+      for (var r = 0; r < rows.length; r++){ var hr = hit(rows[r]); show(rows[r], hr); if (hr) rHit++; }
+      show(panels[i].querySelector('.price-wrap'), rHit > 0);
+      show(panels[i].querySelector('.price-note'), rHit > 0);
+      panels[i].setAttribute('data-gs-hits', String(rHit));
+      if (!panels[i].hidden) active = panels[i];
+      if (rHit > 0 && !firstHit) firstHit = panels[i];
+    }
+    var outerNotes = prod.querySelectorAll('p.price-note');
+    for (i = 0; i < outerNotes.length; i++){ if (!outerNotes[i].closest('.price-panel')) show(outerNotes[i], false); }
+    if (firstHit && (!active || active.getAttribute('data-gs-hits') === '0')){
+      var pid = firstHit.getAttribute('data-panel');
+      if (pid && typeof window.switchTab === 'function') window.switchTab(pid);
+    }
+    var curPanel = prod.querySelector('.price-panel:not([hidden])');
+    if (curPanel) total += parseInt(curPanel.getAttribute('data-gs-hits') || '0', 10);
+    return total;
+  }
+
+  function setCount(n){
+    var cnt = byId('gsSearchCount'), num = byId('gsSearchNum'), unit = byId('gsSearchUnit'), zero = byId('gsSearchZero');
+    if (!cnt) return;
+    if (n > 0){ cnt.hidden = false; num.hidden = false; unit.hidden = false; zero.hidden = true; num.textContent = String(n); }
+    else { cnt.hidden = false; num.hidden = true; unit.hidden = true; zero.hidden = false; }
+  }
+  function hideCount(){ var cnt = byId('gsSearchCount'); if (cnt) cnt.hidden = true; }
+
+  window.gsSearchToggle = function(force){
+    var panel = byId('hdrSearch'), btn = byId('hdrSearchBtn'), inp = byId('gsSearchInput');
+    if (!panel) return;
+    var want = (typeof force === 'boolean') ? force : !isOpen;
+    if (want === isOpen) return;
+    isOpen = want;
+    panel.classList.toggle('open', isOpen);
+    panel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    var hd = document.querySelector('.site-header');
+    if (hd) hd.classList.toggle('search-open', isOpen);
+    if (isOpen){
+      syncLangBits();
+      setTimeout(function(){ try { inp.focus(); } catch(e){} }, 80);
+    } else {
+      if (inp) inp.value = '';
+      clearFilter();
+      hideCount();
+    }
+  };
+
+  window.gsSearchInputHandler = function(){
+    var inp = byId('gsSearchInput');
+    var q = inp ? inp.value : '';
+    clearTimeout(tmr);
+    tmr = setTimeout(function(){
+      if (!norm(q)){ clearFilter(); hideCount(); return; }
+      setCount(filter(q));
+    }, 140);
+  };
+
+  window.gsSearchSubmit = function(e){
+    if (e) e.preventDefault();
+    var inp = byId('gsSearchInput');
+    var q = inp ? inp.value : '';
+    clearTimeout(tmr);
+    if (!norm(q)) return false;
+    var n = filter(q);
+    setCount(n);
+    var prod = byId('products');
+    if (prod && n > 0){
+      try { prod.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch(e2){ prod.scrollIntoView(); }
+    }
+    return false;
+  };
+
+  document.addEventListener('keydown', function(e){
+    if (isOpen && (e.key === 'Escape' || e.key === 'Esc')) window.gsSearchToggle(false);
+  });
+
+  /* ---- mobile drawer: right under the sticky 1st row (utility bar height included) ---- */
+  function placeDrawer(){
+    var hb = document.querySelector('.hdr-bar'), dr = byId('drawer');
+    if (!hb || !dr) return;
+    dr.style.top = Math.round(hb.getBoundingClientRect().bottom) + 'px';
+  }
+  var origToggleNav = window.toggleNav;
+  if (typeof origToggleNav === 'function'){
+    window.toggleNav = function(){ origToggleNav(); placeDrawer(); };
+  }
+  var origCloseNav = window.closeNav;
+  if (typeof origCloseNav === 'function'){
+    window.closeNav = function(){ origCloseNav(); };
+  }
+  window.addEventListener('scroll', function(){
+    if (document.body.classList.contains('nav-open')) placeDrawer();
+  }, {passive: true});
+
+  /* ---- placeholder/aria follow language switches (existing setLang calls) ---- */
+  var origSetLang = window.setLang;
+  if (typeof origSetLang === 'function'){
+    window.setLang = function(code, manual){ origSetLang(code, manual); syncLangBits(); };
+  }
+  syncLangBits();
 })();
 </script>
 
