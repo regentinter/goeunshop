@@ -92,8 +92,9 @@
   --white:#fff;
   --line:rgba(46,42,42,.12);
   --line-strong:rgba(46,42,42,.22);
-  /* [2026-12-26] 헤더 2단 재구성 + 간격 바짝 축소 — 1단(--hdr-row: 로고 64 + 상하 6+6 = 76) + 2단(--hdr-sub: 배지 20 + 상하 4.5+4.5 + 구분선 1 = 30) = --hdr 106 (section scroll-margin·drawer 오프셋에 쓰임) */
-  --hdr-row:76px;--hdr-sub:30px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));
+  /* [2026-12-26] 헤더 2단 재구성 + 간격 바짝 축소 — 1단(--hdr-row: 로고 64 + 상하 6+6 = 76) + 2단(--hdr-sub: 배지 20 + 상하 4.5+4.5 + 구분선 1 = 30) = --hdr 106 (y=0 두 줄 합)
+     [2026-12-26] 스크롤 고정은 1단(.hdr-bar)만 — 고정 위치 --hdr-stick-top(6px 무지개 바 아래) + 1단(--hdr-row) + 1px 선 = 고정 높이 (section scroll-margin·drawer 오프셋에 쓰임). xmas-season 은 --hdr-stick-top 42px/32px 규칙이 우선 */
+  --hdr-row:76px;--hdr-sub:30px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));--hdr-stick-top:6px;
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -122,7 +123,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{text-wrap:balance;font-family:'Baloo 2',Pretendard,'Noto Sans Thai',system-ui,sans-serif;margin:0;line-height:1.18;letter-spacing:-.015em}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
-section{scroll-margin-top:calc(var(--hdr) + 2px)}
+/* [2026-12-26] 2단은 스크롤 아웃되므로 앵커 여백은 고정된 1단 높이(html scroll-padding-top 6px + --hdr-row + 1px 선 + 2px 여유)에 맞춤 */
+section{scroll-margin-top:calc(var(--hdr-row) + 3px)}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 26px}
 
 /* language switching: only the active language renders */
@@ -134,14 +136,17 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .rainbow-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:6px;pointer-events:none;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
 
 /* ---------- header ---------- */
-.site-header{
-  position:sticky;top:6px;z-index:60; /* [2026-12-26] 고정 rainbow-bar(6px) 바로 아래에 붙도록 — xmas-season은 top:42px/32px 규칙이 우선 */
-  background:rgba(255,249,244,.94);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+/* [2026-12-26] 스크롤 고정은 1단(.hdr-bar: 로고+메뉴+언어탭)만 — 맨 위 6px 무지개 바 아래(top:var(--hdr-stick-top)) sticky.
+   2단(.hdr-sub: Goeunshop·고은이네 배지 줄)은 일반 흐름이라 스크롤하면 자연스럽게 위로 올라가 사라진다 (iamregent 1단 .hd 와 동일 동작).
+   .site-header 는 display:contents(박스 없음) — sticky .hdr-bar 의 기준 상자를 body 로 두어 페이지 끝까지 고정되게 한다(래퍼 상자 높이에서 sticky 가 풀리지 않게). */
+.site-header{display:contents}
+.hdr-bar{
+  position:sticky;top:var(--hdr-stick-top);z-index:60; /* 고정 rainbow-bar(6px) 바로 아래에 붙도록 — xmas-season 은 --hdr-stick-top 42px/32px 규칙이 우선 */
+  background:var(--cream); /* 불투명 --cream — 스크롤한 내용이 뒤로 비치지 않게 */
+  border-bottom:1px solid var(--line); /* 1단↔2단 구분선(스크롤 시에도 1단 아래 선으로 남음) */
   transition:box-shadow .25s ease,border-color .25s ease;
 }
-.site-header.scrolled{box-shadow:0 10px 30px rgba(46,42,42,.08)}
+.site-header.scrolled .hdr-bar{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr-row)}
 /* [2026-12-25] Goeunshop · 고은이네 배지를 로고 오른쪽 → 로고 바로 아래 가운데로 (iamregent .aka와 같은 세로 스택) */
 /* [2026-12-26] 1단 왼쪽 = 로고 이미지 단독 (배지 이미지는 2단 .hdr-sub 왼쪽으로 이동) */
@@ -155,8 +160,9 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 @media (hover: hover) and (pointer: fine){
   .brand:hover > img:not(.brand-badge), .brand:focus-visible > img:not(.brand-badge){transform:translateY(-3px)}
 }
-/* [2026-12-26] 헤더 2단 서브 줄 — 1단(로고·메뉴) 아래 연한 구분선, 왼쪽에 3개국어 배지 (iamregent .brand-wrap/.aka와 같은 구조) */
-.hdr-sub{border-top:1px solid var(--line)}
+/* [2026-12-26] 헤더 2단 서브 줄 — 1단(로고·메뉴) 아래 연한 구분선, 왼쪽에 3개국어 배지 (iamregent .brand-wrap/.aka와 같은 구조).
+   1단↔2단 구분선은 1단 .hdr-bar 의 border-bottom 이 맡고, .hdr-sub 는 아래쪽 선(본문 경계)만 — y=0 모습은 이전과 동일(1px 두 줄) */
+.hdr-sub{border-bottom:1px solid var(--line)}
 .hdr-sub .wrap{display:flex;align-items:center;padding-top:4.5px;padding-bottom:4.5px}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -199,8 +205,9 @@ body.ws-member .drawer-login{display:flex}
 .nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
 .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
 .nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
-/* [2026-12-26] 닫힌 드로어가 화면 위로 삐져나오지 않게(시즌 해제 후 데스크톱 상단에 '쿠폰 받기' 버튼 일부가 보이던 문제) — 헤더 높이와 무관하게 완전히 위로 */
-.drawer{position:fixed;inset:calc(var(--hdr) + 1px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(calc(-100% - var(--hdr) - 20px));transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
+/* [2026-12-26] 닫힌 드로어가 화면 위로 삐져나오지 않게 완전히 위로.
+   [2026-12-26] .site-header 가 display:contents 라 드로어는 뷰포트 기준 fixed — 스크롤해도 고정된 1단(.hdr-bar) 바로 아래에 밀착: top = --hdr-stick-top + --hdr-row + 1px(선) */
+.drawer{position:fixed;left:0;right:0;top:calc(var(--hdr-stick-top) + var(--hdr-row) + 1px);z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(calc(-100% - var(--hdr-stick-top) - var(--hdr-row) - 20px));transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
 body.nav-open .drawer{transform:translateY(0)}
 .drawer a{display:block;padding:13px 0;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
 .drawer a:last-of-type{border-bottom:0}
@@ -1163,10 +1170,8 @@ html.xmas-season{scroll-padding-top:42px}
 html.xmas-season body{padding-top:42px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:36px;width:100%;background-color:var(--cream);background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
 html.xmas-season .rainbow-bar{position:fixed;left:0;right:0;top:36px;z-index:65;height:6px}
-html.xmas-season .site-header{top:42px}
-@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .rainbow-bar{top:26px}html.xmas-season .site-header{top:32px}}
-/* 시즌 가랜드가 헤더 위에 36px를 더하면 sticky 헤더 안 fixed 드로어(translateY(-120%))의 아래 끝이 가랜드 위로 36px 드러나므로, 시즌에만 완전히 숨긴다 */
-html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 60px))}
+html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px + 무지개 바 6px 아래에 1단 고정 (drawer·section scroll-margin 도 이 값을 따라감) */
+@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px;--hdr-stick-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .rainbow-bar{top:26px}}
 </style>
 </head>
 <body>
@@ -1174,6 +1179,8 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
 <div class="rainbow-bar" aria-hidden="true"></div>
 
 <header class="site-header" id="top">
+  <!-- [2026-12-26] 1단(로고+메뉴+언어탭)만 sticky 고정 — .hdr-bar 가 맨 위 6px 무지개 바 아래 붙어 페이지 끝까지 따라온다. 2단 .hdr-sub 는 일반 흐름(스크롤 아웃) -->
+  <div class="hdr-bar">
   <div class="wrap hdr">
     <a class="brand" href="./" onclick="return brandClick(event)" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=5" alt="고은이네 Goeunshop" width="1200" height="360">
@@ -1197,6 +1204,7 @@ html.xmas-season body:not(.nav-open) .drawer{transform:translateY(calc(-120% - 6
 
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleNav()"><span></span></button>
   </div>
+  </div><!-- /.hdr-bar -->
 
   <!-- [2026-12-26] 2단 서브 줄 — 1단(로고·메뉴)과 연한 구분선으로 나뉜 배지 줄, 왼쪽에 고은이네 · Goeunshop · โกอึนช้อป -->
   <div class="hdr-sub">
