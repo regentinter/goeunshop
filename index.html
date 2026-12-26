@@ -153,8 +153,7 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto}
 /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) */
 .brand > img:not(.brand-badge){height:64px;width:auto;max-width:100%;display:block}
-/* [2026-12-25] 부제 배지(고은이네 · Goeunshop · โกอึนช้อป, 2172×209)는 로고 높이에 비례 — 64→20px · 54→16.5px · 42→13px · 34→10.5px. 태국어 윗표시로 PNG가 178→209px 높아져, 같은 글자 크기(40px×20/209=15.3px)를 유지하도록 높이를 보정함 */
-.brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0}
+/* [2026-12-26] 부제 배지 PNG(.brand-badge)는 2단 .hdr-sub 안 3개국어 실제 텍스트(.hdr-aka)로 교체됨 — 아래 .hdr-aka 규칙 참고 */
 /* [2026-12-26] 로고 호버 — 색 변경 없이 원래 무지개 로고 그대로, 살짝 번쩍(위로 -3px)만. 터치 기기에는 호버 효과를 걸지 않는다 */
 .brand > img:not(.brand-badge){transition:transform .22s ease}
 @media (hover: hover) and (pointer: fine){
@@ -164,6 +163,16 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
    1단↔2단 구분선은 1단 .hdr-bar 의 border-bottom 이 맡고, .hdr-sub 는 아래쪽 선(본문 경계)만 — y=0 모습은 이전과 동일(1px 두 줄) */
 .hdr-sub{border-bottom:1px solid var(--line)}
 .hdr-sub .wrap{display:flex;align-items:center;padding-top:4.5px;padding-bottom:4.5px}
+/* [2026-12-26] 2단 3개국어 표기(.hdr-aka) — 배지 PNG(태국어 누락) → 실제 텍스트 (고은이네 · Goeunshop · โกอึนช้อป), iamregent .aka 와 같은 3개국어 구조.
+   색: 공식 마젠타 #E11D74 단색(그라데이션 없음), 구분점 · 은 옅은 핑크 rgba(225,29,116,.45). 굵기 600.
+   글꼴: 한 Pretendard · 영 Inter/Pretendard · 태 Prompt/Noto Sans Thai (페이지에 이미 로드된 폰트).
+   높이·line-height 를 2단 콘텐츠 높이(20 / 16.5 / 13 / 10.5px)로 고정해 2단 높이 30/26/22/20 이 바뀌지 않는다(한·영·태 글꼴 메트릭이 달라도 줄상자가 커지지 않게 height 고정) */
+.hdr-aka{display:inline-flex;align-items:baseline;height:20px;font-size:14px !important;line-height:20px !important;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:#E11D74}
+/* !important: 페이지의 언어별 전역 규칙(html[lang="ko"] body *{font-family:… !important} · html[data-lang-active] body *)이 3개국어 각각의 글꼴을 덮지 않게 — 선택자 특이도(.hdr-aka .aka-*)가 더 높아 !important 끼리도 이 규칙이 이긴다 */
+.hdr-aka .aka-kr{font-family:'Pretendard',sans-serif !important;font-weight:600}
+.hdr-aka .aka-en{font-family:'Inter','Pretendard',sans-serif !important;font-weight:600}
+.hdr-aka .aka-th{font-family:'Prompt','Noto Sans Thai',sans-serif !important;font-weight:600}
+.hdr-aka .aka-dot{white-space:pre;color:rgba(225,29,116,.45);font-weight:600} /* ' · ' 좌우 공백 유지(flex 안에서도 공백이 사라지지 않게) */
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap;transition:color .18s ease,transform .18s ease}
@@ -743,8 +752,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .brand > img:not(.brand-badge){height:64px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ :root{--hdr-row:66px;--hdr-sub:26px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
-@media (max-width:768px){ :root{--hdr-row:52px;--hdr-sub:22px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} .hdr-sub .wrap{padding-top:4px;padding-bottom:4px} }
+@media (max-width:1024px){ :root{--hdr-row:66px;--hdr-sub:26px} .brand > img:not(.brand-badge){height:54px} .hdr-aka{height:16.5px;font-size:12.5px !important;line-height:16.5px !important} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
+@media (max-width:768px){ :root{--hdr-row:52px;--hdr-sub:22px} .brand > img:not(.brand-badge){height:42px} .hdr-aka{height:13px;font-size:11px !important;line-height:13px !important} .hdr-sub .wrap{padding-top:4px;padding-bottom:4px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -1155,7 +1164,7 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ :root{--hdr-row:44px;--hdr-sub:20px} .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
+@media (max-width:360px){ :root{--hdr-row:44px;--hdr-sub:20px} .brand > img:not(.brand-badge){height:34px} .hdr-aka{height:10.5px;font-size:10px !important;line-height:10.5px !important} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
@@ -1206,10 +1215,10 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
   </div>
   </div><!-- /.hdr-bar -->
 
-  <!-- [2026-12-26] 2단 서브 줄 — 1단(로고·메뉴)과 연한 구분선으로 나뉜 배지 줄, 왼쪽에 고은이네 · Goeunshop · โกอึนช้อป -->
+  <!-- [2026-12-26] 2단 서브 줄 — 1단(로고·메뉴)과 연한 구분선으로 나뉜 배지 줄, 왼쪽에 고은이네 · Goeunshop · โกอึนช้อป (이미지 배지 → 3개국어 실제 텍스트, #E11D74 단색) -->
   <div class="hdr-sub">
     <div class="wrap">
-      <img class="brand-badge" src="assets/goeunshop-name-badge-solid.png?v=1" alt="고은이네 · Goeunshop · โกอึนช้อป" width="2172" height="209">
+      <span class="hdr-aka"><span class="aka-kr" lang="ko">고은이네</span><span class="aka-dot" aria-hidden="true"> · </span><span class="aka-en" lang="en">Goeunshop</span><span class="aka-dot" aria-hidden="true"> · </span><span class="aka-th" lang="th">โกอึนช้อป</span></span>
     </div>
   </div>
 
