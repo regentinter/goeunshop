@@ -92,8 +92,8 @@
   --white:#fff;
   --line:rgba(46,42,42,.12);
   --line-strong:rgba(46,42,42,.22);
-  /* [2026-12-26] 헤더 2단 재구성 — 1단(--hdr-row: 로고 64 + 상하 12+12 = 88) + 2단(--hdr-sub: 배지 20 + 상하 8+8 + 구분선 1 = 37) = --hdr 125 (section scroll-margin·drawer 오프셋에 쓰임) */
-  --hdr-row:88px;--hdr-sub:37px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));
+  /* [2026-12-26] 헤더 2단 재구성 + 간격 바짝 축소 — 1단(--hdr-row: 로고 64 + 상하 6+6 = 76) + 2단(--hdr-sub: 배지 20 + 상하 4.5+4.5 + 구분선 1 = 30) = --hdr 106 (section scroll-margin·drawer 오프셋에 쓰임) */
+  --hdr-row:76px;--hdr-sub:30px;--hdr:calc(var(--hdr-row) + var(--hdr-sub));
   --radius:22px;
   --wrap:1200px;
   /* 태국 바트 ฿ 가격 시스템 (iamregent 공용 규칙) */
@@ -150,9 +150,14 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .brand > img:not(.brand-badge){height:64px;width:auto;max-width:100%;display:block}
 /* [2026-12-25] 부제 배지(고은이네 · Goeunshop · โกอึนช้อป, 2172×209)는 로고 높이에 비례 — 64→20px · 54→16.5px · 42→13px · 34→10.5px. 태국어 윗표시로 PNG가 178→209px 높아져, 같은 글자 크기(40px×20/209=15.3px)를 유지하도록 높이를 보정함 */
 .brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0}
+/* [2026-12-26] 로고 호버 — 색 변경 없이 원래 무지개 로고 그대로, 살짝 번쩍(위로 -3px)만. 터치 기기에는 호버 효과를 걸지 않는다 */
+.brand > img:not(.brand-badge){transition:transform .22s ease}
+@media (hover: hover) and (pointer: fine){
+  .brand:hover > img:not(.brand-badge), .brand:focus-visible > img:not(.brand-badge){transform:translateY(-3px)}
+}
 /* [2026-12-26] 헤더 2단 서브 줄 — 1단(로고·메뉴) 아래 연한 구분선, 왼쪽에 3개국어 배지 (iamregent .brand-wrap/.aka와 같은 구조) */
 .hdr-sub{border-top:1px solid var(--line)}
-.hdr-sub .wrap{display:flex;align-items:center;padding-top:8px;padding-bottom:8px}
+.hdr-sub .wrap{display:flex;align-items:center;padding-top:4.5px;padding-bottom:4.5px}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap;transition:color .18s ease,transform .18s ease}
@@ -195,7 +200,7 @@ body.ws-member .drawer-login{display:flex}
 .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
 .nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
 /* [2026-12-26] 닫힌 드로어가 화면 위로 삐져나오지 않게(시즌 해제 후 데스크톱 상단에 '쿠폰 받기' 버튼 일부가 보이던 문제) — 헤더 높이와 무관하게 완전히 위로 */
-.drawer{position:fixed;inset:calc(var(--hdr) + 6px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(calc(-100% - var(--hdr) - 20px));transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
+.drawer{position:fixed;inset:calc(var(--hdr) + 1px) 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(46,42,42,.14);transform:translateY(calc(-100% - var(--hdr) - 20px));transition:transform .32s cubic-bezier(.4,0,.2,1);padding:14px 26px 22px}
 body.nav-open .drawer{transform:translateY(0)}
 .drawer a{display:block;padding:13px 0;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
 .drawer a:last-of-type{border-bottom:0}
@@ -379,7 +384,11 @@ body.nav-open .drawer{transform:translateY(0)}
 .foot-brand{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:5px 12px;margin-bottom:20px;max-width:100%;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 /* [2026-12-26] 푸터 로고 높이 = 헤더 .brand > img와 같은 사다리(대표 지시 "다 동일.... 무조건 동일") — PC 64px · ≤1024 54px · ≤768 42px · ≤360 34px
    goeunshop 헤더 실제 브레이크포인트에 1:1 대응: ≤1024 → 54 · ≤768·≤720 → 42 · ≤360 → 34 (비율 유지 width:auto · object-fit:contain) */
-.foot-brand img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360;padding:0;margin:0}
+.foot-brand img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360;padding:0;margin:0;transition:transform .22s ease}
+/* [2026-12-26] 푸터 로고도 같은 번쩍(-2px) — 색 변경 없음, 터치 기기 제외 */
+@media (hover: hover) and (pointer: fine){
+  .foot-brand:hover img, .foot-brand:focus-visible img{transform:translateY(-2px)}
+}
 @media (max-width:1024px){.foot-brand img{height:54px}}
 @media (max-width:768px){.foot-brand{padding:4px 10px}.foot-brand img{height:42px}}
 @media (max-width:360px){.foot-brand img{height:34px}}
@@ -727,8 +736,8 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .brand > img:not(.brand-badge){height:64px}
   .brand .bt small{display:none}
 }
-@media (max-width:1024px){ :root{--hdr-row:74px;--hdr-sub:31.5px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} .hdr-sub .wrap{padding-top:7px;padding-bottom:7px} }
-@media (max-width:768px){ :root{--hdr-row:58px;--hdr-sub:26px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} .hdr-sub .wrap{padding-top:6px;padding-bottom:6px} }
+@media (max-width:1024px){ :root{--hdr-row:66px;--hdr-sub:26px} .brand > img:not(.brand-badge){height:54px} .brand-badge{height:16.5px} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
+@media (max-width:768px){ :root{--hdr-row:52px;--hdr-sub:22px} .brand > img:not(.brand-badge){height:42px} .brand-badge{height:13px} .hdr-sub .wrap{padding-top:4px;padding-bottom:4px} }
 @media (min-width:961px) and (max-width:1180px){
   /* GNB 6개(실제 사진 포함)가 좁은 데스크톱에서도 한 줄에 들어가도록 간격만 조정 */
   .hdr{gap:12px}
@@ -1139,7 +1148,7 @@ a.foot-fam:hover{border-color:var(--yellow)}
   html[data-lang-active="en"] .hero-cta .btn{padding:13px 16px;font-size:14px}
   html[data-lang-active="en"] .hero-cta .btn svg{width:16px;height:16px}
 }
-@media (max-width:360px){ :root{--hdr-row:50px;--hdr-sub:23.5px} .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} }
+@media (max-width:360px){ :root{--hdr-row:44px;--hdr-sub:20px} .brand > img:not(.brand-badge){height:34px} .brand-badge{height:10.5px} .hdr-sub .wrap{padding-top:4.25px;padding-bottom:4.25px} }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <style id="xmas-logo-css">
