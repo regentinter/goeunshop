@@ -148,9 +148,15 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
 .brand-badge{height:20px;width:auto;display:block;flex:0 0 auto;margin:0 auto}
 .ksf-nowrap{white-space:nowrap}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
-.main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap}
-.main-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:3px;background:var(--magenta);transition:right .25s ease}
-.main-nav a:hover::after,.main-nav a:focus-visible::after{right:0}
+.main-nav a{font-weight:700;font-size:15px;color:var(--ink);position:relative;padding:4px 0;white-space:nowrap;transition:color .18s ease,transform .18s ease}
+/* [2026-12-26] 상단 메인메뉴 호버 — 밑줄 쫙(왼쪽→오른쪽, #E11D74) + 글자 들썩(translateY -2px) + 글자색 #E11D74. 터치 기기에는 호버 효과를 걸지 않는다 */
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#E11D74;transform:scaleX(0);transform-origin:left center;transition:transform .26s ease;pointer-events:none}
+.main-nav a:focus-visible{color:#E11D74;transform:translateY(-2px)}
+.main-nav a:focus-visible::after{transform:scaleX(1)}
+@media (hover: hover) and (pointer: fine){
+  .main-nav a:hover{color:#E11D74;transform:translateY(-2px)}
+  .main-nav a:hover::after{transform:scaleX(1)}
+}
 .lang{display:flex;align-items:center;height:32px;border:1.6px solid var(--magenta);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
 .lang button{
   border:0;background:transparent;border-radius:999px;
