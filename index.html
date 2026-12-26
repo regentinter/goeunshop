@@ -362,10 +362,14 @@ body.nav-open .drawer{transform:translateY(0)}
 .site-footer{background:#2A2526;color:rgba(255,249,244,.78);padding:0 0 26px;margin-top:0}
 .foot-strip{height:6px;background:linear-gradient(90deg,var(--coral) 0 20%,var(--yellow) 20% 40%,var(--sky) 40% 60%,var(--purple) 60% 80%,var(--magenta) 80% 100%)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:52px;padding-bottom:34px}
-/* [2026-12-25] 푸터 로고 — 3사이트 공통 높이 PC 44px · 모바일(≤768) 36px. 거대 흰 카드(396×100) → 흰색 라운드 박스 + 1200×360 통일 캔버스 로고 */
+/* [2026-12-25, 2026-12-26 높이 변경] 푸터 로고 — 높이를 헤더 로고와 동일한 사다리로(대표 지시). 거대 흰 카드(396×100) → 흰색 라운드 박스 + 1200×360 통일 캔버스 로고 */
 .foot-brand{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:5px 12px;margin-bottom:20px;max-width:100%;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.foot-brand img{display:block;height:44px;width:auto;max-width:100%;aspect-ratio:1200/360;padding:0;margin:0}
-@media (max-width:768px){.foot-brand{padding:4px 10px}.foot-brand img{height:36px}}
+/* [2026-12-26] 푸터 로고 높이 = 헤더 .brand > img와 같은 사다리(대표 지시 "다 동일.... 무조건 동일") — PC 64px · ≤1024 54px · ≤768 42px · ≤360 34px
+   goeunshop 헤더 실제 브레이크포인트에 1:1 대응: ≤1024 → 54 · ≤768·≤720 → 42 · ≤360 → 34 (비율 유지 width:auto · object-fit:contain) */
+.foot-brand img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360;padding:0;margin:0}
+@media (max-width:1024px){.foot-brand img{height:54px}}
+@media (max-width:768px){.foot-brand{padding:4px 10px}.foot-brand img{height:42px}}
+@media (max-width:360px){.foot-brand img{height:34px}}
 .site-footer p{font-size:14px;line-height:1.75}
 .site-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 14px}
 .site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,249,244,.82)}
