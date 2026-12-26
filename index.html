@@ -464,40 +464,77 @@ body.nav-open .drawer{transform:translateY(0)}
 .sns-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
 .soon{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);border:1.5px solid currentColor;border-radius:999px;padding:5px 11px}
 
-/* footer */
-.site-footer{background:#E11D74;color:rgba(255,255,255,0.92);padding:0 0 26px;margin-top:0}
-.foot-strip{height:3px;background:linear-gradient(90deg,var(--coral) 0 25%,var(--yellow) 25% 50%,var(--sky) 50% 75%,var(--purple) 75% 100%)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:52px;padding-bottom:34px}
-/* [2026-12-25, 2026-12-26 높이 변경] 푸터 로고 — 높이를 헤더 로고와 동일한 사다리로(대표 지시). 거대 흰 카드(396×100) → 흰색 라운드 박스 + 1200×360 통일 캔버스 로고 */
-.foot-brand{display:inline-flex;align-items:center;background:transparent;border-radius:0;padding:0;margin-bottom:20px;max-width:100%;box-shadow:none}
-/* [2026-12-26] 푸터 로고 높이 = 헤더 .brand > img와 같은 사다리(대표 지시 "다 동일.... 무조건 동일") — PC 64px · ≤1024 54px · ≤768 42px · ≤360 34px
-   goeunshop 헤더 실제 브레이크포인트에 1:1 대응: ≤1024 → 54 · ≤768·≤720 → 42 · ≤360 → 34 (비율 유지 width:auto · object-fit:contain) */
-.foot-brand img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360;padding:0;margin:0;transition:transform .22s ease}
-/* [2026-12-26] 푸터 로고도 같은 번쩍(-2px) — 색 변경 없음, 터치 기기 제외 */
-@media (hover: hover) and (pointer: fine){
-  .foot-brand:hover img, .foot-brand:focus-visible img{transform:translateY(-2px)}
+/* footer — [2026-12-26 #38419/#38438] A안: #1F2B7B 로열 네이비 + #C59B27 골드 · 4단 골격(삼양 푸터 기준) 4사이트 통일 */
+.site-footer{background:#1F2B7B;color:#CBD5E1;padding:0 0 38px;margin-top:0}
+.foot-strip{height:3px;background:#C59B27}
+.ft-top{padding-top:52px}
+.ft-logo-row{margin-bottom:24px;line-height:0;font-size:0}
+.foot-logo-wrap{position:relative;display:inline-block;vertical-align:top;line-height:0;transition:transform .2s ease}
+.foot-logo-img{height:64px;width:auto;display:block;aspect-ratio:1200/360}
+@media (max-width:1024px){.foot-logo-img{height:54px}}
+@media (max-width:768px){.foot-logo-img{height:42px}}
+@media (max-width:360px){.foot-logo-img{height:34px}}
+.foot-logo-wrap > .foot-logo-img{transition:opacity .22s ease}
+.foot-logo-wrap > img[data-role="gold-hover"]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+  .foot-logo-wrap:hover{transform:translateY(-2px)}
+  .foot-logo-wrap:hover > .foot-logo-img:not([data-role="gold-hover"]){opacity:0}
+  .foot-logo-wrap:hover > img[data-role="gold-hover"]{opacity:1}
 }
-@media (max-width:1024px){.foot-brand img{height:54px}}
-@media (max-width:768px){.foot-brand img{height:42px}}
-@media (max-width:360px){.foot-brand img{height:34px}}
-.site-footer p{font-size:14px;line-height:1.75}
-.site-footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 14px}
-.site-footer nav a{display:block;font-size:14.5px;padding:5px 0;color:rgba(255,255,255,0.92)}
-.site-footer nav a:hover{color:#F7DF67;text-decoration:underline;text-underline-offset:3px}
-.site-footer .outlink{color:rgba(255,255,255,0.92);font-weight:700}
-.site-footer .outlink:hover{color:#F7DF67;text-decoration:underline;text-underline-offset:3px}
-.foot-zone{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.6px solid rgba(255,255,255,0.92);border-radius:12px;background:rgba(255,255,255,.14);color:#FFFFFF;font-weight:800;font-size:14px;line-height:1.2;padding:10px 16px;transition:background .18s,color .18s,border-color .18s,transform .18s}
-.foot-zone:hover{background:var(--yellow);border-color:var(--yellow);color:#E11D74;transform:translateY(-1px)}
-.foot-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(255,255,255,0.28);font-size:12.5px;color:rgba(255,255,255,0.92)}
-.foot-bottom span{letter-spacing:.02em}
-.foot-legal{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 18px;padding-bottom:20px;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,0.92)}
-.foot-legal .fl-k{color:#FFFFFF;font-weight:700;font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
-.foot-legal .fl-v{min-width:0;overflow-wrap:anywhere}
-.foot-legal strong{color:#FFFFFF;font-weight:700;letter-spacing:.01em}
-.foot-legal a{color:rgba(255,255,255,0.92);font-weight:700}
-.foot-legal a:hover{color:#F7DF67;text-decoration:underline;text-underline-offset:3px}
-.foot-legal .fl-note{display:block;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,0.92);margin-top:1px}
-@media (max-width:720px){.foot-legal{grid-template-columns:1fr;gap:2px;padding-bottom:20px}.foot-legal .fl-k{white-space:normal;margin-top:9px}.foot-legal .fl-v{margin-bottom:2px}}
+.foot-logo-wrap:focus-visible{transform:translateY(-2px)}
+.foot-logo-wrap:focus-visible > .foot-logo-img:not([data-role="gold-hover"]){opacity:0}
+.foot-logo-wrap:focus-visible > img[data-role="gold-hover"]{opacity:1}
+.ft-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr;gap:26px;align-items:start}
+.ft-c{min-width:0}
+.site-footer .ft-c h4{color:#DBB857;font-size:13px;font-weight:600 !important;margin:0 0 12px;letter-spacing:.02em !important;line-height:1.5;text-transform:none;font-family:inherit}
+.ft-hours{font-size:11.5px;color:#CBD5E1;margin:0 0 4px;line-height:1.6}
+.ft-mail{display:inline-block;font-size:15px;font-weight:600;color:#fff;text-decoration:none;margin:2px 0 12px;word-break:break-all}
+.ft-mail:hover{color:#DBB857}
+.ft-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft-links li{min-width:0}
+.ft-links li a,.ft-links li button{background:none;border:0;padding:0;color:#E2E8F0;font-size:12px;font-weight:500;font-family:inherit;text-decoration:none;cursor:pointer;text-align:left;line-height:1.4}
+.ft-links li a:hover,.ft-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75)}
+.foot-fam-select{display:block;width:100%;min-width:210px;max-width:260px;appearance:none;-webkit-appearance:none;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;padding:10px 36px 10px 14px;font-size:13px;line-height:1.4;font-family:inherit;cursor:pointer}
+.foot-fam-select:hover,.foot-fam-select:focus{border-color:#C59B27;outline:none}
+.foot-fam-select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+.foot-fam-select option{background:#FFFFFF;color:#1F2B7B}
+.ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.ft-brandline{font-size:15px;font-weight:600;color:#fff;letter-spacing:.01em}
+.ft-brandline small{display:block;font-size:10.5px;font-weight:500;color:#CBD5E1;margin-top:4px;line-height:1.6}
+.ft-sns{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(219,184,87,.55);border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:500;color:#fff;text-decoration:none}
+.ft-sns:hover{border-color:#DBB857;color:#DBB857}
+.ft-sns svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.foot-zone{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-weight:500;font-size:11.5px;line-height:1.2;padding:8px 14px;cursor:pointer;font-family:inherit;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.foot-zone:hover{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
+.foot-ws-note{font-size:10.5px;line-height:1.6;color:#94A3B8;margin-top:0}
+.ft-legal{padding:0}
+.ft-copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.20);font-size:11px;line-height:1.6;color:#94A3B8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ft-legal-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12px;color:#CBD5E1}
+.foot-lawbtn{background:none;border:0;padding:0;color:#E2E8F0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75);line-height:normal;letter-spacing:normal}
+.foot-lawbtn:hover{color:#DBB857}
+.ft-legal-sep{color:#64748B}
+.ft-biz{margin-top:12px;font-size:12px;line-height:1.7;color:#CBD5E1}
+.ft-biz b{color:#E2E8F0;font-weight:600;margin-right:5px}
+.ft-biz-row span{display:inline-block;margin-right:18px}
+.ft-biz .ft-addr-note{display:block;font-size:11px;line-height:1.6;color:#94A3B8;margin-top:1px}
+.ft-biz .ft-prodinfo{margin-top:6px}
+@media (max-width:900px){
+  .ft-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .ft-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .ft-brandline small{display:none}
+  .ft-right .foot-ws-note{flex:1 1 100%}
+}
+@media (max-width:560px){
+  .site-footer{padding:0 0 28px}
+  .ft-top{padding-top:36px}
+  .ft-logo-row{margin-bottom:20px}
+  .ft-grid{gap:16px}
+  .ft-mail{font-size:13.5px}
+  .ft-biz{font-size:11px;line-height:1.75}
+}
+@media (max-width:480px){
+  .foot-fam-select{min-width:0;max-width:100%}
+}
 
 /* mobile CTA */
 .mobile-cta{display:none}
@@ -873,7 +910,6 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .promo-item{border-right:0;border-top:1px solid rgba(255,255,255,.28);padding:26px 0}
   .sns-grid{grid-template-columns:1fr}
   .sec{padding:64px 0}
-  .foot-grid{grid-template-columns:1fr;gap:30px;padding-top:40px}
 }
 @media (max-width:720px){
   .wrap{padding:0 16px}
@@ -911,8 +947,6 @@ html[data-lang-active="th"] .cat-badge,html[data-lang-active="th"] .tab,html[dat
   .price-table th,.price-table td{padding:12px 14px;font-size:14px}
   .code-box{padding:16px}
   .modal-card{padding:30px 22px 24px}
-  .foot-bottom{flex-direction:column;align-items:flex-start}
-  .site-footer .foot-legal{padding-bottom:20px}
 }
 
 /* ============================================================
@@ -1113,7 +1147,7 @@ html[lang="ko"] body *::before,
 html[lang="ko"] body *::after{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
 html[lang="ko"] .rcrm-root{--rcrm-ink:#0F1111;--rcrm-soft:#565959}
 html[lang="ko"] body{color:#0F1111}
-html[lang="ko"] .foot-zone:hover{color:#E11D74}
+html[lang="ko"] .foot-zone:hover{color:#1F2B7B}
 html[lang="ko"] .rcrm-root h2,html[lang="ko"] .rcrm-root h3{font-weight:600}
 html[lang="ko"] strong,html[lang="ko"] b{font-weight:500}
 html[lang="ko"] h1,html[lang="ko"] h2{font-weight:600 !important}
@@ -1206,20 +1240,6 @@ html[data-lang-active="th"] .sf-tag,html[data-lang-active="th"] .sf-cat,html[dat
 .linkbtn{background:none;border:0;padding:0;color:var(--magenta);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .sf-sug-copybtn{height:46px;padding:0 18px;border:1.6px solid var(--magenta);border-radius:999px;background:#fff;color:var(--magenta);font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 .sf-sug-copybtn:hover{background:#FFF5FA}
-.site-footer nav .foot-linkbtn{display:block;width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:14.5px;padding:5px 0;color:rgba(255,255,255,0.92);cursor:pointer}
-.site-footer nav .foot-linkbtn:hover{color:#F7DF67;text-decoration:underline;text-underline-offset:3px}
-button.foot-zone{font-family:inherit}
-.foot-ws-note{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,0.92);margin-top:8px}
-.foot-family{padding:26px 0 24px;border-top:1px solid rgba(255,255,255,0.28)}
-.foot-family h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;font-family:'Baloo 2',sans-serif;font-weight:700;margin:0 0 12px}
-/* [2026-12-26 #38307/#38332] Family Site 드롭다운 — 4개 사이트 공통 규격(구조·크기·라벨·이름 3개·흰 SVG 화살표 동일). goeunshop만 공식 핑크 #E11D74 배경 + 흰 테두리 + 호버 #F7DF67, 펼친 option 흰 바탕 + #E11D74 글씨 */
-.foot-fam-select{display:block;min-width:210px;max-width:100%;appearance:none;-webkit-appearance:none;background-color:#E11D74;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:#FFFFFF;border:1px solid rgba(255,255,255,0.5);border-radius:8px;padding:10px 36px 10px 14px;font-size:13px;line-height:1.4;font-family:inherit;cursor:pointer}
-.foot-fam-select:hover,.foot-fam-select:focus{border-color:#F7DF67;outline:none}
-.foot-fam-select option{background:#FFFFFF;color:#E11D74}
-.foot-legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 0 18px;border-top:1px solid rgba(255,255,255,0.28);font-size:13px}
-.foot-legal-links .sep{color:rgba(255,255,255,.7)}
-.foot-lawbtn{background:none;border:0;padding:0;color:rgba(255,255,255,0.92);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.foot-lawbtn:hover{color:#F7DF67}
 .doc-card{max-width:640px}
 .doc-body{margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .doc-body h3{font-size:15px;font-weight:800;margin:6px 0 0}
@@ -2431,73 +2451,71 @@ html.xmas-season{--hdr-stick-top:42px} /* [2026-12-26] 시즌엔 가랜드 36px 
 
 <footer class="site-footer">
   <div class="foot-strip" aria-hidden="true"></div>
-  <div class="wrap foot-grid">
-    <div>
-      <a class="foot-brand" href="https://regentinter.com/" target="_blank" rel="noopener" aria-label="REGENT INTERNATIONAL">
-        <img src="https://regentinter.com/regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async">
+  <div class="wrap ft-top">
+    <div class="ft-logo-row">
+      <a class="foot-logo-wrap" href="https://regentinter.com/" target="_blank" rel="noopener" aria-label="REGENT INTERNATIONAL">
+        <img class="foot-logo-img" src="https://regentinter.com/regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async">
+        <img class="foot-logo-img foot-logo-gold" data-role="gold-hover" src="https://regentinter.com/cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async">
       </a>
-      <p>
-        <span data-lang="en" lang="en">A warehouse store for the whole family, just outside Bangkok.</span>
-        <span data-lang="th" lang="th">ร้านโกดังสินค้าสำหรับทั้งครอบครัว ที่ชานเมืองกรุงเทพฯ</span>
-        <span data-lang="ko" lang="ko">방콕 외곽의 온 가족 창고형 매장.</span>
-      </p>
     </div>
-    <div>
-      <h4><span data-lang="en" lang="en">Explore</span><span data-lang="th" lang="th">ดูเพิ่มเติม</span><span data-lang="ko" lang="ko">둘러보기</span></h4>
-      <nav>
-        <a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a>
-        <a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a>
-        <a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">กิจกรรม</span><span data-lang="ko" lang="ko">이벤트</span></a>
-        <a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a>
-        <button type="button" class="foot-linkbtn" data-rcrm-open data-rcrm-mode="login"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></button>
-        <a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a>
-        <a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a>
-        <a href="#sns"><span data-lang="en" lang="en">Social media</span><span data-lang="th" lang="th">โซเชียลมีเดีย</span><span data-lang="ko" lang="ko">소셜 미디어</span></a>
-      </nav>
+    <div class="ft-grid">
+      <div class="ft-c">
+        <h4><span data-lang="en" lang="en">Customer Service</span><span data-lang="th" lang="th">ฝ่ายบริการลูกค้า</span><span data-lang="ko" lang="ko">고객센터</span></h4>
+        <div class="ft-hours"><span data-lang="en" lang="en">Mon–Fri 09:00 – 18:00 (Bangkok time)</span><span data-lang="th" lang="th">จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)</span><span data-lang="ko" lang="ko">평일 09:00 – 18:00 (방콕 시간)</span></div>
+        <a class="ft-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
+        <ul class="ft-links">
+          <li><a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a></li>
+          <li><a href="#contact"><span data-lang="en" lang="en">Contact</span><span data-lang="th" lang="th">ติดต่อเรา</span><span data-lang="ko" lang="ko">문의</span></a></li>
+        </ul>
+      </div>
+      <div class="ft-c">
+        <h4><span data-lang="en" lang="en">Explore</span><span data-lang="th" lang="th">เลือกดูสินค้า</span><span data-lang="ko" lang="ko">쇼핑몰 안내</span></h4>
+        <ul class="ft-links">
+          <li><a href="#products"><span data-lang="en" lang="en">Products &amp; prices</span><span data-lang="th" lang="th">สินค้าและราคา</span><span data-lang="ko" lang="ko">제품·가격</span></a></li>
+          <li><a href="#arrivals"><span data-lang="en" lang="en">New arrivals</span><span data-lang="th" lang="th">สินค้าใหม่</span><span data-lang="ko" lang="ko">입고 일정</span></a></li>
+          <li><a href="#events"><span data-lang="en" lang="en">Events</span><span data-lang="th" lang="th">กิจกรรม</span><span data-lang="ko" lang="ko">이벤트</span></a></li>
+          <li><a href="#streetfood"><span data-lang="en" lang="en">K-Street Food</span><span data-lang="th" lang="th">K-Street Food</span><span data-lang="ko" lang="ko">한국 길거리 음식</span></a></li>
+          <li><a href="#visit"><span data-lang="en" lang="en">Location</span><span data-lang="th" lang="th">ที่ตั้งร้าน</span><span data-lang="ko" lang="ko">오시는 길</span></a></li>
+        </ul>
+      </div>
+      <div class="ft-c">
+        <h4 id="goeunFamLabel"><span data-lang="en" lang="en">Family Site</span><span data-lang="th" lang="th">เว็บไซต์ในเครือ</span><span data-lang="ko" lang="ko">패밀리 사이트</span></h4>
+        <select class="foot-fam-select" id="goeunFamSel" aria-labelledby="goeunFamLabel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
+          <option value="" selected data-en="Family Site" data-th="เว็บไซต์ในเครือ" data-ko="패밀리 사이트">Family Site</option>
+          <option value="https://regentinter.com/">Regent International</option>
+          <option value="https://regentinter.com/iamregent/">iamregent</option>
+          <option value="https://www.samyanglensmallth.com/">SAMYANG Lens Thailand</option>
+        </select>
+      </div>
+      <div class="ft-c ft-right">
+        <div class="ft-brandline">Goeunshop
+          <small><span data-lang="en" lang="en">A warehouse store for the whole family, just outside Bangkok.</span><span data-lang="th" lang="th">ร้านโกดังสินค้าสำหรับทั้งครอบครัว ที่ชานเมืองกรุงเทพฯ</span><span data-lang="ko" lang="ko">방콕 외곽의 온 가족 창고형 매장.</span></small>
+        </div>
+        <a class="ft-sns" href="https://www.instagram.com/goeunshop.th/" target="_blank" rel="noopener" aria-label="Goeunshop on Instagram @goeunshop.th">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+          @goeunshop.th
+        </a>
+        <button type="button" class="foot-zone" data-rcrm-open data-rcrm-mode="login"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></button>
+        <div class="foot-ws-note"><span data-lang="en" lang="en">Wholesale partner applications are currently saved only on this device. For registration, review or wholesale prices, email info@regentinter.com.</span><span data-lang="th" lang="th">ขณะนี้การสมัครพาร์ทเนอร์ค้าส่งจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น หากต้องการสมัคร ตรวจสอบ หรือสอบถามราคาส่ง กรุณาอีเมล info@regentinter.com</span><span data-lang="ko" lang="ko">도매 파트너 신청은 현재 이 기기에 임시 저장되며, 실제 등록·심사·도매가 안내는 info@regentinter.com으로 문의해 주세요.</span></div>
+      </div>
     </div>
-    <div>
-      <h4><span data-lang="en" lang="en">Operated by</span><span data-lang="th" lang="th">ดำเนินการโดย</span><span data-lang="ko" lang="ko">운영</span></h4>
-      <p>
-        <span data-lang="en" lang="en">Regent International Thailand — trade, distribution and K-lifestyle in Korea and Thailand.</span>
-        <span data-lang="th" lang="th">รีเจ้นท์ อินเตอร์เนชั่นแนล ไทยแลนด์ — การค้า การจัดจำหน่าย และไลฟ์สไตล์เกาหลีในเกาหลีและไทย</span>
-        <span data-lang="ko" lang="ko">리젠트 인터내셔널 태국 — 한국과 태국을 잇는 무역·유통·K-라이프스타일.</span>
-      </p>
-      <p style="margin-top:10px"><span data-lang="en" lang="en">Contact: </span><span data-lang="th" lang="th">ติดต่อ: </span><span data-lang="ko" lang="ko">문의: </span><a class="outlink" href="mailto:info@regentinter.com">info@regentinter.com</a></p>
-      <p style="margin-top:16px"><button type="button" class="foot-zone" data-rcrm-open data-rcrm-mode="login"><span data-lang="en" lang="en">Wholesale Partner Zone</span><span data-lang="th" lang="th">โซนพันธมิตรค้าส่ง</span><span data-lang="ko" lang="ko">도매 파트너 Zone</span></button></p>
-      <p class="foot-ws-note"><span data-lang="en" lang="en">Wholesale partner applications are currently saved only on this device. For registration, review or wholesale prices, email info@regentinter.com.</span><span data-lang="th" lang="th">ขณะนี้การสมัครพาร์ทเนอร์ค้าส่งจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น หากต้องการสมัคร ตรวจสอบ หรือสอบถามราคาส่ง กรุณาอีเมล info@regentinter.com</span><span data-lang="ko" lang="ko">도매 파트너 신청은 현재 이 기기에 임시 저장되며, 실제 등록·심사·도매가 안내는 info@regentinter.com으로 문의해 주세요.</span></p>
+  </div>
+  <div class="wrap ft-legal" aria-label="Operating company information">
+    <div class="ft-copy">
+      <span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span>
+      <span>www.goeunshop.com</span>
     </div>
-  </div>
-  <div class="wrap foot-family">
-    <h4 id="goeunFamLabel"><span data-lang="en" lang="en">Family Site</span><span data-lang="th" lang="th">เว็บไซต์ในเครือ</span><span data-lang="ko" lang="ko">패밀리 사이트</span></h4>
-    <select class="foot-fam-select" id="goeunFamSel" aria-labelledby="goeunFamLabel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
-      <option value="" selected data-en="Family Site" data-th="เว็บไซต์ในเครือ" data-ko="패밀리 사이트">Family Site</option>
-      <option value="https://regentinter.com/">Regent International</option>
-      <option value="https://regentinter.com/iamregent/">iamregent</option>
-      <option value="https://www.samyanglensmallth.com/">SAMYANG Lens Thailand</option>
-    </select>
-  </div>
-  <div class="wrap foot-legal" aria-label="Operating company information">
-    <div class="fl-k"><span data-lang="en" lang="en">Operator</span><span data-lang="th" lang="th">ผู้ประกอบการ</span><span data-lang="ko" lang="ko">운영 법인</span></div>
-    <div class="fl-v"><strong>REGENT INTERNATIONAL COMPANY LIMITED</strong></div>
-    <div class="fl-k"><span data-lang="en" lang="en">Managing Director</span><span data-lang="th" lang="th">กรรมการผู้มีอำนาจ</span><span data-lang="ko" lang="ko">대표이사</span></div>
-    <div class="fl-v">Gornrawan Khemkaw</div>
-    <div class="fl-k"><span data-lang="en" lang="en">Registration No.</span><span data-lang="th" lang="th">เลขทะเบียนนิติบุคคล</span><span data-lang="ko" lang="ko">사업자등록번호</span></div>
-    <div class="fl-v">0105566099580</div>
-    <div class="fl-k"><span data-lang="en" lang="en">Registered office</span><span data-lang="th" lang="th">ที่ตั้งสำนักงานใหญ่</span><span data-lang="ko" lang="ko">본점 주소</span></div>
-    <div class="fl-v">382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand<span class="fl-note"><span data-lang="en" lang="en">Registered address of the operating company — not the Goeunshop store location.</span><span data-lang="th" lang="th">ที่อยู่จดทะเบียนของนิติบุคคลผู้ประกอบการ ไม่ใช่ที่ตั้งร้านโกอึนช้อป</span><span data-lang="ko" lang="ko">운영 법인 등록 주소이며, 고은이네 매장 위치가 아닙니다.</span></span></div>
-    <div class="fl-k"><span data-lang="en" lang="en">Email</span><span data-lang="th" lang="th">อีเมล</span><span data-lang="ko" lang="ko">이메일</span></div>
-    <div class="fl-v"><a href="mailto:info@regentinter.com">info@regentinter.com</a></div>
-    <div class="fl-k"><span data-lang="en" lang="en">Product info</span><span data-lang="th" lang="th">ข้อมูลสินค้า</span><span data-lang="ko" lang="ko">정품·유통 안내</span></div>
-    <div class="fl-v"><span data-lang="en" lang="en">Cosmetics, health supplements and ready-to-eat snacks are brought in and sold step by step in line with Thai requirements, including Thai FDA (อย.) registration, Thai-language labels, customs and hygiene. They are not medicine. Check the expiry date on the label and tell us about any allergies before ordering. See the genuine products, customs &amp; safety notice above.</span><span data-lang="th" lang="th">เครื่องสำอาง วิตามินและอาหารเสริม และอาหารพร้อมรับประทาน ทยอยนำเข้าและจำหน่ายตามมาตรฐานไทย รวมถึงการขึ้นทะเบียน อย. ฉลากภาษาไทย ศุลกากร และสุขอนามัย และไม่ใช่ยารักษาโรค โปรดตรวจวันหมดอายุบนฉลาก และแจ้งข้อมูลภูมิแพ้ก่อนสั่งซื้อ ดูรายละเอียดในหัวข้อแจ้งข้อมูลสินค้าด้านบน</span><span data-lang="ko" lang="ko">화장품·건강기능식품·즉석 간식은 태국 식약청(อย.) 등록·태국어 라벨·통관·위생 등 현지 기준에 맞춰 순차 입고·판매하며 의약품이 아닙니다. 유통기한은 라벨에서 확인하시고, 알레르기가 있으신 분은 주문 전에 말씀해 주세요. 자세한 내용은 위 정품·통관·안전 안내를 확인해 주세요.</span></div>
-  </div>
-  <div class="wrap foot-legal-links" aria-label="Policies">
-    <button type="button" class="foot-lawbtn" onclick="openDocModal('termsModal')"><span data-lang="en" lang="en">Terms of Service</span><span data-lang="th" lang="th">ข้อกำหนดการใช้งาน</span><span data-lang="ko" lang="ko">이용약관</span></button>
-    <span class="sep" aria-hidden="true">·</span>
-    <button type="button" class="foot-lawbtn" onclick="openDocModal('privacyModal')"><span data-lang="en" lang="en">Privacy Policy (PDPA)</span><span data-lang="th" lang="th">นโยบายความเป็นส่วนตัว (PDPA)</span><span data-lang="ko" lang="ko">개인정보처리방침 (태국 PDPA)</span></button>
-  </div>
-  <div class="wrap foot-bottom">
-    <span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span>
-    <span>www.goeunshop.com</span>
+    <div class="ft-legal-links" aria-label="Policies">
+      <button type="button" class="foot-lawbtn" onclick="openDocModal('termsModal')"><span data-lang="en" lang="en">Terms of Service</span><span data-lang="th" lang="th">ข้อกำหนดการใช้งาน</span><span data-lang="ko" lang="ko">이용약관</span></button>
+      <span class="ft-legal-sep" aria-hidden="true">·</span>
+      <button type="button" class="foot-lawbtn" onclick="openDocModal('privacyModal')"><span data-lang="en" lang="en">Privacy Policy (PDPA)</span><span data-lang="th" lang="th">นโยบายความเป็นส่วนตัว (PDPA)</span><span data-lang="ko" lang="ko">개인정보처리방침 (태국 PDPA)</span></button>
+    </div>
+    <div class="ft-biz">
+      <div class="ft-biz-row"><span><b>Company</b> REGENT INTERNATIONAL COMPANY LIMITED</span><span><b>Registration No.</b> 0105566099580</span><span><b>Managing Director</b> Gornrawan Khemkaw</span></div>
+      <div class="ft-biz-row"><b>Address</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</div>
+      <div class="ft-addr-note"><span data-lang="en" lang="en">Registered address of the operating company — not the Goeunshop store location.</span><span data-lang="th" lang="th">ที่อยู่จดทะเบียนของนิติบุคคลผู้ประกอบการ ไม่ใช่ที่ตั้งร้านโกอึนช้อป</span><span data-lang="ko" lang="ko">운영 법인 등록 주소이며, 고은이네 매장 위치가 아닙니다.</span></div>
+      <div class="ft-prodinfo"><b>Product info</b> <span data-lang="en" lang="en">Cosmetics, health supplements and ready-to-eat snacks are brought in and sold step by step in line with Thai requirements, including Thai FDA (อย.) registration, Thai-language labels, customs and hygiene. They are not medicine. Check the expiry date on the label and tell us about any allergies before ordering. See the genuine products, customs &amp; safety notice above.</span><span data-lang="th" lang="th">เครื่องสำอาง วิตามินและอาหารเสริม และอาหารพร้อมรับประทาน ทยอยนำเข้าและจำหน่ายตามมาตรฐานไทย รวมถึงการขึ้นทะเบียน อย. ฉลากภาษาไทย ศุลกากร และสุขอนามัย และไม่ใช่ยารักษาโรค โปรดตรวจวันหมดอายุบนฉลาก และแจ้งข้อมูลภูมิแพ้ก่อนสั่งซื้อ ดูรายละเอียดในหัวข้อแจ้งข้อมูลสินค้าด้านบน</span><span data-lang="ko" lang="ko">화장품·건강기능식품·즉석 간식은 태국 식약청(อย.) 등록·태국어 라벨·통관·위생 등 현지 기준에 맞춰 순차 입고·판매하며 의약품이 아닙니다. 유통기한은 라벨에서 확인하시고, 알레르기가 있으신 분은 주문 전에 말씀해 주세요. 자세한 내용은 위 정품·통관·안전 안내를 확인해 주세요.</span></div>
+    </div>
   </div>
 </footer>
 
