@@ -222,28 +222,45 @@ html[data-lang-active="ko"] [data-lang]:not([data-lang="ko"]){display:none !impo
    1단↔2단 구분선은 1단 .hdr-bar 의 border-bottom 이 맡고, .hdr-sub 는 아래쪽 선(본문 경계)만 — y=0 모습은 이전과 동일(1px 두 줄) */
 .hdr-sub{border-bottom:1px solid var(--line)}
 .hdr-sub .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4.5px;padding-bottom:4.5px}
-/* [2026-12-27] 2단 바 오른쪽 쿠폰 알약 버튼 — iamregent '한국 여행의 모든 것' 노란 알약과 같은 자리·같은 패턴(브랜드색 알약 + 진한 글씨).
-   왼쪽 3개국어 배지(.hdr-aka)는 그대로 두고 오른쪽 끝에 붙인다. 클릭 시 기존 쿠폰함 모달(openCoupon)을 연다.
-   색: 배경 --magenta #F27D7D + 글씨 --on-pink #2D1115 (대비 6.67:1 ≥ WCAG AA 4.5:1).
-   높이 25px = 배지 이미지 높이(211.5×99/846 = 24.75px)와 같게 맞춰 2단 줄 높이(34.75px)가 바뀌지 않는다 */
+/* [2026-12-27] 2단 바 오른쪽 액션 알약 2개 — '쿠폰 받기' + '🔔 오픈 사전 알림'. 같은 높이 26px·같은 둥근 모서리·같은 글씨 크기로 나란히.
+   쿠폰 받기: --magenta #F27D7D 바탕 + --on-pink #2D1115 글씨(대비 6.66:1) → openCoupon()
+   오픈 사전 알림: #FFFFFF 바탕 + 1.5px #BA414D 테두리·글씨(대비 5.31:1) → openPreAlert()
+   왼쪽 3개국어 배지(.hdr-aka)는 그대로 두고 오른쪽 끝에 묶어 붙인다. 두 알약 다 WCAG AA(≥4.5:1) 통과 */
 .hdr-aka{flex:0 1 auto;min-width:0}
-.hdr-coupon-pill{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  flex:0 0 auto;height:25px;padding:0 13px;margin:0;border:0;border-radius:999px;
-  background:var(--magenta);color:var(--on-pink);
+.hdr-sub-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.hdr-sub-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  flex:0 0 auto;height:26px;padding:0 12px;margin:0;border-radius:999px;
   font-size:12.5px;font-weight:700;line-height:1.2;letter-spacing:-.01em;
   white-space:nowrap;cursor:pointer;text-decoration:none;
-  box-shadow:0 3px 8px -5px rgba(242,125,125,.95);
-  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
 }
-html[data-lang-active="en"] .hdr-coupon-pill,html[data-lang-active="th"] .hdr-coupon-pill{letter-spacing:0}
-html[data-lang-active="th"] .hdr-coupon-pill{font-weight:600}
+.hdr-coupon-pill{border:0;background:var(--magenta);color:var(--on-pink);box-shadow:0 3px 8px -5px rgba(242,125,125,.95)}
+.hdr-prealert-pill{border:1.5px solid #BA414D;background:#FFFFFF;color:#BA414D}
+.hdr-sub-pill .pa-bell{flex:0 0 auto;font-size:12.5px;line-height:1;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif !important;transform:translateY(-.5px)}
+html[data-lang-active="en"] .hdr-sub-pill,html[data-lang-active="th"] .hdr-sub-pill{letter-spacing:0}
 .hdr-coupon-pill:focus-visible{background:#E86C6C;outline:2px solid var(--coral-ink);outline-offset:2px;transform:translateY(-1px)}
+.hdr-prealert-pill:focus-visible{background:#FFF2F2;outline:2px solid var(--coral-ink);outline-offset:2px;transform:translateY(-1px)}
 @media (hover:hover) and (pointer:fine){
   .hdr-coupon-pill:hover{background:#E86C6C;transform:translateY(-1px);box-shadow:0 6px 12px -5px rgba(242,125,125,.95)}
+  .hdr-prealert-pill:hover{background:#FFF2F2;transform:translateY(-1px)}
 }
-@media (max-width:390px){ .hdr-coupon-pill{font-size:12px;padding:0 12px} }
-@media (max-width:360px){ .hdr-coupon-pill{font-size:11px;padding:0 10px;height:23px} }
+/* ≤480 모바일: 배지 + 두 알약이 한 줄에 들어가도록 좌우 여백·간격·알약 글씨를 촘촘하게 (배지는 남는 폭만큼만 줄어듦, 읽을 수 있는 크기 유지) */
+@media (max-width:480px){
+  .hdr-sub .wrap{padding-left:14px;padding-right:14px;gap:8px}
+  .hdr-sub-actions{gap:5px}
+  .hdr-sub-pill{height:24px;padding:0 9px;font-size:11px}
+  .hdr-sub-pill .pa-bell{font-size:11px}
+}
+@media (max-width:360px){
+  .hdr-sub-pill{padding:0 8px;font-size:10.5px}
+  .hdr-sub-pill .pa-bell{font-size:10.5px}
+}
+/* ≤340 초소형: 배지를 더 줄이지 않고 두 알약을 다음 줄 오른쪽에 자연스럽게 내린다 (배지 211.5px 그대로 · 글씨 읽힘 유지) */
+@media (max-width:340px){
+  .hdr-sub .wrap{flex-wrap:wrap;row-gap:5px}
+  .hdr-aka{flex:0 0 auto}
+}
 /* [2026-12-26] 2단 3개국어 표기(.hdr-aka) — 배지 PNG(태국어 누락) → 실제 텍스트 (고은이네 · Goeunshop · โกอึนช้อป), iamregent .aka 와 같은 3개국어 구조.
    색: 공식 마젠타 #F27D7D 단색(그라데이션 없음), 구분점 · 은 옅은 핑크 rgba(242,125,125,.45). 굵기 600.
    글꼴: 한 Pretendard · 영 Inter/Pretendard · 태 Prompt/Noto Sans Thai (페이지에 이미 로드된 폰트).
@@ -1183,8 +1200,8 @@ html[lang="ko"] .drawer a,html[lang="ko"] .ws-lock-banner p{font-weight:400}
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
 
 /* ---------- [2026-12-19] 방콕 외곽 · 오픈 사전 알림 · 앵커 품목 · 바우처 · 안전 고지 · FAQ ---------- */
-.btn-alert{background:linear-gradient(135deg,#F7DF67 0%,#FFD25E 55%,#F7A98F 100%);color:#7A0B3D;border:2px solid var(--magenta);box-shadow:0 10px 24px rgba(242,125,125,.22)}
-.btn-alert:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(242,125,125,.3);filter:brightness(1.03)}
+.btn-alert{background:#F27D7D;color:#2D1115;border:1.5px solid #F27D7D;box-shadow:0 10px 24px rgba(242,125,125,.22)}
+.btn-alert:hover{background:#E86C6C;border-color:#E86C6C;transform:translateY(-2px);box-shadow:0 16px 30px rgba(242,125,125,.3)}
 .btn-alert svg{width:19px;height:19px;flex:0 0 auto}
 .prealert-card{max-width:560px}
 .pa-channels{display:flex;flex-direction:column;gap:12px;margin:18px 0 14px}
@@ -1479,8 +1496,11 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
   <div class="hdr-sub">
     <div class="wrap">
       <span class="hdr-aka" style="display:inline-flex;align-items:center;height:auto;line-height:0"><img class="aka-img-badge" src="assets/goeunshop-aka-badge.png?v=1" alt="고은이네 · Goeunshop · โกอึนช้อป" width="846" height="99" style="display:block;width:211.5px;max-width:100%;height:auto"></span>
-      <!-- [2026-12-27] 오른쪽 끝 쿠폰 알약 버튼 — 클릭 시 쿠폰함 모달(openCoupon) -->
-      <button class="hdr-coupon-pill" type="button" onclick="openCoupon()" aria-haspopup="dialog" aria-controls="couponModal"><span data-lang="en" lang="en">Coupons</span><span data-lang="th" lang="th">คูปอง</span><span data-lang="ko" lang="ko">쿠폰</span></button>
+      <!-- [2026-12-27] 오른쪽 끝 액션 알약 2개 — 쿠폰 받기(openCoupon) + 오픈 사전 알림(openPreAlert) -->
+      <div class="hdr-sub-actions">
+        <button class="hdr-sub-pill hdr-coupon-pill" type="button" onclick="openCoupon()" aria-haspopup="dialog" aria-controls="couponModal"><span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span></button>
+        <button class="hdr-sub-pill hdr-prealert-pill" type="button" onclick="openPreAlert()" aria-haspopup="dialog" aria-controls="preAlertModal"><span class="pa-bell" aria-hidden="true">🔔</span><span data-lang="en" lang="en">Pre-open Alert</span><span data-lang="th" lang="th">แจ้งเตือนวันเปิด</span><span data-lang="ko" lang="ko">오픈 사전 알림</span></button>
+      </div>
     </div>
   </div>
 
@@ -2114,7 +2134,7 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
         <div class="arr-teaser-actions">
           <button class="btn btn-alert" type="button" onclick="openPreAlert()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.6a6 6 0 1 0-12 0c0 6.2-2.6 7.6-2.6 7.6h17.2S18 14.8 18 8.6z"/><path d="M13.7 19.6a2 2 0 0 1-3.4 0"/></svg>
-            <span data-lang="en" lang="en">Get opening alerts</span><span data-lang="th" lang="th">ลงทะเบียนรับแจ้งเตือนวันเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 사전 알림 신청하기</span>
+            <span data-lang="en" lang="en">Pre-open Alert</span><span data-lang="th" lang="th">แจ้งเตือนวันเปิด</span><span data-lang="ko" lang="ko">오픈 사전 알림</span>
           </button>
           <a class="btn btn-ghost" href="mailto:info@regentinter.com">
             <span data-lang="en" lang="en">Product &amp; partnership questions (info@regentinter.com)</span><span data-lang="th" lang="th">สอบถามสินค้า / นำสินค้าเข้าขาย (info@regentinter.com)</span><span data-lang="ko" lang="ko">상품·입점 문의하기 (info@regentinter.com)</span>
@@ -2318,7 +2338,7 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
           <li><span class="n">02</span><b><span data-lang="en" lang="en">Clothing &amp; accessories bundle / weekend warehouse deal voucher</span><span data-lang="th" lang="th">คูปองเสื้อผ้า &amp; เครื่องประดับแบบรวมชิ้น / โปรสุดสัปดาห์</span><span data-lang="ko" lang="ko">의류·잡화 묶음 / 주말 창고 특가 바우처</span></b><em><span data-lang="en" lang="en">Updated weekly</span><span data-lang="th" lang="th">อัปเดตทุกสัปดาห์</span><span data-lang="ko" lang="ko">매주 업데이트</span></em><span class="cond"><span data-lang="en" lang="en">When you buy several clothing or accessory items · weekends during events only</span><span data-lang="th" lang="th">เมื่อซื้อเสื้อผ้าและเครื่องประดับหลายชิ้น · เฉพาะช่วงกิจกรรมสุดสัปดาห์</span><span data-lang="ko" lang="ko">의류·잡화 다수 품목 구매 시 · 주말 이벤트 기간 한정</span></span></li>
           <li><span class="n">03</span><b><span data-lang="en" lang="en">K-Street Food combo voucher</span><span data-lang="th" lang="th">คูปองคอมโบ K-Street Food</span><span data-lang="ko" lang="ko">K-Street Food 콤보 바우처</span></b><em><span data-lang="en" lang="en">Announced at opening</span><span data-lang="th" lang="th">ประกาศตอนเปิดร้าน</span><span data-lang="ko" lang="ko">오픈 시 공개</span></em><span class="cond"><span data-lang="en" lang="en">For people who shop in the store · at the K-Street Food counter out front</span><span data-lang="th" lang="th">สำหรับลูกค้าที่ช้อปในร้าน · เฉพาะหน้าร้าน K-Street Food</span><span data-lang="ko" lang="ko">매장 쇼핑 고객 대상 · 매장 앞 K-Street Food 부스 전용</span></span></li>
         </ul>
-        <button class="btn btn-primary" type="button" onclick="openCoupon()"><span data-lang="en" lang="en">Open coupon box</span><span data-lang="th" lang="th">เปิดกล่องคูปอง</span><span data-lang="ko" lang="ko">쿠폰함 열기</span> <span class="arw" aria-hidden="true">&rarr;</span></button>
+        <button class="btn btn-primary" type="button" onclick="openCoupon()"><span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span></button>
       </div>
       <div class="ev-cta reveal">
         <p><span data-lang="en" lang="en">Want to film here? YouTubers, TikTokers and influencers — tell us in advance and we'll get the store ready for your shoot.</span><span data-lang="th" lang="th">อยากมาถ่ายทำที่นี่? ยูทูบเบอร์ TikToker และอินฟลูเอนเซอร์ แจ้งล่วงหน้าได้ เราจะเตรียมร้านให้สำหรับการถ่ายทำ</span><span data-lang="ko" lang="ko">여기서 촬영하고 싶으신가요? 유튜버·틱톡커·인플루언서는 미리 알려 주시면 촬영하기 좋게 매장을 준비해 드립니다.</span></p>
@@ -2439,8 +2459,7 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
             <span data-lang="ko" lang="ko">첫 방문 환영 바우처, 의류·잡화 묶음과 주말 창고 특가, K-Street Food 콤보까지 — 바우처마다 쓰임새와 조건이 다릅니다. 쿠폰함을 열어 받고 싶은 바우처를 이 기기에 저장해 두세요.</span>
           </p>
           <button class="btn btn-cream" type="button" onclick="openCoupon()">
-            <span data-lang="en" lang="en">Open coupon box</span><span data-lang="th" lang="th">เปิดกล่องคูปอง</span><span data-lang="ko" lang="ko">쿠폰함 열기</span>
-            <span class="arw" aria-hidden="true">&rarr;</span>
+            <span data-lang="en" lang="en">Get Coupons</span><span data-lang="th" lang="th">รับคูปอง</span><span data-lang="ko" lang="ko">쿠폰 받기</span>
           </button>
         </div>
 
@@ -2621,20 +2640,21 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
         <div class="fta-note"><span data-lang="ko">도매 파트너 신청은 현재 이 기기에 임시 저장되며, 실제 등록·심사·도매가 안내는 info@regentinter.com으로 문의해 주세요.</span><span data-lang="en">Wholesale partner applications are currently saved only on this device. For registration, review or wholesale prices, email info@regentinter.com.</span><span data-lang="th">ขณะนี้การสมัครพาร์ทเนอร์ค้าส่งจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น หากต้องการสมัคร ตรวจสอบ หรือสอบถามราคาส่ง กรุณาอีเมล info@regentinter.com</span></div>
       </div>
     </div>
-    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span><span>www.goeunshop.com</span></div>
+    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span></div>
     <div class="fta-legal" aria-label="Policies">
-      <button type="button" class="fta-legallink" onclick="openDocModal('termsModal')"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Service</span><span data-lang="th">ข้อกำหนดการใช้งาน</span></button>
+      <button type="button" class="fta-legallink" onclick="openDocModal('termsModal')"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Use</span><span data-lang="th">ข้อกำหนดการใช้งาน</span></button>
       <span class="fta-sep" aria-hidden="true">·</span>
-      <button type="button" class="fta-legallink" onclick="openDocModal('privacyModal')"><span data-lang="ko">개인정보처리방침 (태국 PDPA)</span><span data-lang="en">Privacy Policy (PDPA)</span><span data-lang="th">นโยบายความเป็นส่วนตัว (PDPA)</span></button>
+      <button type="button" class="fta-legallink" onclick="openDocModal('privacyModal')"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span><span data-lang="th">นโยบายความเป็นส่วนตัว</span></button>
     </div>
-    <div class="fta-biz" aria-label="Operating company information">
-      <span><b>Company</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b>Registration No.</b> 0105566099580</span>
-      <span><b>Managing Director</b> Gornrawan Khemkaw</span>
+    <div class="fta-biz">
+      <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">บริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
+      <span><b><span data-lang="ko">대표이사</span><span data-lang="en">Managing Director</span><span data-lang="th">กรรมการผู้จัดการ</span></b> Gornrawan Khemkaw</span>
+      <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
-      <span><b>Address</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
+      <span><b><span data-lang="ko">본점 주소</span><span data-lang="en">Head Office</span><span data-lang="th">ที่อยู่สำนักงานใหญ่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <div class="fta-subnote"><span data-lang="ko">운영 법인 등록 주소이며, 고은이네 매장 위치가 아닙니다.</span><span data-lang="en">Registered address of the operating company — not the Goeunshop store location.</span><span data-lang="th">ที่อยู่จดทะเบียนของนิติบุคคลผู้ประกอบการ ไม่ใช่ที่ตั้งร้านโกอึนช้อป</span></div>
-      <div class="fta-subnote"><b>Product info</b> <span data-lang="ko">화장품·건강기능식품·즉석 간식은 태국 식약청(อย.) 등록·태국어 라벨·통관·위생 등 현지 기준에 맞춰 순차 입고·판매하며 의약품이 아닙니다. 유통기한은 라벨에서 확인하시고, 알레르기가 있으신 분은 주문 전에 말씀해 주세요. 자세한 내용은 위 정품·통관·안전 안내를 확인해 주세요.</span><span data-lang="en">Cosmetics, health supplements and ready-to-eat snacks are brought in and sold step by step in line with Thai requirements, including Thai FDA (อย.) registration, Thai-language labels, customs and hygiene. They are not medicine. Check the expiry date on the label and tell us about any allergies before ordering. See the genuine products, customs &amp; safety notice above.</span><span data-lang="th">เครื่องสำอาง วิตามินและอาหารเสริม และอาหารพร้อมรับประทาน ทยอยนำเข้าและจำหน่ายตามมาตรฐานไทย รวมถึงการขึ้นทะเบียน อย. ฉลากภาษาไทย ศุลกากร และสุขอนามัย และไม่ใช่ยารักษาโรค โปรดตรวจวันหมดอายุบนฉลาก และแจ้งข้อมูลภูมิแพ้ก่อนสั่งซื้อ ดูรายละเอียดในหัวข้อแจ้งข้อมูลสินค้าด้านบน</span></div>
+      <span><b><span data-lang="ko">이메일</span><span data-lang="en">Email</span><span data-lang="th">อีเมล</span></b> info@regentinter.com</span>
+      <span><b><span data-lang="ko">웹사이트</span><span data-lang="en">Website</span><span data-lang="th">เว็บไซต์</span></b> www.goeunshop.com</span>
     </div>
   </div>
 </footer>
