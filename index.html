@@ -1436,6 +1436,41 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
 /* [2026-12-27] 가격표 → 제품 목록: 1열 목록이 넓게 퍼지지 않게 폭 축소 */
 #products .price-wrap{max-width:560px}
 </style>
+<style id="auditfix-1229">
+/* ============================================================================
+   [2026-12-29] master-audit-fix-1229 — 최종감사 <12px 본문 복원 + 카드제목/위계 통일 (goeunshop)
+   · 의도적 소형 라벨(.eyebrow, .soon, pill·배지, 푸터 규격) 유지
+   ============================================================================ */
+/* ---- 제목 위계 통일 ---- */
+#products .anchor-head h3{font-size:21px}
+html[data-lang-active] #products .anchor-head h3{font-weight:600 !important}
+#contact .contact-copy h2{font-size:clamp(28px,3.3vw,42px)}
+.faq-q{font-size:18px}
+.ev-coupon-copy h3{font-size:19px}
+.legal-note h3{font-size:19px}
+.supply-card b{font-size:17px}
+.anchor-card b{font-size:17px}
+/* 카테고리 소개문: 도입 15 → 카드와 같은 14 */
+#categories .sec-head p{font-size:14px}
+/* #top 유틸 링크 13 → 서브메뉴 15 */
+@media (min-width:1025px){ .util-links a{font-size:15px} }
+/* ---- <12px 본문/캡션 복원 ---- */
+.ev-coupon-list .cond{font-size:12.5px}
+.ev-coupon-list em{font-size:12px}
+.ev-coupon-list .n{font-size:11.5px}
+.ev-tag{font-size:12.5px}
+.ev-coupon-badge{font-size:11.5px}
+.sf-tag{font-size:12.5px}
+.sf-cat{font-size:11.5px}
+.sf-sug-badge{font-size:11.5px}
+.mix-cat{font-size:12px}
+.supply-k{font-size:11.5px}
+.prod-group{font-size:12px}
+.pcard-cat{font-size:11.5px}
+.anchor-head .anchor-kicker{font-size:11.5px}
+.anchor-no{font-size:11.5px}
+.soon{font-size:11.5px}
+</style>
 </head>
 <body>
 
@@ -2648,7 +2683,6 @@ html[data-lang-active="th"] .hero-cta .btn{letter-spacing:0}
     </div>
     <div class="fta-biz">
       <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">บริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b><span data-lang="ko">대표이사</span><span data-lang="en">Managing Director</span><span data-lang="th">กรรมการผู้จัดการ</span></b> Gornrawan Khemkaw</span>
       <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
       <span><b><span data-lang="ko">본점 주소</span><span data-lang="en">Head Office</span><span data-lang="th">ที่อยู่สำนักงานใหญ่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
