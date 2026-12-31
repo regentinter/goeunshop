@@ -140,7 +140,7 @@ html[data-lang-active="en"] .gc,html[data-lang-active="en"] .gc p{letter-spacing
 .hdr-bar{position:sticky;top:var(--hdr-stick-top);z-index:60;background:var(--cream);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
 .site-header.scrolled .hdr-bar{box-shadow:0 10px 30px rgba(46,42,42,.08)}
 .hdr{display:flex;align-items:center;gap:22px;height:var(--hdr-row)}
-.brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto}
+.brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;cursor:pointer;caret-color:transparent;user-select:none;-webkit-user-select:none}
 .brand > img{height:64px;width:auto;max-width:100%;display:block;transition:transform .22s ease}
 .brand:hover > img{transform:translateY(-3px)}
 .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -625,7 +625,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   <!-- [2026-12-26] 1단(로고+메뉴+🔍)만 sticky 고정 — .hdr-bar 가 맨 위 6px 무지개 바 아래 붙어 페이지 끝까지 따라온다. 2단 .hdr-sub 는 일반 흐름(스크롤 아웃) -->
   <div class="hdr-bar">
   <div class="wrap hdr">
-    <a class="brand" href="#home" aria-label="Goeunshop 고은이네 — home">
+    <a class="brand" href="./" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return true;window.scrollTo(0,0);location.href=location.pathname+location.search;return false;" aria-label="Goeunshop 고은이네 — home">
       <img src="logo-horizontal.png?v=5" alt="고은이네 Goeunshop" width="1200" height="360">
       
     </a>
